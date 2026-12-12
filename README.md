@@ -3,13 +3,12 @@
 The evaluation framework for WHO SMART Guidelines work: how agents, content and the machinery that checks
 them are evaluated.
 
-This repository holds the definitions:
-- the evaluation knowledge graph (eval KG);
-- the glossary generated from it;
-- the tiers in which the framework is adopted;
-- the tools that check and show changes to any graph.
+This repository holds content, not code:
+- the evaluation knowledge graph (eval KG) schema, built up one reviewed change at a time;
+- the change records that justify each part of it;
+- the calibration content (gold records) and seeded defects it is tested on.
 
-The evals themselves run in the repositories they test.
+The tools that check and draw it are in a separate repository, `smart-evals-tools`.
 
 Start with [proposals/0001-evaluation-framework.md](proposals/0001-evaluation-framework.md). Nothing in it is
 agreed yet.
