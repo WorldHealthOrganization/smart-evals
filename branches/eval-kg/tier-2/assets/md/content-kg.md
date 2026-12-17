@@ -1,6 +1,6 @@
 # The SMART Guidelines KG: tables
 
-Generated 2026-12-17 13:43 UTC from smart-kg: WorldHealthOrganization/smart-kg@main → WorldHealthOrganization/smart-kg@main.
+Generated 2026-12-17 13:46 UTC from smart-kg: WorldHealthOrganization/smart-kg@main → WorldHealthOrganization/smart-kg@main.
 
 ## Summary
 
