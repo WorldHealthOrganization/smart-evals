@@ -29,6 +29,8 @@
 .kgv-stage { position: relative; border: 1px solid var(--kgv-line); border-radius: 6px; background: #fff; }
 .kgv-svg { display: block; width: 100%; cursor: grab; user-select: none; }
 .kgv-svg.drag { cursor: grabbing; }
+/* the chrome's figure rules (width, min-width, max-width, height: auto, all !important) do not apply to the viewer */
+.kgv-stage.fa-figure-scope .kgv-svg { width: 100% !important; min-width: 0 !important; max-width: 100% !important; }
 .kgv-empty { padding: 3rem 1rem; text-align: center; color: var(--kgv-muted); }
 .kgv-zoom { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
 .kgv-zoom button { border: 1px solid var(--kgv-line); background: #fff; border-radius: 4px; padding: 1px 8px; cursor: pointer; font-size: 13px; }
@@ -207,7 +209,7 @@ svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weig
 <header id="top"></header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<script type="application/json" id="model">{"labels":{"base":"main","head":"eval-framework","built":"2026-12-17 13:09 UTC"},"schemaName":"SMART eval KG","version":{"base":"","head":"0.0.0"},"schema":{"classes":[],"links":[],"invariants":[]},"graph":{"title":"SMART eval KG","labels":{"base":"main","head":"eval-framework"},"version":{"base":"","head":"0.0.0"},"groupNoun":"tier","groups":[],"nodes":[],"edges":[],"summary":{"classes":0,"links":0,"added":0,"changed":0,"removed":0}},"changes":[],"records":[],"graphs":[],"failures":[]}</script>
+<script type="application/json" id="model">{"labels":{"base":"main","head":"eval-framework","built":"2026-12-17 13:37 UTC"},"schemaName":"SMART eval KG","version":{"base":"","head":"0.0.0"},"schema":{"classes":[],"links":[],"invariants":[]},"graph":{"title":"SMART eval KG","labels":{"base":"main","head":"eval-framework"},"version":{"base":"","head":"0.0.0"},"groupNoun":"tier","groups":[],"nodes":[],"edges":[],"summary":{"classes":0,"links":0,"added":0,"changed":0,"removed":0}},"changes":[],"records":[],"graphs":[],"failures":[]}</script>
 <script>
 // Draws a schema graph from a model built by tools/lib/graph-model.mjs. One viewer for every graph of the
 // site: the eval KG and the smart-kg layers. No dependencies.
@@ -341,7 +343,9 @@ svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weig
     const hubNames = [...new Set(M.edges.filter(e => (e.fan || 1) > HUB).map(e => e.label))].sort();
     const controls = $('div', { class: 'kgv-controls' });
     const legend = $('div', { class: 'kgv-legend' });
-    const stage = $('div', { class: 'kgv-stage' });
+    // fa-figure-scope: a page in folio-assistant's site chrome wraps every large SVG in its own zoomable figure,
+    // and skips only those already inside one. The viewer pans and zooms itself, so it says it is one.
+    const stage = $('div', { class: 'kgv-stage fa-figure-scope' });
     const details = $('div', { class: 'kgv-details' });
     el.replaceChildren(controls, legend, stage, details);
     const uid = Math.random().toString(36).slice(2, 8);
@@ -555,7 +559,7 @@ svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weig
         const bb = layer.getBBox();
         const r0 = svg.getBoundingClientRect();
         const wantH = (r0.width || 900) * (bb.height + 60) / (bb.width + 60);
-        svg.style.height = `${Math.round(Math.min(window.innerHeight * 0.8, Math.max(280, wantH)))}px`;
+        svg.style.setProperty('height', `${Math.round(Math.min(window.innerHeight * 0.8, Math.max(280, wantH)))}px`, 'important');
         const r = svg.getBoundingClientRect();
         const w = Math.max(bb.width + 60, r.width || 0), h = Math.max(bb.height + 60, r.height || 0);
         const sc = Math.max(w / (r.width || w), h / (r.height || h));
