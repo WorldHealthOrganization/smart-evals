@@ -15,11 +15,13 @@
 //
 //   node tools/bin/build-site.mjs [--out site] [--base main] [--base-label main] [--head-label "this branch"]
 //        [--kg-repo WorldHealthOrganization/smart-kg] [--kg-base main] [--kg-head main]
-//        [--kg-base-dir <checkout>] [--kg-head-dir <checkout>]
+//        [--kg-base-dir <checkout>] [--kg-head-dir <checkout>] [--chrome-dir <site-chrome checkout>]
 //
-// Then: cd site && bundle exec jekyll build   (or jekyll serve)
+// The template is folio-assistant's site chrome, at the ref tools/site-chrome.json pins.
+// Then: cd site && bundle exec jekyll build --config _config.chrome.yml,_config.yml   (or jekyll serve)
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync, renameSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadDir, loadRef } from '../lib/load.mjs';
@@ -39,7 +41,16 @@ const write = (rel, text) => { const p = join(OUT, rel); mkdirSync(dirname(p), {
 const fm = (o) => ['---', ...Object.entries(o).map(([k, v]) => `${k}: ${typeof v === 'string' && /[:#'"]/.test(v) ? JSON.stringify(v) : v}`), '---', ''].join('\n');
 const view = (src, extra = '') => `<div class="kg-view" data-src="{{ '${src}' | relative_url }}"${extra} markdown="0"></div>`;
 
-// ---------- static sources ----------
+// ---------- the template: folio-assistant's site chrome, then this site's own sources over it ----------
+// The chrome's _config.yml becomes _config.chrome.yml and site-src/_config.yml overlays it:
+//   jekyll build --config _config.chrome.yml,_config.yml
+// Its head_custom.html moves to _includes/chrome/ so site-src's head_custom.html can include it and add the viewer.
+const chromeDir = opt('chrome-dir') ? resolve(opt('chrome-dir')) : fetchChrome();
+cpSync(chromeDir, OUT, { recursive: true, filter: s => !/[\\/]\.git$/.test(s) });
+for (const f of ['Gemfile', 'Gemfile.lock', 'README.md']) rmSync(join(OUT, f), { force: true });
+renameSync(join(OUT, '_config.yml'), join(OUT, '_config.chrome.yml'));
+mkdirSync(join(OUT, '_includes/chrome'), { recursive: true });
+renameSync(join(OUT, '_includes/head_custom.html'), join(OUT, '_includes/chrome/head_custom.html'));
 cpSync(join(ROOT, 'site-src'), OUT, { recursive: true });
 // the graph viewer is shared with the review page, so it lives with the tools
 cpSync(join(ROOT, 'tools/lib/kg-view.js'), join(OUT, 'assets/js/kg-view.js'));
@@ -154,4 +165,22 @@ write('index.md', fm({ title: 'Home', nav_order: 1 }) + [
   `Built ${built}. Eval KG: ${evalLabels.base} → ${evalLabels.head}.` + (kgNote ? ` ${kgNote}` : ''), '',
 ].join('\n'));
 
-console.log(`wrote ${OUT}`);
+console.log(`wrote ${OUT}\nthen: cd ${OUT} && bundle exec jekyll build --config _config.chrome.yml,_config.yml`);
+
+// The chrome at the ref tools/site-chrome.json pins, fetched once into .cache/ (sparse, that directory only).
+function fetchChrome() {
+  const pin = JSON.parse(readFileSync(join(ROOT, 'tools/site-chrome.json'), 'utf8'));
+  const dir = join(ROOT, '.cache/site-chrome', pin.ref);
+  const at = join(dir, pin.path);
+  if (existsSync(join(at, '_config.yml'))) return at;
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const git = (...a) => execFileSync('git', a, { cwd: dir, stdio: ['ignore', 'ignore', 'inherit'] });
+  git('init', '-q');
+  git('remote', 'add', 'origin', `https://github.com/${pin.repo}.git`);
+  git('sparse-checkout', 'set', pin.path);
+  git('fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', pin.ref);
+  git('-c', 'core.autocrlf=false', 'checkout', '-q', 'FETCH_HEAD');
+  if (!existsSync(join(at, '_config.yml'))) throw new Error(`no ${pin.path}/_config.yml in ${pin.repo}@${pin.ref}`);
+  return at;
+}
