@@ -1,17 +1,21 @@
-# Jekyll config for the smart-evals site. tools/bin/build-site.mjs copies this into site/.
+# The smart-evals site's own configuration: its identity and nav. tools/bin/build-site.mjs copies it into site/.
+#
+# The template is folio-assistant's site chrome (tools/site-chrome.json): its _config.yml, which build-site
+# saves as _config.chrome.yml, holds the theme keys (just-the-docs v0.12.0 as a remote theme, dark scheme,
+# search, heading anchors, Mermaid). This file overlays it:
+#
+#   bundle exec jekyll build --config _config.chrome.yml,_config.yml
+#
+# Keys here win; lists replace, so `exclude` restates the chrome's three.
 title: SMART evals
 description: The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed.
-theme: just-the-docs
 
 aux_links:
   "smart-evals on GitHub": "https://github.com/WorldHealthOrganization/smart-evals"
   "smart-kg": "https://worldhealthorganization.github.io/smart-kg/"
 aux_links_new_tab: true
 
-search_enabled: true
-heading_anchors: true
 back_to_top: true
-color_scheme: light
 gh_edit_link: false
 
 defaults:
