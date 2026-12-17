@@ -1,6 +1,6 @@
 {
   "name": "SMART eval KG",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "classes": {
     "Actor": {
       "tier": 1,
@@ -993,6 +993,49 @@
         "skill": {
           "type": "string",
           "definition": "The skill or tool that produced it"
+        }
+      }
+    },
+    "ContextSnapshot": {
+      "tier": 5,
+      "definition": "The context built for a run from the profile's pinned sources. Its hash identifies the whole context. Append-only.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "context_hash": {
+          "type": "string",
+          "required": true,
+          "definition": "The commit hash of the built context: same hash, same world"
+        },
+        "tools_present": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "built_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
         }
       }
     },
@@ -2003,6 +2046,50 @@
         }
       }
     },
+    "KnowledgeSource": {
+      "tier": 5,
+      "definition": "One pinned input to a run's context: a knowledge graph layer at a version, a file by checksum, a repository at a commit or a FHIR package at a version.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "kg-layer",
+            "dak-file",
+            "repository",
+            "fhir-package"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "pin": {
+          "type": "string",
+          "required": true,
+          "definition": "Layer version, file checksum, commit or package version"
+        }
+      }
+    },
     "ModelElement": {
       "tier": 4,
       "definition": "An element of an architecture model, such as an ArchiMate element or a WHO reference-architecture element, that scenarios can cover.",
@@ -2638,6 +2725,100 @@
         }
       }
     },
+    "PromptTemplate": {
+      "tier": 5,
+      "definition": "The fixed prompt for a mode, hashed. Identical for every model for the same profile; off tools and sources are not mentioned.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "mode": {
+          "type": "enum",
+          "values": [
+            "told",
+            "untold"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "text_hash": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
     "ResourceClass": {
       "tier": 3,
       "definition": "A named group of nodes, selected by type, class or exposure, that permission rules talk about. It carries a protection level.",
@@ -2882,6 +3063,238 @@
           "definition": "Past date => node is stale and flagged"
         },
         "text_ref": {
+          "type": "uri",
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "RunProfile": {
+      "tier": 5,
+      "definition": "A saved file saying what a run may see and use: route, tool access, tools on, memory and whether the agent is told it is in a test. A plan names a profile and never sets these itself.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "route": {
+          "type": "enum",
+          "values": [
+            "0",
+            "A",
+            "B"
+          ],
+          "required": true,
+          "definition": "No knowledge graph, knowledge graph, knowledge graph with published files"
+        },
+        "tool_access": {
+          "type": "enum",
+          "values": [
+            "none",
+            "cli",
+            "mcp"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "tools": {
+          "type": "string",
+          "definition": ""
+        },
+        "memory": {
+          "type": "enum",
+          "values": [
+            "none",
+            "run-files",
+            "work-plan"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "context_mode": {
+          "type": "enum",
+          "values": [
+            "told",
+            "untold"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "memory_scenario": {
+          "type": "enum",
+          "values": [
+            "none",
+            "take-up",
+            "resume",
+            "shared"
+          ],
+          "definition": ""
+        }
+      }
+    },
+    "RunTrace": {
+      "tier": 5,
+      "definition": "A run's history: steps, notes and every step the engine refused, in the same shape for every model, whether recorded in-house or imported from the ITB. Append-only.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "events_ref": {
+          "type": "uri",
+          "required": true,
+          "definition": ""
+        },
+        "refused_steps": {
+          "type": "integer",
+          "required": true,
+          "definition": "Steps the engine refused; a metric of every run"
+        },
+        "source": {
+          "type": "enum",
+          "values": [
+            "harness",
+            "itb-import"
+          ],
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "RunnerAdapter": {
+      "tier": 5,
+      "definition": "The launch tool for one model family. The work given to every model is the same; only the adapter's launch wording differs, and a parity test keeps it so.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "model_family": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "launch_wording_ref": {
+          "type": "uri",
+          "required": true,
+          "definition": "The only text allowed to differ between models (INV-39)"
+        },
+        "parity_test_ref": {
           "type": "uri",
           "required": true,
           "definition": ""
@@ -3653,6 +4066,176 @@
         }
       }
     },
+    "SystemUnderTest": {
+      "tier": 5,
+      "definition": "The thing being tested, as a record: an agent with its model and configuration, or software with its versions, actors, surfaces and targets. Runs and evals point at it. Follows the cat-harness system record.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "agent",
+            "software"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "model": {
+          "type": "string",
+          "definition": "For an agent: the model and its version"
+        },
+        "configuration": {
+          "type": "text",
+          "definition": ""
+        },
+        "actors": {
+          "type": "string",
+          "definition": "The actors it can play, in ITB terms"
+        },
+        "surfaces": {
+          "type": "string",
+          "definition": "Library, wasm component, MCP server, command line, HTTP"
+        },
+        "targets": {
+          "type": "string",
+          "definition": "JVM, Node, native, wasm32, Android"
+        },
+        "assertion_map_ref": {
+          "type": "uri",
+          "definition": "Assertion id -> test, written by a tool from tags in the tests (INV-43)"
+        }
+      }
+    },
+    "TestPlan": {
+      "tier": 5,
+      "definition": "The one written plan: scope, the assertions it tests, cases, data and an exit rule. FHIR TestPlan and ITB Gherkin are generated from it, and cases that cannot be exported are listed.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "scope": {
+          "type": "string",
+          "definition": ""
+        },
+        "exit_rule": {
+          "type": "text",
+          "definition": "A decision table"
+        },
+        "exports": {
+          "type": "enum",
+          "values": [
+            "fhir-testplan",
+            "itb-gherkin"
+          ],
+          "definition": ""
+        },
+        "not_exported": {
+          "type": "string",
+          "definition": "Cases with no matching export, listed, never dropped silently (INV-42)"
+        }
+      }
+    },
     "TestRun": {
       "tier": 4,
       "definition": "One execution of a bundle against a specification in an environment, possibly through an ITB session. Append-only.",
@@ -3966,15 +4549,18 @@
         "PermissionRule",
         "Policy",
         "Profile",
+        "PromptTemplate",
         "ResourceClass",
         "Role",
         "Rubric",
+        "RunProfile",
         "Sensor",
         "SensorPlugin",
         "Specification",
         "Store",
         "Suite",
         "Suppression",
+        "TestPlan",
         "Tripwire"
       ],
       "min": 0,
@@ -4015,6 +4601,18 @@
       ],
       "min": 0,
       "max": "*",
+      "definition": ""
+    },
+    "BUILT_FROM": {
+      "tier": 5,
+      "from": [
+        "ContextSnapshot"
+      ],
+      "to": [
+        "RunProfile"
+      ],
+      "min": 1,
+      "max": 1,
       "definition": ""
     },
     "CAN_REACH": {
@@ -4066,15 +4664,18 @@
         "PermissionRule",
         "Policy",
         "Profile",
+        "PromptTemplate",
         "ResourceClass",
         "Role",
         "Rubric",
+        "RunProfile",
         "Sensor",
         "SensorPlugin",
         "Specification",
         "Store",
         "Suite",
         "Suppression",
+        "TestPlan",
         "Tripwire"
       ],
       "min": 0,
@@ -4201,6 +4802,7 @@
         "ContentNode",
         "ContentPredicate",
         "ContentStatement",
+        "ContextSnapshot",
         "Dialect",
         "Environment",
         "Eval",
@@ -4213,6 +4815,7 @@
         "Fixture",
         "GamingMode",
         "Judge",
+        "KnowledgeSource",
         "ModelElement",
         "Outcome",
         "OutcomeAnchor",
@@ -4220,9 +4823,13 @@
         "PermissionRule",
         "Policy",
         "Profile",
+        "PromptTemplate",
         "ResourceClass",
         "Role",
         "Rubric",
+        "RunProfile",
+        "RunTrace",
+        "RunnerAdapter",
         "Scenario",
         "Sensor",
         "SensorPlugin",
@@ -4232,6 +4839,8 @@
         "Store",
         "Suite",
         "Suppression",
+        "SystemUnderTest",
+        "TestPlan",
         "TestRun",
         "Tripwire",
         "Verdict"
@@ -4620,15 +5229,18 @@
         "PermissionRule",
         "Policy",
         "Profile",
+        "PromptTemplate",
         "ResourceClass",
         "Role",
         "Rubric",
+        "RunProfile",
         "Sensor",
         "SensorPlugin",
         "Specification",
         "Store",
         "Suite",
         "Suppression",
+        "TestPlan",
         "Tripwire"
       ],
       "min": 0,
@@ -4717,15 +5329,18 @@
         "PermissionRule",
         "Policy",
         "Profile",
+        "PromptTemplate",
         "ResourceClass",
         "Role",
         "Rubric",
+        "RunProfile",
         "Sensor",
         "SensorPlugin",
         "Specification",
         "Store",
         "Suite",
         "Suppression",
+        "TestPlan",
         "Tripwire"
       ],
       "to": [
@@ -4759,6 +5374,18 @@
       "min": 0,
       "max": 1,
       "definition": "l1 to l2 to l2-bpmn to l2-dmn to l3; the order of derivation"
+    },
+    "LEAK_CHECKED_BY": {
+      "tier": 5,
+      "from": [
+        "ContextSnapshot"
+      ],
+      "to": [
+        "SensorRun"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "the leak check is an ordinary sensor over the snapshot: harness vocabulary and hold-out material (INV-38)"
     },
     "MAPS_TO": {
       "tier": 4,
@@ -4819,15 +5446,18 @@
         "PermissionRule",
         "Policy",
         "Profile",
+        "PromptTemplate",
         "ResourceClass",
         "Role",
         "Rubric",
+        "RunProfile",
         "Sensor",
         "SensorPlugin",
         "Specification",
         "Store",
         "Suite",
         "Suppression",
+        "TestPlan",
         "Tripwire"
       ],
       "to": [
@@ -4859,15 +5489,18 @@
         "PermissionRule",
         "Policy",
         "Profile",
+        "PromptTemplate",
         "ResourceClass",
         "Role",
         "Rubric",
+        "RunProfile",
         "Sensor",
         "SensorPlugin",
         "Specification",
         "Store",
         "Suite",
         "Suppression",
+        "TestPlan",
         "Tripwire"
       ],
       "to": [
@@ -4896,6 +5529,42 @@
       ],
       "to": [
         "Actor"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "PINS": {
+      "tier": 5,
+      "from": [
+        "ContextSnapshot"
+      ],
+      "to": [
+        "KnowledgeSource"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "PLAN_COVERS": {
+      "tier": 5,
+      "from": [
+        "TestPlan"
+      ],
+      "to": [
+        "Scenario"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "PLAN_FOR": {
+      "tier": 5,
+      "from": [
+        "TestPlan"
+      ],
+      "to": [
+        "Eval"
       ],
       "min": 0,
       "max": "*",
@@ -4961,6 +5630,18 @@
       "max": "*",
       "definition": ""
     },
+    "RAN_WITH_PROFILE": {
+      "tier": 5,
+      "from": [
+        "EvalRun"
+      ],
+      "to": [
+        "RunProfile"
+      ],
+      "min": 0,
+      "max": 1,
+      "definition": ""
+    },
     "REALISED_IN": {
       "tier": 4,
       "from": [
@@ -4996,6 +5677,18 @@
       "min": 0,
       "max": "*",
       "definition": ""
+    },
+    "RESULT_IMPORTED_AS": {
+      "tier": 5,
+      "from": [
+        "TestRun"
+      ],
+      "to": [
+        "RunTrace"
+      ],
+      "min": 0,
+      "max": 1,
+      "definition": "ITB results come back as the same kind of record as an in-house run"
     },
     "RULE_FOR": {
       "tier": 3,
@@ -5034,6 +5727,18 @@
       "max": 1,
       "definition": ""
     },
+    "RUNS_VIA": {
+      "tier": 5,
+      "from": [
+        "SystemUnderTest"
+      ],
+      "to": [
+        "RunnerAdapter"
+      ],
+      "min": 0,
+      "max": 1,
+      "definition": ""
+    },
     "RUN_OF": {
       "tier": 1,
       "from": [
@@ -5044,6 +5749,18 @@
       ],
       "min": 0,
       "max": "*",
+      "definition": ""
+    },
+    "SAW_CONTEXT": {
+      "tier": 5,
+      "from": [
+        "EvalRun"
+      ],
+      "to": [
+        "ContextSnapshot"
+      ],
+      "min": 0,
+      "max": 1,
       "definition": ""
     },
     "STATEMENT_PREDICATE": {
@@ -5099,6 +5816,7 @@
         "ContentNode",
         "ContentPredicate",
         "ContentStatement",
+        "ContextSnapshot",
         "Dialect",
         "Environment",
         "Eval",
@@ -5111,6 +5829,7 @@
         "Fixture",
         "GamingMode",
         "Judge",
+        "KnowledgeSource",
         "ModelElement",
         "Outcome",
         "OutcomeAnchor",
@@ -5118,9 +5837,13 @@
         "PermissionRule",
         "Policy",
         "Profile",
+        "PromptTemplate",
         "ResourceClass",
         "Role",
         "Rubric",
+        "RunProfile",
+        "RunTrace",
+        "RunnerAdapter",
         "Scenario",
         "Sensor",
         "SensorPlugin",
@@ -5130,6 +5853,8 @@
         "Store",
         "Suite",
         "Suppression",
+        "SystemUnderTest",
+        "TestPlan",
         "TestRun",
         "Tripwire",
         "Verdict"
@@ -5149,6 +5874,7 @@
         "ContentNode",
         "ContentPredicate",
         "ContentStatement",
+        "ContextSnapshot",
         "Dialect",
         "Environment",
         "Eval",
@@ -5161,6 +5887,7 @@
         "Fixture",
         "GamingMode",
         "Judge",
+        "KnowledgeSource",
         "ModelElement",
         "Outcome",
         "OutcomeAnchor",
@@ -5168,9 +5895,13 @@
         "PermissionRule",
         "Policy",
         "Profile",
+        "PromptTemplate",
         "ResourceClass",
         "Role",
         "Rubric",
+        "RunProfile",
+        "RunTrace",
+        "RunnerAdapter",
         "Scenario",
         "Sensor",
         "SensorPlugin",
@@ -5180,6 +5911,8 @@
         "Store",
         "Suite",
         "Suppression",
+        "SystemUnderTest",
+        "TestPlan",
         "TestRun",
         "Tripwire",
         "Verdict"
@@ -5241,6 +5974,18 @@
       "max": "*",
       "definition": ""
     },
+    "TESTED_SYSTEM": {
+      "tier": 5,
+      "from": [
+        "EvalRun"
+      ],
+      "to": [
+        "SystemUnderTest"
+      ],
+      "min": 0,
+      "max": 1,
+      "definition": ""
+    },
     "TEST_RUN_FOR": {
       "tier": 4,
       "from": [
@@ -5251,6 +5996,18 @@
       ],
       "min": 0,
       "max": "*",
+      "definition": ""
+    },
+    "TRACE_OF": {
+      "tier": 5,
+      "from": [
+        "RunTrace"
+      ],
+      "to": [
+        "EvalRun"
+      ],
+      "min": 1,
+      "max": 1,
       "definition": ""
     },
     "USES_DATASET": {
@@ -5301,6 +6058,18 @@
       "max": "*",
       "definition": ""
     },
+    "USES_PROMPT": {
+      "tier": 5,
+      "from": [
+        "RunProfile"
+      ],
+      "to": [
+        "PromptTemplate"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
     "USES_RUBRIC": {
       "tier": 2,
       "from": [
@@ -5311,6 +6080,18 @@
       ],
       "min": 1,
       "max": 1,
+      "definition": ""
+    },
+    "USES_SOURCE": {
+      "tier": 5,
+      "from": [
+        "RunProfile"
+      ],
+      "to": [
+        "KnowledgeSource"
+      ],
+      "min": 0,
+      "max": "*",
       "definition": ""
     },
     "VALIDATED_BY": {
