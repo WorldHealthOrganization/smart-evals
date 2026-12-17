@@ -1,6 +1,6 @@
 {
   "name": "SMART eval KG",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "classes": {
     "Actor": {
       "tier": 1,
@@ -77,6 +77,109 @@
         "budget_max_tokens": {
           "type": "integer",
           "definition": ""
+        }
+      }
+    },
+    "ApplicabilityCondition": {
+      "tier": 2,
+      "definition": "A condition, declared before any run, under which a sensor or one of its rules does not apply. A run may be recorded as not applicable only by pointing at one. If the condition cannot be decided, a human reviews it or the check fails.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "description": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "condition": {
+          "type": "text",
+          "required": true,
+          "definition": "A test on the artifact or the policy, e.g. no outcome is marked critical"
+        },
+        "on_doubt": {
+          "type": "enum",
+          "values": [
+            "review",
+            "fail"
+          ],
+          "required": true,
+          "definition": "What happens when the condition cannot be decided (INV-35)"
+        },
+        "rule_id": {
+          "type": "string",
+          "definition": "Narrows the condition to one rule of the sensor"
         }
       }
     },
@@ -218,6 +321,87 @@
         },
         "schema_ref": {
           "type": "uri",
+          "definition": ""
+        }
+      }
+    },
+    "Baseline": {
+      "tier": 2,
+      "definition": "A snapshot of accepted findings for a specification and policy. Gates use it as a ratchet: no worse than the baseline.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "snapshot_hash": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "taken_at": {
+          "type": "date",
+          "required": true,
           "definition": ""
         }
       }
@@ -529,12 +713,464 @@
         }
       }
     },
+    "GamingMode": {
+      "tier": 2,
+      "definition": "A known way a sensor can be satisfied without achieving the outcome, with whether it has been observed. Tripwires watch for these.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "description": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "example": {
+          "type": "string",
+          "definition": ""
+        },
+        "observed": {
+          "type": "boolean",
+          "definition": ""
+        },
+        "first_seen": {
+          "type": "date",
+          "definition": ""
+        }
+      }
+    },
     "Human": {
       "tier": 1,
       "definition": "A person with accountability. Owners, approvers and custodians are always humans.",
       "attributes": {
         "org": {
           "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "Judge": {
+      "tier": 2,
+      "definition": "The model and prompt behind an inferential sensor. Its lineage must differ from the agents that author the content it judges.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "model_lineage": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "model_version": {
+          "type": "string",
+          "definition": ""
+        },
+        "prompt_ref": {
+          "type": "uri",
+          "definition": ""
+        }
+      }
+    },
+    "Outcome": {
+      "tier": 2,
+      "definition": "What the harness actually cares about, for example implementers understanding an element without reading its parent. A sensor is only a proxy for it.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "description": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "OutcomeAnchor": {
+      "tier": 2,
+      "definition": "A lagging indicator used to check a proxy against reality, such as ballot comments escaping per release or an independent conformance test result.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "metric": {
+          "type": "string",
+          "required": true,
+          "definition": "E.g. ballot comments escaping per release"
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "ballot-comments",
+            "conformance-test",
+            "implementer-issues",
+            "reviewer-audit",
+            "other"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "cadence": {
+          "type": "string",
+          "definition": ""
+        },
+        "source_system": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "Parameter": {
+      "tier": 2,
+      "definition": "A tunable value declared by a sensor, with its default, how it may be overridden (locked, tighten-only, maintainer-only or free) and which direction is stricter.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "type": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "default": {
+          "type": "text",
+          "required": true,
+          "definition": ""
+        },
+        "override_mode": {
+          "type": "enum",
+          "values": [
+            "locked",
+            "tighten-only",
+            "maintainer-only",
+            "free"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "strictness": {
+          "type": "enum",
+          "values": [
+            "higher-stricter",
+            "lower-stricter",
+            "superset-stricter",
+            "not-ordered"
+          ],
+          "required": true,
           "definition": ""
         }
       }
@@ -659,6 +1295,186 @@
             "maintainer-only",
             "free"
           ],
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "Profile": {
+      "tier": 2,
+      "definition": "A layer of parameter values at spec-type, specification or feature level. Layers resolve by precedence, with tighten-only enforced.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "level": {
+          "type": "enum",
+          "values": [
+            "spec-type",
+            "spec",
+            "feature"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "precedence": {
+          "type": "integer",
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "Rubric": {
+      "tier": 2,
+      "definition": "The criteria a judge applies. Versioned and protected, and not readable by authoring agents.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "text_ref": {
+          "type": "uri",
           "required": true,
           "definition": ""
         }
@@ -1089,6 +1905,187 @@
         }
       }
     },
+    "Suppression": {
+      "tier": 2,
+      "definition": "A first-class, expiring waiver of one rule at one location, with a reason and a human approver. It replaces ignore files.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "rule_id": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "scope_location": {
+          "type": "string",
+          "definition": ""
+        },
+        "reason": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "expires_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "Tripwire": {
+      "tier": 2,
+      "definition": "A meta-sensor over the harness itself, for example a diff that adds suppressions or weakens a threshold. It can alert, block or require a human.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "description": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "condition": {
+          "type": "string",
+          "required": true,
+          "definition": "E.g. diff touches rc:suppressions and increases count"
+        },
+        "action": {
+          "type": "enum",
+          "values": [
+            "alert",
+            "block",
+            "require-human"
+          ],
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
     "Verdict": {
       "tier": 1,
       "definition": "The outcome of a scenario in a test run (SUCCESS, FAILURE or UNDEFINED), citing the policy version applied. Append-only.",
@@ -1160,6 +2157,18 @@
       "max": "*",
       "definition": ""
     },
+    "ANCHORED_BY": {
+      "tier": 2,
+      "from": [
+        "Outcome"
+      ],
+      "to": [
+        "OutcomeAnchor"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
     "APPLIES_TO": {
       "tier": 1,
       "from": [
@@ -1169,6 +2178,54 @@
         "ArtifactType"
       ],
       "min": 1,
+      "max": "*",
+      "definition": ""
+    },
+    "BASELINE_FOR": {
+      "tier": 2,
+      "from": [
+        "Baseline"
+      ],
+      "to": [
+        "Specification"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "BASELINE_OF_POLICY": {
+      "tier": 2,
+      "from": [
+        "Baseline"
+      ],
+      "to": [
+        "Policy"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "BINDS": {
+      "tier": 2,
+      "from": [
+        "Profile"
+      ],
+      "to": [
+        "Parameter"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "CAUGHT_BY": {
+      "tier": 2,
+      "from": [
+        "GamingMode"
+      ],
+      "to": [
+        "Tripwire"
+      ],
+      "min": 0,
       "max": "*",
       "definition": ""
     },
@@ -1212,18 +2269,29 @@
       "tier": 1,
       "from": [
         "Actor",
+        "ApplicabilityCondition",
         "Artifact",
         "ArtifactType",
+        "Baseline",
         "FailureMode",
         "Feature",
         "Finding",
         "Fixture",
+        "GamingMode",
+        "Judge",
+        "Outcome",
+        "OutcomeAnchor",
+        "Parameter",
         "Policy",
+        "Profile",
+        "Rubric",
         "Scenario",
         "Sensor",
         "SensorRun",
         "Specification",
         "Suite",
+        "Suppression",
+        "Tripwire",
         "Verdict"
       ],
       "to": [
@@ -1232,6 +2300,18 @@
       "min": 0,
       "max": "*",
       "definition": "materialised from facets.common.created_by"
+    },
+    "DECLARES": {
+      "tier": 2,
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "Parameter"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
     },
     "DERIVED_FROM": {
       "tier": 1,
@@ -1260,10 +2340,12 @@
     "EXTENDS": {
       "tier": 1,
       "from": [
-        "Policy"
+        "Policy",
+        "Profile"
       ],
       "to": [
-        "Policy"
+        "Policy",
+        "Profile"
       ],
       "min": 0,
       "max": "*",
@@ -1281,6 +2363,18 @@
       "max": "*",
       "definition": ""
     },
+    "GAMED_BY": {
+      "tier": 2,
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "GamingMode"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
     "GOVERNED_BY": {
       "tier": 1,
       "from": [
@@ -1292,6 +2386,18 @@
       "min": 0,
       "max": "*",
       "definition": ""
+    },
+    "HAS_CONDITION": {
+      "tier": 2,
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "ApplicabilityCondition"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "the only ways a sensor, or one of its rules, may be skipped"
     },
     "HAS_FEATURE": {
       "tier": 1,
@@ -1341,16 +2447,39 @@
       "max": "*",
       "definition": ""
     },
+    "NOT_APPLICABLE_BY": {
+      "tier": 2,
+      "from": [
+        "SensorRun"
+      ],
+      "to": [
+        "ApplicabilityCondition"
+      ],
+      "min": 0,
+      "max": 1,
+      "definition": "a run with status not-applicable points at the condition that allowed it (INV-35)"
+    },
     "OWNED_BY": {
       "tier": 1,
       "from": [
+        "ApplicabilityCondition",
         "Artifact",
+        "Baseline",
         "FailureMode",
         "Fixture",
+        "GamingMode",
+        "Judge",
+        "Outcome",
+        "OutcomeAnchor",
+        "Parameter",
         "Policy",
+        "Profile",
+        "Rubric",
         "Sensor",
         "Specification",
-        "Suite"
+        "Suite",
+        "Suppression",
+        "Tripwire"
       ],
       "to": [
         "Human"
@@ -1362,13 +2491,24 @@
     "OWNER": {
       "tier": 1,
       "from": [
+        "ApplicabilityCondition",
         "Artifact",
+        "Baseline",
         "FailureMode",
         "Fixture",
+        "GamingMode",
+        "Judge",
+        "Outcome",
+        "OutcomeAnchor",
+        "Parameter",
         "Policy",
+        "Profile",
+        "Rubric",
         "Sensor",
         "Specification",
-        "Suite"
+        "Suite",
+        "Suppression",
+        "Tripwire"
       ],
       "to": [
         "Human"
@@ -1401,6 +2541,18 @@
       "max": "*",
       "definition": ""
     },
+    "PROXY_FOR": {
+      "tier": 2,
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "Outcome"
+      ],
+      "min": 1,
+      "max": "*",
+      "definition": ""
+    },
     "RAN_ON": {
       "tier": 1,
       "from": [
@@ -1429,39 +2581,133 @@
       "tier": 1,
       "from": [
         "Actor",
+        "ApplicabilityCondition",
         "Artifact",
         "ArtifactType",
+        "Baseline",
         "FailureMode",
         "Feature",
         "Finding",
         "Fixture",
+        "GamingMode",
+        "Judge",
+        "Outcome",
+        "OutcomeAnchor",
+        "Parameter",
         "Policy",
+        "Profile",
+        "Rubric",
         "Scenario",
         "Sensor",
         "SensorRun",
         "Specification",
         "Suite",
+        "Suppression",
+        "Tripwire",
         "Verdict"
       ],
       "to": [
         "Actor",
+        "ApplicabilityCondition",
         "Artifact",
         "ArtifactType",
+        "Baseline",
         "FailureMode",
         "Feature",
         "Finding",
         "Fixture",
+        "GamingMode",
+        "Judge",
+        "Outcome",
+        "OutcomeAnchor",
+        "Parameter",
         "Policy",
+        "Profile",
+        "Rubric",
         "Scenario",
         "Sensor",
         "SensorRun",
         "Specification",
         "Suite",
+        "Suppression",
+        "Tripwire",
         "Verdict"
       ],
       "min": 0,
       "max": "*",
       "definition": "materialised from facets.common.supersedes"
+    },
+    "SUPPRESSED_BY": {
+      "tier": 2,
+      "from": [
+        "Finding"
+      ],
+      "to": [
+        "Suppression"
+      ],
+      "min": 0,
+      "max": 1,
+      "definition": ""
+    },
+    "SUPPRESSES": {
+      "tier": 2,
+      "from": [
+        "Suppression"
+      ],
+      "to": [
+        "Sensor"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "SUPPRESSION_ON": {
+      "tier": 2,
+      "from": [
+        "Suppression"
+      ],
+      "to": [
+        "Artifact"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "USES_JUDGE": {
+      "tier": 2,
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "Judge"
+      ],
+      "min": 0,
+      "max": 1,
+      "definition": ""
+    },
+    "USES_PROFILE": {
+      "tier": 2,
+      "from": [
+        "Specification"
+      ],
+      "to": [
+        "Profile"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "USES_RUBRIC": {
+      "tier": 2,
+      "from": [
+        "Judge"
+      ],
+      "to": [
+        "Rubric"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
     },
     "VALIDATED_BY": {
       "tier": 1,
