@@ -71,7 +71,7 @@
   },"10": {
     "doc": "The SMART Guidelines KG: tables",
     "title": "The SMART Guidelines KG: tables",
-    "content": "Generated 2026-12-17 13:43 UTC from smart-kg: WorldHealthOrganization/smart-kg@main → WorldHealthOrganization/smart-kg@main. ",
+    "content": "Generated 2026-12-17 13:46 UTC from smart-kg: WorldHealthOrganization/smart-kg@main → WorldHealthOrganization/smart-kg@main. ",
     "url": "/smart-evals/branches/eval-framework/assets/md/content-kg.html",
     
     "relUrl": "/assets/md/content-kg.html"
@@ -120,7 +120,7 @@
   },"17": {
     "doc": "The eval KG: tables",
     "title": "The eval KG: tables",
-    "content": "Generated 2026-12-17 13:43 UTC by tools/bin/build-site.mjs from schema/schema.json. ",
+    "content": "Generated 2026-12-17 13:46 UTC by tools/bin/build-site.mjs from schema/schema.json. ",
     "url": "/smart-evals/branches/eval-framework/assets/md/eval-kg.html",
     
     "relUrl": "/assets/md/eval-kg.html"
@@ -155,7 +155,7 @@
   },"22": {
     "doc": "Glossary",
     "title": "Glossary",
-    "content": "Generated 2026-12-17 13:43 UTC. ",
+    "content": "Generated 2026-12-17 13:46 UTC. ",
     "url": "/smart-evals/branches/eval-framework/assets/md/glossary.html",
     
     "relUrl": "/assets/md/glossary.html"
@@ -174,65 +174,65 @@
     
     "relUrl": "/assets/md/glossary.html#concepts-of-the-eval-kg"
   },"25": {
-    "doc": "Eval KG",
-    "title": "The eval KG",
-    "content": "The schema of the evaluation knowledge graph, as on eval-framework, compared with main: 0 classes, 0 links; 0 new, 0 changed, 0 removed. It is built up from empty, one reviewed change at a time (proposal 0001). Review the changes Glossary Tables as Markdown . ",
-    "url": "/smart-evals/branches/eval-framework/eval-kg/#the-eval-kg",
-    
-    "relUrl": "/eval-kg/#the-eval-kg"
-  },"26": {
-    "doc": "Eval KG",
-    "title": "Graph",
-    "content": " ",
-    "url": "/smart-evals/branches/eval-framework/eval-kg/#graph",
-    
-    "relUrl": "/eval-kg/#graph"
-  },"27": {
-    "doc": "Eval KG",
-    "title": "Summary",
-    "content": "Compared: main → eval-framework. None. ",
-    "url": "/smart-evals/branches/eval-framework/eval-kg/#summary",
-    
-    "relUrl": "/eval-kg/#summary"
-  },"28": {
-    "doc": "Eval KG",
-    "title": "Eval KG",
-    "content": " ",
-    "url": "/smart-evals/branches/eval-framework/eval-kg/",
-    
-    "relUrl": "/eval-kg/"
-  },"29": {
-    "doc": "Proposals",
-    "title": "Proposals",
-    "content": "Proposals for the framework. Nothing in them is agreed until a human decides. ",
-    "url": "/smart-evals/branches/eval-framework/proposals/",
-    
-    "relUrl": "/proposals/"
-  },"30": {
     "doc": "Content KG (smart-kg)",
     "title": "The content KG: smart-kg layers",
     "content": "The type graph of smart-kg, read from it directly: WorldHealthOrganization/smart-kg@main, compared with WorldHealthOrganization/smart-kg@main. 53 classes, 184 licensed links; 0 new, 0 changed, 0 removed. Pick the layers to show (L1 alone to start). New classes and links are dashed and green. A class of another layer that a shown class links to is drawn faint. Click a class for its definition and properties. Tables as Markdown smart-kg’s own site . ",
     "url": "/smart-evals/branches/eval-framework/content-kg/#the-content-kg-smart-kg-layers",
     
     "relUrl": "/content-kg/#the-content-kg-smart-kg-layers"
-  },"31": {
+  },"26": {
     "doc": "Content KG (smart-kg)",
     "title": "Summary",
     "content": "Compared: WorldHealthOrganization/smart-kg@main → WorldHealthOrganization/smart-kg@main. | Layer | Classes | new | changed | removed | Links | new | changed | removed | . | L1 | 13 | 0 | 0 | 0 | 68 | 0 | 0 | 0 | . | L2 | 14 | 0 | 0 | 0 | 47 | 0 | 0 | 0 | . | L2 BPMN | 6 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | . | L2 DMN | 6 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | . | L3 | 14 | 0 | 0 | 0 | 39 | 0 | 0 | 0 | . ",
     "url": "/smart-evals/branches/eval-framework/content-kg/#summary",
     
     "relUrl": "/content-kg/#summary"
-  },"32": {
+  },"27": {
     "doc": "Content KG (smart-kg)",
     "title": "Content KG (smart-kg)",
     "content": " ",
     "url": "/smart-evals/branches/eval-framework/content-kg/",
     
     "relUrl": "/content-kg/"
+  },"28": {
+    "doc": "Eval KG",
+    "title": "The eval KG",
+    "content": "The schema of the evaluation knowledge graph, as on eval-framework, compared with main: 0 classes, 0 links; 0 new, 0 changed, 0 removed. It is built up from empty, one reviewed change at a time (proposal 0001). Review the changes Glossary Tables as Markdown . ",
+    "url": "/smart-evals/branches/eval-framework/eval-kg/#the-eval-kg",
+    
+    "relUrl": "/eval-kg/#the-eval-kg"
+  },"29": {
+    "doc": "Eval KG",
+    "title": "Graph",
+    "content": " ",
+    "url": "/smart-evals/branches/eval-framework/eval-kg/#graph",
+    
+    "relUrl": "/eval-kg/#graph"
+  },"30": {
+    "doc": "Eval KG",
+    "title": "Summary",
+    "content": "Compared: main → eval-framework. None. ",
+    "url": "/smart-evals/branches/eval-framework/eval-kg/#summary",
+    
+    "relUrl": "/eval-kg/#summary"
+  },"31": {
+    "doc": "Eval KG",
+    "title": "Eval KG",
+    "content": " ",
+    "url": "/smart-evals/branches/eval-framework/eval-kg/",
+    
+    "relUrl": "/eval-kg/"
+  },"32": {
+    "doc": "Proposals",
+    "title": "Proposals",
+    "content": "Proposals for the framework. Nothing in them is agreed until a human decides. ",
+    "url": "/smart-evals/branches/eval-framework/proposals/",
+    
+    "relUrl": "/proposals/"
   },"33": {
     "doc": "Home",
     "title": "SMART evals",
-    "content": "The evaluation framework for WHO SMART Guidelines work: how agents, content and the machinery that checks them are evaluated. This site shows the framework’s graph and the content graphs it evaluates, and what a change adds to them, so a human can decide each change. | Page | Shows | . | Eval KG | The eval KG schema as a graph and as tables: overlay, before and after, by tier | . | Glossary | The framework’s terms and the eval KG’s concepts | . | Review the changes | One card per change awaiting a decision, the gold records, the checks | . | Content KG | The smart-kg layers L1 to L3, read from smart-kg, filterable by layer, with what is new | . | Proposals | Proposals for the framework | . Built 2026-12-17 13:43 UTC. Eval KG: main → eval-framework. ",
+    "content": "The evaluation framework for WHO SMART Guidelines work: how agents, content and the machinery that checks them are evaluated. This site shows the framework’s graph and the content graphs it evaluates, and what a change adds to them, so a human can decide each change. | Page | Shows | . | Eval KG | The eval KG schema as a graph and as tables: overlay, before and after, by tier | . | Glossary | The framework’s terms and the eval KG’s concepts | . | Review the changes | One card per change awaiting a decision, the gold records, the checks | . | Content KG | The smart-kg layers L1 to L3, read from smart-kg, filterable by layer, with what is new | . | Proposals | Proposals for the framework | . Built 2026-12-17 13:46 UTC. Eval KG: main → eval-framework. ",
     "url": "/smart-evals/branches/eval-framework/#smart-evals",
     
     "relUrl": "/#smart-evals"
