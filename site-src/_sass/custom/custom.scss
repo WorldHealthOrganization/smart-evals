@@ -1,0 +1,33 @@
+// folio-assistant's look on just-the-docs: its page bar, dark blue with white text and a white search box.
+// Values from folio-assistant's page-layout.css (.fa-page-bar and its search), applied to the theme's own header,
+// with the theme's own selector (.side-bar + .main .main-header), from the width where the header is a bar.
+$fa-page-bar-bg: #2d4271;
+$fa-page-bar-fg: #fff;
+
+@media (min-width: 50rem) {
+  .side-bar + .main .main-header {
+    background-color: $fa-page-bar-bg;
+    color: $fa-page-bar-fg;
+    border-bottom: 0;
+
+    .aux-nav .site-button { color: $fa-page-bar-fg; }
+
+    .search { background-color: transparent; }
+    // the theme makes the box fill the bar; folio-assistant's sits inside it
+    .search-input-wrap {
+      top: 0.6rem;
+      bottom: 0.6rem;
+      left: 1rem;
+      height: auto !important;
+      max-width: 32rem;
+      background-color: #fff;
+      border: 1px solid #c8d1dc;
+      border-radius: 4px;
+    }
+    .search-input {
+      color: #1f2328;
+      background-color: #fff;
+      border-radius: 4px;
+    }
+  }
+}
