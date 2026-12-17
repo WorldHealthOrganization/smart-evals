@@ -66,7 +66,7 @@ write('eval-kg/index.md', fm({ title: 'Eval KG', nav_order: 2, has_children: tru
   'It is built up from empty, one reviewed change at a time ([proposal 0001](../proposals/0001-evaluation-framework.html)).', '',
   '[Review the changes](review/){: .btn .btn-primary } [Glossary](glossary.html){: .btn } [Tables as Markdown]({{ \'/assets/md/eval-kg.md\' | relative_url }}){: .btn }', '',
   '## Graph', '',
-  view('/assets/kg/eval-kg.json'), '',
+  view('/assets/kg/eval-kg.json', ' data-attrs="off"'), '',
   evalTables.replace(/^## /gm, '## ').replace(/^### /gm, '### '), '',
 ].join('\n'));
 

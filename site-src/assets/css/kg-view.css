@@ -18,6 +18,7 @@
 .kgv-legend i.removed { border-color: var(--kgv-removed); background: var(--kgv-removed-bg); }
 .kgv-legend i.ghost { border: 1px dotted var(--kgv-muted); opacity: .6; }
 .kgv-count { margin-left: auto; }
+.kgv-hubs { flex-basis: 100%; font-size: 12px; color: var(--kgv-muted); }
 .kgv-stage { position: relative; border: 1px solid var(--kgv-line); border-radius: 6px; background: #fff; }
 .kgv-svg { display: block; width: 100%; cursor: grab; user-select: none; }
 .kgv-svg.drag { cursor: grabbing; }

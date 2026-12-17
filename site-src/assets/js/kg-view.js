@@ -114,10 +114,14 @@
       onlyChanges: false,
       attrs: el.dataset.attrs !== 'off',
       neighbours: true,
+      hubs: false,
       focus: '',
       selected: null,
     };
     const byId = new Map(M.nodes.map(n => [n.id, n]));
+    // links that join many classes (created by, owned by, ...) hide the rest; they are listed, and drawn on request
+    const HUB = 8;
+    const hubNames = [...new Set(M.edges.filter(e => (e.fan || 1) > HUB).map(e => e.label))].sort();
     const controls = $('div', { class: 'kgv-controls' });
     const legend = $('div', { class: 'kgv-legend' });
     const stage = $('div', { class: 'kgv-stage' });
@@ -134,7 +138,8 @@
       const inMode = inModeOf(mode);
       let nodes = M.nodes.filter(n => (st.groups.has(n.group) || !n.group) && inMode(n.status));
       let ids = new Set(nodes.map(n => n.id));
-      let edges = M.edges.filter(e => inMode(e.status) && (ids.has(e.from) || ids.has(e.to)) && (st.groups.has(e.group) || ids.has(e.from)));
+      let edges = M.edges.filter(e => inMode(e.status) && (ids.has(e.from) || ids.has(e.to)) && (st.groups.has(e.group) || ids.has(e.from))
+        && (st.hubs || st.focus || (e.fan || 1) <= HUB));
       if (st.onlyChanges) {
         const keep = new Set(nodes.filter(n => changed(n.status)).map(n => n.id));
         edges = edges.filter(e => changed(e.status));
@@ -191,7 +196,7 @@
         return;
       }
       // one layout for overlay, before and after, so nothing moves between them
-      const key = JSON.stringify([[...st.groups].sort(), st.onlyChanges, st.attrs, st.neighbours, st.focus]);
+      const key = JSON.stringify([[...st.groups].sort(), st.onlyChanges, st.attrs, st.neighbours, st.hubs, st.focus]);
       if (layoutCache.key !== key) {
         const U = visible('overlay');
         layoutCache = { key, pos: layout(U.nodes.map(n => size(n, U.ghosts.has(n.id), 'overlay')), U.edges) };
@@ -379,6 +384,7 @@
         $('div', {}, groupBoxes,
           $('label', {}, $('input', { type: 'checkbox', checked: st.onlyChanges, onchange: ev => { st.onlyChanges = ev.target.checked; refresh(); } }), 'only what changed'),
           $('label', {}, $('input', { type: 'checkbox', checked: st.attrs, onchange: ev => { st.attrs = ev.target.checked; refresh(); } }), 'attributes'),
+          hubNames.length ? $('label', { title: `Links that join more than ${HUB} classes: ${hubNames.join(', ')}` }, $('input', { type: 'checkbox', checked: st.hubs, onchange: ev => { st.hubs = ev.target.checked; refresh(); } }), `links shared by many classes (${hubNames.length})`) : null,
           $('label', { title: `Show, faint, the classes of other ${M.groupNoun}s that a shown class links to` }, $('input', { type: 'checkbox', checked: st.neighbours, onchange: ev => { st.neighbours = ev.target.checked; refresh(); } }), `linked classes of other ${M.groupNoun}s`)),
         $('div', {}, focus, $('datalist', { id: list }, M.nodes.map(n => $('option', { value: n.label }))),
           st.focus ? $('button', { type: 'button', class: 'kgv-link', onclick: () => { st.focus = ''; refresh(); } }, 'show all again') : null)].filter(Boolean));
@@ -387,7 +393,8 @@
         $('span', {}, $('i', { class: 'same' }), 'unchanged'), $('span', {}, $('i', { class: 'added' }), 'new'),
         $('span', {}, $('i', { class: 'changed' }), 'changed'), $('span', {}, $('i', { class: 'removed' }), 'removed'),
         st.neighbours ? $('span', {}, $('i', { class: 'ghost' }), `in a ${M.groupNoun} not shown`) : null,
-        $('span', { class: 'kgv-count' }, `${s.classes} classes, ${s.links} links in all; ${s.added} new, ${s.changed} changed, ${s.removed} removed`)].filter(Boolean));
+        $('span', { class: 'kgv-count' }, `${s.classes} classes, ${s.links} links in all; ${s.added} new, ${s.changed} changed, ${s.removed} removed`),
+        hubNames.length && !st.hubs && !st.focus ? $('div', { class: 'kgv-hubs' }, `Not drawn, because they join most classes: ${hubNames.join(', ')}. Click a class to see them, or tick "links shared by many classes".`) : null].filter(Boolean));
     }
     function refresh() { controlsView(); draw(); if (st.selected) select(st.selected); }
     refresh();

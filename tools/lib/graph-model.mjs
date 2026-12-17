@@ -38,13 +38,18 @@ export function graphModel(baseSchema, headSchema, info = {}) {
   for (const name of keys(base.links, head.links).sort()) {
     const b = base.links[name], h = head.links[name], cur = h || b;
     const lst = status(`link:${name}`);
-    for (const f of [...new Set([...(b?.from || []), ...(h?.from || [])])])
-      for (const t of [...new Set([...(b?.to || []), ...(h?.to || [])])]) {
+    const froms = [...new Set([...(b?.from || []), ...(h?.from || [])])], tos = [...new Set([...(b?.to || []), ...(h?.to || [])])];
+    // a link whose two ends list the same classes (supersedes, extends) is drawn from each class to itself;
+    // the cross product would draw every pair
+    const sameType = froms.length > 1 && froms.length === tos.length && froms.every(c => tos.includes(c));
+    const fan = sameType ? froms.length : froms.length * tos.length;
+    for (const f of froms)
+      for (const t of sameType ? [f] : tos) {
         const endSt = [status(`end:${name}:from=${f}`), status(`end:${name}:to=${t}`)];
         const st = lst === 'added' || lst === 'removed' ? lst
           : endSt.includes('added') ? 'added' : endSt.includes('removed') ? 'removed' : lst;
         edges.push({ link: name, from: f, to: t, label: cur.label || name, group: cur.group ?? (cur.tier != null ? `tier-${cur.tier}` : ''),
-          status: st, definition: cur.definition || '', min: cur.min ?? 0, max: cur.max ?? '*' });
+          status: st, linkStatus: lst, fan, definition: cur.definition || '', min: cur.min ?? 0, max: cur.max ?? '*' });
       }
   }
 
@@ -55,14 +60,17 @@ export function graphModel(baseSchema, headSchema, info = {}) {
     definition: groupInfo[g]?.definition || '' }));
 
   const count = (list, s) => list.filter(x => x.status === s).length;
+  const linkList = Object.values(Object.groupBy(edges, e => e.link)).map(es => ({
+    status: es.every(e => e.status === 'added') ? 'added' : es.every(e => e.status === 'removed') ? 'removed'
+      : es.some(e => e.status !== 'same') ? 'changed' : 'same' }));
   return {
     title: info.title || head.name || base.name || '',
     labels: info.labels || {},
     version: { base: base.version || '', head: head.version || '' },
     groupNoun: info.groupNoun || 'group',
     groups, nodes, edges,
-    summary: { classes: nodes.length, links: edges.length,
-      added: count(nodes, 'added') + count(edges, 'added'), changed: count(nodes, 'changed') + count(nodes, 'touched') + count(edges, 'changed'),
-      removed: count(nodes, 'removed') + count(edges, 'removed') },
+    summary: { classes: nodes.length, links: linkList.length,
+      added: count(nodes, 'added') + count(linkList, 'added'), changed: count(nodes, 'changed') + count(nodes, 'touched') + count(linkList, 'changed'),
+      removed: count(nodes, 'removed') + count(linkList, 'removed') },
   };
 }
