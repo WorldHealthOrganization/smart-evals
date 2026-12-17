@@ -15,6 +15,7 @@ import { schemaDiff, graphDiff } from './diff.mjs';
 import { normalise, validateGraph, runDefect } from './validate.mjs';
 import { without } from './without.mjs';
 import { check } from './check.mjs';
+import { openInChange } from './records.mjs';
 
 const keys = (a, b) => [...new Set([...Object.keys(a || {}), ...Object.keys(b || {})])];
 
@@ -24,7 +25,7 @@ export function reviewModel(baseState, headState, labels = {}) {
   const diff = schemaDiff(base.schema, head.schema);
   const op = new Map(diff.map(c => [c.element, c]));
   const status = el => op.get(el)?.op || 'same';
-  const open = (head.records || []).filter(r => !r.decision);
+  const open = openInChange(base, head);
   const claimOf = c => open.find(r => (r.elements || []).includes(c.element) || (c.parent && (r.elements || []).includes(c.parent)))?.id || null;
 
   const classes = keys(base.schema.classes, head.schema.classes).sort().map(name => {
@@ -67,13 +68,13 @@ export function reviewModel(baseState, headState, labels = {}) {
   const added = new Set(diff.filter(c => c.op === 'added').map(c => c.element));
   const failures = check(base, head).failures;
   const records = (head.records || []).map(r => {
-    const isOpen = !r.decision;
+    const isOpen = open.some(o => o.id === r.id);
     const adds = (r.elements || []).filter(e => added.has(e));
     const w = isOpen && adds.length ? without(head, { elements: adds }) : null;
     const claimed = diff.filter(c => (r.elements || []).includes(c.element) || (c.parent && (r.elements || []).includes(c.parent)));
     const items = isOpen ? claimed.map(c => describe(c, base.schema, head.schema)) : [];
     const mine = new Set(claimed.map(c => c.element));
-    return { ...r, without_text: r.without, open: isOpen, without: w, items,
+    return { ...r, without_text: r.without, open: isOpen, earlier: !r.decision && !isOpen, without: w, items,
       examples: w ? examplesOf(head, w, adds) : null,
       failures: isOpen ? failures.filter(f => f.rule.includes(`:${r.id}:`) || f.rule.endsWith(`:${r.id}`)
         || [...mine].some(el => f.rule.endsWith(`:${el}`))) : [] };

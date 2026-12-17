@@ -163,7 +163,8 @@
   }
 
   function viewChanges(main) {
-    const open = M.records.filter(r => r.open), done = M.records.filter(r => !r.open);
+    const open = M.records.filter(r => r.open), done = M.records.filter(r => !r.open && !r.earlier);
+    const earlier = M.records.filter(r => r.earlier);
     main.append($('h2', {}, plural(open.length, 'change') + ' awaiting a decision'));
     main.append($('p', { class: 'note' }, 'One card per change. For each, ask: is the definition clear, and is it one thing? Is the need real? Is the example real content, recorded correctly? Does what is lost without it matter? Would an alternative be simpler? The decision is yours; this page only shows it.'));
     if (!M.changes.length) main.append($('p', { class: 'note' }, 'No schema change between base and head.'));
@@ -173,6 +174,8 @@
       unclaimed.map((c, i) => [i ? ', ' : '', $('code', {}, c.element)])));
     if (open.length) main.append($('nav', { class: 'cards-toc' }, open.map(r => $('a', { href: `#changes`, onclick: ev => { ev.preventDefault(); document.getElementById(r.id).scrollIntoView(); } }, `${r.id} ${r.title || ''}`))));
     for (const r of open) main.append(cardView(r));
+    if (earlier.length) main.append($('p', { class: 'note' }, 'Still awaiting a decision in an earlier change, not reviewed here: ',
+      earlier.map((r, i) => [i ? ', ' : '', $('strong', {}, r.id), ` ${r.title || ''}`]), '.'));
     if (done.length) {
       main.append($('details', {}, $('summary', {}, `Decided records (${done.length})`),
         $('table', {}, $('thead', {}, $('tr', {}, ['Record', 'Elements', 'Outcome', 'By', 'Date'].map(h => $('th', {}, h)))),

@@ -6,6 +6,8 @@
 // - An addition is shown: a class, attribute, value, link or link end by a gold record that uses it; a rule
 //   by a seeded defect it catches. Removals and changes need a record, not an example.
 // - A decided record is history: it may not change or disappear.
+// - Only the records added or edited in this change are checked against it; an open record carried unchanged
+//   from the base belongs to an earlier change.
 //
 // The tools never write a decision; this only reads it.
 
@@ -15,10 +17,17 @@ import { runDefect } from './validate.mjs';
 const finding = (rule, at, message) => ({ rule, at, message });
 const filled = v => typeof v === 'string' && v.trim() !== '';
 
+// The open records of this change: open, and added or edited here. An open record carried unchanged from the
+// base belongs to an earlier change still awaiting its decision (stacked pull requests).
+export function openInChange(base, head) {
+  const before = new Map((base.records || []).map(r => [r.id, JSON.stringify(r)]));
+  return (head.records || []).filter(r => !r.decision && before.get(r.id) !== JSON.stringify(r));
+}
+
 export function checkRecords(base, head) {
   const out = [];
   const diff = schemaDiff(base.schema, head.schema);
-  const open = (head.records || []).filter(r => !r.decision);
+  const open = openInChange(base, head);
   const claims = el => open.filter(r => (r.elements || []).includes(el));
 
   for (const br of base.records || []) {

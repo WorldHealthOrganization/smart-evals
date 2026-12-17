@@ -82,3 +82,17 @@ test('removals and changes need a record but no example', () => {
       record({ id: 'E-0002', elements: ['inv:INV-1', 'class:Fixture'] })], undefined, { prep: [] }));
   assert.deepEqual(r, []);
 });
+
+test('an open record carried unchanged from the base belongs to an earlier change, not to this one', () => {
+  // stacked changes: E-0001 is still open on the base; this change adds E-0002 only
+  const more = structuredClone(schema);
+  more.classes.Sensor = { definition: 'A detector.', attributes: {} };
+  const g2 = structuredClone(graph);
+  g2.nodes.push({ id: 'S:1', type: 'Sensor', attrs: {} });
+  const e2 = record({ id: 'E-0002', title: 'Sensors', elements: ['class:Sensor'] });
+  assert.deepEqual(checkRecords(state(schema, [record()]), state(more, [record(), e2], { prep: g2 })), []);
+  // but if the earlier record is edited here, it is part of this change again
+  const edited = record({ why: 'reworded' });
+  assert.deepEqual(rules(checkRecords(state(schema, [record()]), state(more, [edited, e2], { prep: g2 }))),
+    ['stale:E-0001:class:Fixture', 'stale:E-0001:inv:INV-1', 'stale:E-0001:link:MUTATED_FROM']);
+});
