@@ -1,0 +1,13 @@
+{
+  "id": "E-0004",
+  "title": "A seeded defect has a lineage",
+  "elements": [
+    "inv:INV-1"
+  ],
+  "why": "A seeded defect that is not derived from a good fixture cannot show what the sensor must notice.",
+  "without": "The seeded defect with its lineage removed goes unnoticed.",
+  "alternatives": [
+    "A minimum cardinality of 1 on MUTATED_FROM: wrong for good fixtures, which have none."
+  ],
+  "decision": null
+}

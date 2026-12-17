@@ -1,0 +1,13 @@
+{
+  "id": "E-0003",
+  "title": "Inferential sensors",
+  "elements": [
+    "value:Sensor.kind=inferential"
+  ],
+  "why": "Faithfulness of a paraphrase is judged by a model, not computed.",
+  "without": "The faithfulness judge has no kind it may take.",
+  "alternatives": [
+    "Record a judge as human: hides that a model decides."
+  ],
+  "decision": null
+}

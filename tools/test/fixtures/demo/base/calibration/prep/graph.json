@@ -1,0 +1,28 @@
+{
+  "title": "HIV PrEP (demo)",
+  "note": "Demo for the review views and the tests. Not a proposal: the real schema starts empty.",
+  "nodes": [
+    {
+      "id": "SENSOR:verbatim",
+      "type": "Sensor",
+      "attrs": {
+        "kind": "computational",
+        "owner": "smart-kg"
+      }
+    },
+    {
+      "id": "FM:paraphrase",
+      "type": "FailureMode",
+      "attrs": {
+        "title": "Paraphrase stored as verbatim"
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "SENSOR:verbatim",
+      "type": "DETECTS",
+      "to": "FM:paraphrase"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "name": "demo",
+  "version": "0.2.0",
+  "note": "Demo for the review views and the tests. Not a proposal: the real schema starts empty.",
+  "classes": {
+    "Sensor": {
+      "definition": "Detects one named failure mode in an artefact and reports findings. Never decides pass or fail.",
+      "attributes": {
+        "kind": {
+          "type": "enum",
+          "values": [
+            "computational",
+            "human",
+            "inferential"
+          ],
+          "required": true,
+          "definition": "How it detects."
+        }
+      }
+    },
+    "FailureMode": {
+      "definition": "A named way content can go wrong, stated so that a sensor can look for it.",
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "definition": "A short name."
+        }
+      }
+    },
+    "Fixture": {
+      "definition": "An example a sensor is run on, with the findings it should produce.",
+      "attributes": {
+        "kind": {
+          "type": "enum",
+          "values": [
+            "good",
+            "bad",
+            "seeded-defect"
+          ],
+          "required": true,
+          "definition": "Its role in testing the sensor."
+        },
+        "note": {
+          "type": "string",
+          "definition": "What was done to it."
+        }
+      }
+    }
+  },
+  "links": {
+    "DETECTS": {
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "FailureMode"
+      ],
+      "min": 1,
+      "max": "*",
+      "definition": "The failure mode a sensor looks for."
+    },
+    "TESTS": {
+      "from": [
+        "Fixture"
+      ],
+      "to": [
+        "Sensor"
+      ],
+      "min": 1,
+      "max": "*",
+      "definition": "The sensor a fixture is run on."
+    },
+    "MUTATED_FROM": {
+      "from": [
+        "Fixture"
+      ],
+      "to": [
+        "Fixture"
+      ],
+      "min": 0,
+      "max": "1",
+      "definition": "The good fixture a seeded defect was made from."
+    }
+  },
+  "invariants": {
+    "INV-1": {
+      "definition": "A seeded defect is mutated from a good fixture.",
+      "rule": {
+        "kind": "requires-link",
+        "class": "Fixture",
+        "when": {
+          "kind": "seeded-defect"
+        },
+        "link": "MUTATED_FROM",
+        "direction": "out",
+        "min": 1
+      }
+    }
+  }
+}

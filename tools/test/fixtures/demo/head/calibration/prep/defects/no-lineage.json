@@ -1,0 +1,15 @@
+{
+  "title": "A seeded defect without its lineage",
+  "patch": {
+    "remove_links": [
+      {
+        "from": "FIXTURE:quote-paraphrased",
+        "type": "MUTATED_FROM",
+        "to": "FIXTURE:quote-good"
+      }
+    ]
+  },
+  "expect": [
+    "inv:INV-1"
+  ]
+}

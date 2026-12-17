@@ -1,0 +1,15 @@
+{
+  "title": "A sensor kind the schema does not have",
+  "patch": {
+    "set": [
+      {
+        "id": "SENSOR:verbatim",
+        "attr": "kind",
+        "value": "oracle"
+      }
+    ]
+  },
+  "expect": [
+    "bad-value:attr:Sensor.kind"
+  ]
+}

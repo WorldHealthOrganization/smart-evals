@@ -1,0 +1,69 @@
+{
+  "title": "HIV PrEP (demo)",
+  "note": "Demo for the review views and the tests. Not a proposal: the real schema starts empty.",
+  "nodes": [
+    {
+      "id": "SENSOR:verbatim",
+      "type": "Sensor",
+      "attrs": {
+        "kind": "computational"
+      }
+    },
+    {
+      "id": "SENSOR:faithfulness",
+      "type": "Sensor",
+      "attrs": {
+        "kind": "inferential"
+      }
+    },
+    {
+      "id": "FM:paraphrase",
+      "type": "FailureMode",
+      "attrs": {
+        "title": "Paraphrase recorded as a verbatim quote"
+      }
+    },
+    {
+      "id": "FIXTURE:quote-good",
+      "type": "Fixture",
+      "attrs": {
+        "kind": "good"
+      }
+    },
+    {
+      "id": "FIXTURE:quote-paraphrased",
+      "type": "Fixture",
+      "attrs": {
+        "kind": "seeded-defect",
+        "note": "One word of the quote changed."
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "SENSOR:verbatim",
+      "type": "DETECTS",
+      "to": "FM:paraphrase"
+    },
+    {
+      "from": "SENSOR:faithfulness",
+      "type": "DETECTS",
+      "to": "FM:paraphrase"
+    },
+    {
+      "from": "FIXTURE:quote-good",
+      "type": "TESTS",
+      "to": "SENSOR:verbatim"
+    },
+    {
+      "from": "FIXTURE:quote-paraphrased",
+      "type": "TESTS",
+      "to": "SENSOR:verbatim"
+    },
+    {
+      "from": "FIXTURE:quote-paraphrased",
+      "type": "MUTATED_FROM",
+      "to": "FIXTURE:quote-good"
+    }
+  ]
+}

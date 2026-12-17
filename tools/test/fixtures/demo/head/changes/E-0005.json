@@ -1,0 +1,14 @@
+{
+  "id": "E-0005",
+  "title": "Drop the sensor owner; sharpen the failure-mode definition",
+  "elements": [
+    "attr:Sensor.owner",
+    "class:FailureMode"
+  ],
+  "why": "Ownership will come with roles; a failure mode must be stated so a sensor can look for it.",
+  "without": "Two places to record an owner; a definition that admits vague failure modes.",
+  "alternatives": [
+    "Keep owner until roles exist."
+  ],
+  "decision": null
+}

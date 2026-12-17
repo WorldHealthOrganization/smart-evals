@@ -1,0 +1,20 @@
+{
+  "id": "E-0001",
+  "title": "Sensors and the failure modes they detect",
+  "elements": [
+    "class:Sensor",
+    "class:FailureMode",
+    "link:DETECTS"
+  ],
+  "why": "A check has to say what it looks for, so that a missed defect can be traced to a missing sensor.",
+  "without": "The verbatim sensor and the paraphrase failure mode have no type, and nothing says one detects the other.",
+  "alternatives": [
+    "A sensor with a free-text description of what it detects: not checkable."
+  ],
+  "decision": {
+    "outcome": "accepted",
+    "by": "demo reviewer",
+    "date": "2026-12-12",
+    "link": ""
+  }
+}

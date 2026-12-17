@@ -1,0 +1,49 @@
+{
+  "name": "demo",
+  "version": "0.1.0",
+  "note": "Demo for the review views and the tests. Not a proposal: the real schema starts empty.",
+  "classes": {
+    "Sensor": {
+      "definition": "Detects one named failure mode in an artefact and reports findings. Never decides pass or fail.",
+      "attributes": {
+        "kind": {
+          "type": "enum",
+          "values": [
+            "computational",
+            "human"
+          ],
+          "required": true,
+          "definition": "How it detects."
+        },
+        "owner": {
+          "type": "string",
+          "definition": "Who maintains it."
+        }
+      }
+    },
+    "FailureMode": {
+      "definition": "A named way content can go wrong.",
+      "attributes": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "definition": "A short name."
+        }
+      }
+    }
+  },
+  "links": {
+    "DETECTS": {
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "FailureMode"
+      ],
+      "min": 1,
+      "max": "*",
+      "definition": "The failure mode a sensor looks for."
+    }
+  },
+  "invariants": {}
+}

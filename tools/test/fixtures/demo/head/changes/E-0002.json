@@ -1,0 +1,15 @@
+{
+  "id": "E-0002",
+  "title": "Fixtures, and the seeded defects made from them",
+  "elements": [
+    "class:Fixture",
+    "link:TESTS",
+    "link:MUTATED_FROM"
+  ],
+  "why": "A sensor is unproven until it has been seen catching a defect planted in a good example.",
+  "without": "The good quote and its paraphrased copy cannot be recorded, nor which sensor they test.",
+  "alternatives": [
+    "Fixtures as files beside the sensor code, outside the graph: lineage and coverage cannot be queried."
+  ],
+  "decision": null
+}
