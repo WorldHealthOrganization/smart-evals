@@ -31,3 +31,94 @@ $fa-page-bar-fg: #fff;
     }
   }
 }
+
+// The thin menu on the left, as on folio-assistant's site (its .fa-nav: 56px folded, 264px open, #f6f8fa,
+// glyphs 2rem on #e5d9f2). Folded, only the glyphs of the top-level pages show; pointing at the rail or focusing
+// it opens it over the page; the button at its foot (assets/js/rail.js) pins it open, and then the page moves over.
+$rail: 56px;
+$rail-open: 16.5rem;
+$rail-bg: #f6f8fa;
+$rail-ease: 0.15s ease;
+
+.rail-glyph {
+  display: inline-flex;
+  flex: 0 0 2rem;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 3px;
+  background-color: #e5d9f2;
+  color: #311452;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.rail-pin { display: none; }
+
+@media (min-width: 50rem) {
+  .side-bar {
+    width: $rail !important;
+    min-width: 0 !important;
+    align-items: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: $rail-bg;
+    z-index: 101;
+    transition: width $rail-ease, box-shadow $rail-ease;
+
+    .site-header, .site-nav { width: $rail-open; flex-shrink: 0; }
+    .site-footer { display: none !important; } // the theme shows it with .d-md-block, which is !important
+    .site-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-left: 0.75rem;
+      white-space: nowrap;
+    }
+    .site-nav > .nav-list > .nav-list-item > .nav-list-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-left: 0.75rem;
+      white-space: nowrap;
+    }
+    .nav-list-item.active > .nav-list-link .rail-glyph {
+      background-color: $fa-page-bar-bg;
+      color: $fa-page-bar-fg;
+    }
+  }
+
+  .side-bar:hover, .side-bar:focus-within, .rail-open .side-bar { width: $rail-open !important; }
+  .side-bar:hover, .side-bar:focus-within { box-shadow: 2px 0 10px rgba(0, 0, 0, 0.12); }
+  .rail-open .side-bar { box-shadow: none; }
+
+  // folded: what has no glyph is not shown
+  html:not(.rail-open) .side-bar:not(:hover):not(:focus-within) {
+    .nav-list .nav-list, .nav-list-expander { display: none; }
+  }
+
+  .side-bar + .main {
+    max-width: none;
+    margin-left: $rail !important;
+    transition: margin-left $rail-ease;
+  }
+  .rail-open .side-bar + .main { margin-left: $rail-open !important; }
+
+  .rail-pin {
+    display: flex;
+    position: sticky;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    width: $rail;
+    height: 2.75rem;
+    margin-top: auto;
+    flex-shrink: 0;
+    background-color: $rail-bg;
+    color: #1f2328;
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+}
