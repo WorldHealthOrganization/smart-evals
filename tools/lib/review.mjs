@@ -157,10 +157,40 @@ function examplesOf(head, w, adds) {
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-export function renderPage(model) {
+// The page written on its own (evals.mjs page) gets what the site's theme gives it there: folio-assistant's page bar
+// and the theme's typography and tables.
+const STANDALONE_CSS = `body.review-standalone { margin: 0; color: #5c5962; background: #fff; font: 16px/1.5 system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif; }
+.review-standalone .page-bar { display: flex; align-items: center; height: 60px; padding: 0 24px; background: #2d4271; color: #fff; font-weight: 600; }
+.review-standalone .review-page { padding: 24px 32px; max-width: 66.5rem; }
+.review-standalone h1 { color: #27262b; font-size: 2rem; font-weight: 300; line-height: 1.25; }
+.review-standalone h2 { color: #27262b; font-size: 1.5rem; font-weight: 500; }
+.review-standalone a { color: #7253ed; }
+.review-standalone table { border-collapse: collapse; font-size: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 3px 10px rgba(0,0,0,.08); border-radius: 4px; }
+.review-standalone th, .review-standalone td { padding: .5rem .75rem; border-bottom: 1px solid #eeebee; }
+.review-standalone th { font-weight: 600; }
+.review-standalone code { font-family: "SFMono-Regular", menlo, consolas, monospace; font-size: .75em; background: #f5f6fa; border: 1px solid #eeebee; border-radius: 4px; padding: .2em .15em; }`;
+
+// renderPage(model)                     a self-contained HTML file
+// renderPage(model, { fragment: true }) the same page as a part of another one (the site's layout): its styles,
+//                                       all under .review-page, its markup, the model and the scripts
+export function renderPage(model, { fragment = false } = {}) {
   const css = readFileSync(join(here, 'kg-view.css'), 'utf8') + '\n' + readFileSync(join(here, 'review.css'), 'utf8');
   const js = readFileSync(join(here, 'kg-view.js'), 'utf8') + '\n' + readFileSync(join(here, 'review-client.js'), 'utf8');
   const data = JSON.stringify(model).replace(/</g, '\\u003c');
+  const part = `<style>
+${css}
+</style>
+<div class="review-page">
+<div id="review-top"></div>
+<div id="review-tabs"></div>
+<div id="review-view"></div>
+</div>
+<script type="application/json" id="model">${data}</script>
+<script>
+${js}
+</script>
+`;
+  if (fragment) return part;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -168,18 +198,12 @@ export function renderPage(model) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schema change review</title>
 <style>
-${css}
+${STANDALONE_CSS}
 </style>
 </head>
-<body>
-<header id="top"></header>
-<nav id="tabs"></nav>
-<main id="view"></main>
-<script type="application/json" id="model">${data}</script>
-<script>
-${js}
-</script>
-</body>
+<body class="review-standalone">
+<div class="page-bar">SMART evals</div>
+${part}</body>
 </html>
 `;
 }
