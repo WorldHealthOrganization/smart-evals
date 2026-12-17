@@ -1,17 +1,23 @@
-# Checks every change and publishes the site (just-the-docs): the eval KG and the smart-kg layers as graphs and
-# tables, the glossary, and the review page.
+# Checks every change, and publishes the site (just-the-docs) for every branch, so its output can be seen
+# before it is merged:
 #
-# The site is generated here and never committed. Pull requests run the checks and build the site, so a
-# reviewer can download it (artifact "site"); only main deploys to GitHub Pages.
-# The smart-kg layers are read from WorldHealthOrganization/smart-kg on GitHub (main, compared with main unless
-# the run is started by hand with other refs).
+#   https://<owner>.github.io/smart-evals/                       main
+#   https://<owner>.github.io/smart-evals/branches/<branch>/      any other branch, rebuilt on every push
+#   https://<owner>.github.io/smart-evals/branches/              the list of branch previews
+#
+# GitHub Pages serves the gh-pages branch; this workflow writes to it, one folder per branch. Deleting a branch
+# removes its preview (the delete event runs the workflow as it is on main).
+#
+# A branch is compared with the base of its open pull request, or with main if it has none; main is compared
+# with its previous commit. The smart-kg layers are read from WorldHealthOrganization/smart-kg (main, compared
+# with main, unless started by hand with other refs).
 
 name: Checks and site
 
 on:
   push:
-    branches: [main]
   pull_request:
+  delete:
   workflow_dispatch:
     inputs:
       kg_base:
@@ -25,85 +31,188 @@ permissions:
   contents: read
 
 concurrency:
-  group: site-${{ github.ref }}
+  group: site-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Check and build
+  where:
+    name: What to compare with
+    if: github.event_name != 'delete'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      base: ${{ steps.base.outputs.base }}
+      label: ${{ steps.base.outputs.label }}
+      branch: ${{ steps.base.outputs.branch }}
+    steps:
+      - id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="${{ github.head_ref || github.ref_name }}"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.base_ref }}"
+          elif [ "$branch" = "main" ]; then
+            echo "base=HEAD~1" >> "$GITHUB_OUTPUT"; echo "label=the previous commit" >> "$GITHUB_OUTPUT"; exit 0
+          else
+            base=$(gh pr list -R "$GITHUB_REPOSITORY" --head "$branch" --state open --json baseRefName --jq '.[0].baseRefName // ""')
+            base="${base:-main}"
+          fi
+          echo "base=origin/$base" >> "$GITHUB_OUTPUT"; echo "label=$base" >> "$GITHUB_OUTPUT"
+
+  check:
+    name: Tests and checks
+    needs: where
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Tests of the tools
+        run: node --test "tools/test/*.test.mjs"
+      - name: Check the change against ${{ needs.where.outputs.label }}
+        run: node tools/bin/evals.mjs check --repo . --base "${{ needs.where.outputs.base }}"
 
+  site:
+    name: Build the site
+    needs: where
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
 
-      - name: Tests of the tools
-        run: node --test "tools/test/*.test.mjs"
-
-      - id: base
-        name: What to compare with
+      - id: dest
+        name: Where it is published
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            echo "ref=origin/${{ github.base_ref }}" >> "$GITHUB_OUTPUT"; echo "label=${{ github.base_ref }}" >> "$GITHUB_OUTPUT"
-          else
-            echo "ref=HEAD~1" >> "$GITHUB_OUTPUT"; echo "label=the previous commit" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Check the change
-        run: node tools/bin/evals.mjs check --repo . --base "${{ steps.base.outputs.ref }}"
+          branch="${{ needs.where.outputs.branch }}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [ "$branch" = "main" ]; then dir=""; else dir="branches/$branch"; fi
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "baseurl=/$repo${dir:+/$dir}" >> "$GITHUB_OUTPUT"
 
       - name: Generate the site
-        if: always()
         run: >
           node tools/bin/build-site.mjs --out site
-          --base "${{ steps.base.outputs.ref }}" --base-label "${{ steps.base.outputs.label }}"
-          --head-label "${{ github.head_ref || github.ref_name }}"
+          --base "${{ needs.where.outputs.base }}" --base-label "${{ needs.where.outputs.label }}"
+          --head-label "${{ needs.where.outputs.branch }}"
           --kg-base "${{ inputs.kg_base || 'main' }}" --kg-head "${{ inputs.kg_head || 'main' }}"
 
       - uses: ruby/setup-ruby@v1
-        if: always()
         with:
           ruby-version: '3.3'
           bundler-cache: true
           working-directory: site
 
-      - id: pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-
       - name: Jekyll build (just-the-docs)
-        if: always()
         working-directory: site
         env:
           JEKYLL_ENV: production
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path || '/smart-evals' }}" -d ../_site
+        run: bundle exec jekyll build --baseurl "${{ steps.dest.outputs.baseurl }}" -d ../_site
 
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name == 'pull_request'
         with:
           name: site
           path: _site
 
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
-        with:
-          path: _site
-
-  deploy:
-    name: Deploy
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+  publish:
+    name: Publish to GitHub Pages
+    needs: [where, site]
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: write
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh
+      - name: Write the site into gh-pages
+        env:
+          BRANCH: ${{ needs.where.outputs.branch }}
+        run: |
+          set -e
+          cd gh
+          if [ "$BRANCH" = "main" ]; then
+            # main is the root; keep the branch previews
+            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name branches ! -name .nojekyll -exec rm -rf {} +
+            cp -r ../_site/. .
+          else
+            dir="branches/$BRANCH"
+            rm -rf "$dir" && mkdir -p "$dir" && cp -r ../_site/. "$dir/"
+            printf '%s\n%s\n%s\n' "$BRANCH" "$GITHUB_SHA" "$(date -u '+%Y-%m-%d %H:%M UTC')" > "$dir/.preview"
+          fi
+          touch .nojekyll
+      - name: List the branch previews
+        run: |
+          cd gh
+          mkdir -p branches
+          {
+            echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Branch previews</title>'
+            echo '<style>body{font:15px system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem}td,th{padding:4px 12px 4px 0;text-align:left}code{font-size:13px}</style></head><body>'
+            echo "<h1>Branch previews of ${GITHUB_REPOSITORY#*/}</h1><p><a href=\"../\">main</a> · each branch is rebuilt on every push and removed when the branch is deleted.</p>"
+            echo '<table><tr><th>Branch</th><th>Commit</th><th>Built</th></tr>'
+            find branches -name .preview | sort | while read -r f; do
+              d=$(dirname "$f"); b=$(sed -n 1p "$f"); c=$(sed -n 2p "$f"); t=$(sed -n 3p "$f")
+              echo "<tr><td><a href=\"${d#branches/}/\">$b</a></td><td><a href=\"https://github.com/$GITHUB_REPOSITORY/commit/$c\"><code>${c:0:7}</code></a></td><td>$t</td></tr>"
+            done
+            echo '</table></body></html>'
+          } > branches/index.html
+          [ -f index.html ] || echo '<!DOCTYPE html><meta charset="utf-8"><title>smart-evals</title><p>Nothing is published from main yet. See the <a href="branches/">branch previews</a>.</p>' > index.html
+      - name: Push
+        env:
+          BRANCH: ${{ needs.where.outputs.branch }}
+        run: |
+          cd gh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing to publish"; exit 0; }
+          git commit -q -m "Publish $BRANCH at ${GITHUB_SHA:0:7}"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase -q; done
+          exit 1
+      - name: Where to look
+        run: |
+          owner="${GITHUB_REPOSITORY%%/*}"; repo="${GITHUB_REPOSITORY#*/}"
+          b="${{ needs.where.outputs.branch }}"
+          if [ "$b" = "main" ]; then u="https://${owner,,}.github.io/$repo/"; else u="https://${owner,,}.github.io/$repo/branches/$b/"; fi
+          echo "Preview: $u" >> "$GITHUB_STEP_SUMMARY"
+
+  remove:
+    name: Remove the preview of a deleted branch
+    if: github.event_name == 'delete' && github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - env:
+          BRANCH: ${{ github.event.ref }}
+        run: |
+          [ -d "branches/$BRANCH" ] || { echo "no preview for $BRANCH"; exit 0; }
+          git rm -rq "branches/$BRANCH"
+          sed -i "\#href=\"$BRANCH/\"#d" branches/index.html || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Remove the preview of $BRANCH" && git push

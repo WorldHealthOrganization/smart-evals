@@ -114,7 +114,7 @@
     const allGroups = M.groups.map(g => g.id);
     const want = (el.dataset.groups || '').split(',').map(s => s.trim()).filter(Boolean);
     const st = {
-      mode: 'overlay',
+      mode: ['before', 'after'].includes(el.dataset.mode) ? el.dataset.mode : 'overlay',
       groups: new Set(want.length ? want.filter(g => allGroups.includes(g)) : allGroups),
       onlyChanges: false,
       attrs: el.dataset.attrs !== 'off',
@@ -448,7 +448,11 @@
     refresh();
   }
 
+  // for pages that draw their views later (the review page): KgView.mount(element, model)
+  window.KgView = { mount: (el, M) => mount(el, M) };
+
   document.querySelectorAll('.kg-view').forEach(el => {
+    if (el.dataset.manual != null) return;
     el.textContent = 'Loading the graph…';
     const embedded = el.dataset.model && document.getElementById(el.dataset.model);
     const load = embedded ? Promise.resolve(JSON.parse(embedded.textContent)) : fetch(el.dataset.src).then(r => { if (!r.ok) throw new Error(`${el.dataset.src}: ${r.status}`); return r.json(); });
