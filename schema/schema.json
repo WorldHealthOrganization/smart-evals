@@ -1,6 +1,6 @@
 {
   "name": "SMART eval KG",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "classes": {
     "Actor": {
       "tier": 1,
@@ -183,6 +183,67 @@
         }
       }
     },
+    "Approval": {
+      "tier": 4,
+      "definition": "A decision on a change proposal by an actor. Where a rule requires it, the approver is a human and is not the proposer.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "decision": {
+          "type": "enum",
+          "values": [
+            "approve",
+            "reject",
+            "request-changes"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "purpose": {
+          "type": "enum",
+          "values": [
+            "change",
+            "applicability",
+            "waiver"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "comment": {
+          "type": "string",
+          "definition": ""
+        },
+        "expires_at": {
+          "type": "date",
+          "definition": "Required for a waiver (INV-36)"
+        }
+      }
+    },
     "Artifact": {
       "tier": 1,
       "definition": "One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported).",
@@ -325,6 +386,36 @@
         }
       }
     },
+    "AuditEvent": {
+      "tier": 4,
+      "definition": "An append-only record of an action and its result: who did it, and on what.",
+      "attributes": {
+        "action": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "result": {
+          "type": "enum",
+          "values": [
+            "allowed",
+            "denied",
+            "error"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "detail": {
+          "type": "text",
+          "definition": ""
+        }
+      }
+    },
     "Baseline": {
       "tier": 2,
       "definition": "A snapshot of accepted findings for a specification and policy. Gates use it as a ratchet: no worse than the baseline.",
@@ -401,6 +492,601 @@
         },
         "taken_at": {
           "type": "date",
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "Bundle": {
+      "tier": 4,
+      "definition": "Compiled output built from the same sources in two kinds: agent-visible and trusted. The agent only ever receives the first.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "agent-visible",
+            "trusted"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "contents_hash": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "compiled_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "ChangeProposal": {
+      "tier": 4,
+      "definition": "A proposed change to governed nodes, with its direction (tighten or loosen) and a risk class derived from what it touches.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "diff_hash": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "state": {
+          "type": "enum",
+          "values": [
+            "open",
+            "under-review",
+            "approved",
+            "rejected",
+            "applied",
+            "withdrawn"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "direction": {
+          "type": "enum",
+          "values": [
+            "tighten",
+            "loosen",
+            "neutral",
+            "not-applicable"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "risk_class": {
+          "type": "enum",
+          "values": [
+            "low",
+            "elevated",
+            "protected"
+          ],
+          "required": true,
+          "definition": "Derived from targets"
+        },
+        "rationale": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "ContentClass": {
+      "tier": 4,
+      "definition": "A node class of the content ontology, such as recommendation, remark or evidence at l1, or decision-support-logic at l2. Content nodes are instances of a class.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "definition": "E.g. recommendation, remark, evidence"
+        },
+        "min_derivation": {
+          "type": "enum",
+          "values": [
+            "derived",
+            "inferred",
+            "decided"
+          ],
+          "definition": "The lowest provenance label a node of this class may carry"
+        },
+        "iri_pattern": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "ContentGraph": {
+      "tier": 4,
+      "definition": "A smart-kg graph document for one specification at one ontology version, with a hash of the source it was derived from. The harness references it; it does not copy it.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "ontology_version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "was_derived_from": {
+          "type": "string",
+          "required": true,
+          "definition": "Sha256 of the source the graph was built from"
+        },
+        "generated_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "scope": {
+          "type": "enum",
+          "values": [
+            "l1",
+            "l2",
+            "l2-bpmn",
+            "l2-dmn",
+            "l3",
+            "all"
+          ],
+          "definition": ""
+        }
+      }
+    },
+    "ContentLayer": {
+      "tier": 4,
+      "definition": "One layer of the smart-kg content ontology: l1 narrative, l2 operational, l2-bpmn, l2-dmn or l3 computable. Carries the ontology version and whether its classes are enumerated here.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "layer_id": {
+          "type": "enum",
+          "values": [
+            "l1",
+            "l2",
+            "l2-bpmn",
+            "l2-dmn",
+            "l3"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "ontology_version": {
+          "type": "string",
+          "required": true,
+          "definition": "The smart-kg ontologyVersion this layer was read at"
+        },
+        "enumerated": {
+          "type": "boolean",
+          "required": true,
+          "definition": "False when the class list was not available when the schema was written"
+        },
+        "scope": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "ContentNode": {
+      "tier": 4,
+      "definition": "A node in a content graph, such as a recommendation or a decision table rule, with its class, resolution status and how it was derived. The harness keeps only the nodes that tests, findings or changes point at.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "node_id": {
+          "type": "string",
+          "required": true,
+          "definition": "Id inside the content graph"
+        },
+        "label": {
+          "type": "string",
+          "definition": ""
+        },
+        "resolution_status": {
+          "type": "enum",
+          "values": [
+            "unresolved",
+            "resolved",
+            "ambiguous"
+          ],
+          "definition": ""
+        },
+        "matched_on": {
+          "type": "string",
+          "definition": ""
+        },
+        "derivation": {
+          "type": "enum",
+          "values": [
+            "derived",
+            "inferred",
+            "decided"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "note": {
+          "type": "string",
+          "definition": ""
+        },
+        "evidence": {
+          "type": "string",
+          "definition": ""
+        },
+        "evidence_at": {
+          "type": "date",
+          "definition": "Required when decided"
+        },
+        "content_hash": {
+          "type": "string",
+          "definition": "Hash of the node's source text, to compare a corrected source node by node"
+        }
+      }
+    },
+    "ContentPredicate": {
+      "tier": 4,
+      "definition": "An edge predicate of the content ontology, such as supportedBy or hasRemark at l1, or implementedBy between layers. Statements use exactly one predicate.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "definition": "E.g. supportedBy, hasRemark, definedIn"
+        },
+        "domain": {
+          "type": "string",
+          "definition": "Class names; not recorded where the ontology table was not readable"
+        },
+        "range": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "ContentStatement": {
+      "tier": 4,
+      "definition": "A content edge: source node, predicate, target node. Records whether it was derived, inferred or decided, and requires a note and evidence unless derived.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "qualifier": {
+          "type": "string",
+          "definition": ""
+        },
+        "derivation": {
+          "type": "enum",
+          "values": [
+            "derived",
+            "inferred",
+            "decided"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "note": {
+          "type": "string",
+          "definition": "Required unless derived (INV-24)"
+        },
+        "evidence": {
+          "type": "string",
+          "definition": "Required unless derived (INV-24)"
+        },
+        "flag_ref": {
+          "type": "string",
+          "definition": ""
+        },
+        "skill": {
+          "type": "string",
+          "definition": "The skill or tool that produced it"
+        }
+      }
+    },
+    "Dialect": {
+      "tier": 4,
+      "definition": "A layer of Gherkin step catalog (core, sensing, domain or project). Dialects extend one another.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "layer": {
+          "type": "enum",
+          "values": [
+            "core",
+            "sensing",
+            "domain",
+            "project"
+          ],
           "required": true,
           "definition": ""
         }
@@ -1313,6 +1999,47 @@
         },
         "prompt_ref": {
           "type": "uri",
+          "definition": ""
+        }
+      }
+    },
+    "ModelElement": {
+      "tier": 4,
+      "definition": "An element of an architecture model, such as an ArchiMate element or a WHO reference-architecture element, that scenarios can cover.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "element_id": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "layer": {
+          "type": "string",
+          "definition": ""
+        },
+        "source_model": {
+          "type": "string",
           "definition": ""
         }
       }
@@ -2333,6 +3060,134 @@
         }
       }
     },
+    "SensorPlugin": {
+      "tier": 4,
+      "definition": "The deployable ITB plugin that implements a sensor. Its manifest is generated from this node and can be augmented by hand through an overrides layer.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "distribution": {
+          "type": "enum",
+          "values": [
+            "oci",
+            "other"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "image_ref": {
+          "type": "string",
+          "definition": ""
+        },
+        "manifest_ref": {
+          "type": "uri",
+          "required": true,
+          "definition": ""
+        },
+        "rest_endpoint": {
+          "type": "string",
+          "definition": ""
+        },
+        "applies_when": {
+          "type": "text",
+          "definition": "Machine-checkable discovery conditions"
+        },
+        "signed": {
+          "type": "boolean",
+          "definition": ""
+        },
+        "manifest_generation": {
+          "type": "enum",
+          "values": [
+            "generated",
+            "generated-with-overrides",
+            "manual"
+          ],
+          "required": true,
+          "definition": "Default: generated from this node"
+        },
+        "manifest_overrides_ref": {
+          "type": "uri",
+          "definition": "Hand-written augmentation merged over the generated manifest"
+        },
+        "generated_manifest_hash": {
+          "type": "string",
+          "definition": "Hash of the manifest generated from this node, to detect drift"
+        }
+      }
+    },
     "SensorRun": {
       "tier": 1,
       "definition": "One execution of a sensor on an artifact with its effective parameters. Append-only.",
@@ -2491,6 +3346,43 @@
         },
         "release_stream": {
           "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "StepDefinition": {
+      "tier": 4,
+      "definition": "A step pattern that maps human-readable Gherkin to a sensor invocation or a policy evaluation, with its verdict mapping.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "pattern": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "verdict_mapping": {
+          "type": "text",
           "definition": ""
         }
       }
@@ -2761,6 +3653,60 @@
         }
       }
     },
+    "TestRun": {
+      "tier": 4,
+      "definition": "One execution of a bundle against a specification in an environment, possibly through an ITB session. Append-only.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "trigger": {
+          "type": "enum",
+          "values": [
+            "edit",
+            "pr",
+            "nightly",
+            "gate",
+            "holdout",
+            "eval"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "itb_session_ref": {
+          "type": "string",
+          "definition": ""
+        },
+        "started_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "finished_at": {
+          "type": "date",
+          "definition": ""
+        }
+      }
+    },
     "Tripwire": {
       "tier": 2,
       "definition": "A meta-sensor over the harness itself, for example a diff that adds suppressions or weakens a threshold. It can alert, block or require a human.",
@@ -2947,6 +3893,42 @@
       "max": "*",
       "definition": ""
     },
+    "APPROVAL_OF": {
+      "tier": 4,
+      "from": [
+        "Approval"
+      ],
+      "to": [
+        "ChangeProposal"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "APPROVAL_OF_CONDITION": {
+      "tier": 4,
+      "from": [
+        "Approval"
+      ],
+      "to": [
+        "ApplicabilityCondition"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "purpose applicability: a human accepted the condition, or ruled on a doubtful case"
+    },
+    "APPROVED_BY": {
+      "tier": 4,
+      "from": [
+        "Approval"
+      ],
+      "to": [
+        "Actor"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
     "APPROVER_ROLES": {
       "tier": 3,
       "from": [
@@ -2954,6 +3936,46 @@
       ],
       "to": [
         "Role"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "AUDIT_OF": {
+      "tier": 4,
+      "from": [
+        "AuditEvent"
+      ],
+      "to": [
+        "ApplicabilityCondition",
+        "Artifact",
+        "Baseline",
+        "ContentGraph",
+        "Dialect",
+        "Environment",
+        "Eval",
+        "EvalDataset",
+        "FailureMode",
+        "FeedbackChannel",
+        "Fixture",
+        "GamingMode",
+        "Judge",
+        "Outcome",
+        "OutcomeAnchor",
+        "Parameter",
+        "PermissionRule",
+        "Policy",
+        "Profile",
+        "ResourceClass",
+        "Role",
+        "Rubric",
+        "Sensor",
+        "SensorPlugin",
+        "Specification",
+        "Store",
+        "Suite",
+        "Suppression",
+        "Tripwire"
       ],
       "min": 0,
       "max": "*",
@@ -3019,6 +4041,58 @@
       "max": "*",
       "definition": ""
     },
+    "CHANGES": {
+      "tier": 4,
+      "from": [
+        "ChangeProposal"
+      ],
+      "to": [
+        "ApplicabilityCondition",
+        "Artifact",
+        "Baseline",
+        "ContentGraph",
+        "Dialect",
+        "Environment",
+        "Eval",
+        "EvalDataset",
+        "FailureMode",
+        "FeedbackChannel",
+        "Fixture",
+        "GamingMode",
+        "Judge",
+        "Outcome",
+        "OutcomeAnchor",
+        "Parameter",
+        "PermissionRule",
+        "Policy",
+        "Profile",
+        "ResourceClass",
+        "Role",
+        "Rubric",
+        "Sensor",
+        "SensorPlugin",
+        "Specification",
+        "Store",
+        "Suite",
+        "Suppression",
+        "Tripwire"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "CHECKS_LAYER": {
+      "tier": 4,
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "ContentLayer"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "which content layer the sensor looks at, and at which smart-kg validation tier"
+    },
     "CITES": {
       "tier": 1,
       "from": [
@@ -3026,6 +4100,46 @@
       ],
       "to": [
         "Policy"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "CLASS_IN_LAYER": {
+      "tier": 4,
+      "from": [
+        "ContentClass"
+      ],
+      "to": [
+        "ContentLayer"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
+    "CLASS_REF": {
+      "tier": 4,
+      "from": [
+        "ContentNode"
+      ],
+      "to": [
+        "ContentClass"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
+    "COMPILED_INTO": {
+      "tier": 4,
+      "from": [
+        "Dialect",
+        "Policy",
+        "Profile",
+        "Sensor",
+        "Suite"
+      ],
+      "to": [
+        "Bundle"
       ],
       "min": 0,
       "max": "*",
@@ -3049,20 +4163,45 @@
         "Scenario"
       ],
       "to": [
-        "ArtifactType"
+        "ArtifactType",
+        "ModelElement"
       ],
       "min": 0,
       "max": "*",
       "definition": ""
+    },
+    "COVERS_CONTENT": {
+      "tier": 4,
+      "from": [
+        "Scenario"
+      ],
+      "to": [
+        "ContentClass",
+        "ContentLayer",
+        "ContentNode"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "a scenario that checks one content node, every node of a class, or a whole layer"
     },
     "CREATED_BY": {
       "tier": 1,
       "from": [
         "Actor",
         "ApplicabilityCondition",
+        "Approval",
         "Artifact",
         "ArtifactType",
         "Baseline",
+        "Bundle",
+        "ChangeProposal",
+        "ContentClass",
+        "ContentGraph",
+        "ContentLayer",
+        "ContentNode",
+        "ContentPredicate",
+        "ContentStatement",
+        "Dialect",
         "Environment",
         "Eval",
         "EvalDataset",
@@ -3074,6 +4213,7 @@
         "Fixture",
         "GamingMode",
         "Judge",
+        "ModelElement",
         "Outcome",
         "OutcomeAnchor",
         "Parameter",
@@ -3085,11 +4225,14 @@
         "Rubric",
         "Scenario",
         "Sensor",
+        "SensorPlugin",
         "SensorRun",
         "Specification",
+        "StepDefinition",
         "Store",
         "Suite",
         "Suppression",
+        "TestRun",
         "Tripwire",
         "Verdict"
       ],
@@ -3099,6 +4242,20 @@
       "min": 0,
       "max": "*",
       "definition": "materialised from facets.common.created_by"
+    },
+    "DATASET_COVERS": {
+      "tier": 4,
+      "from": [
+        "EvalDataset"
+      ],
+      "to": [
+        "ContentClass",
+        "ContentLayer",
+        "ContentNode"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "which requirements a benchmark dataset is built from"
     },
     "DATASET_INCLUDES": {
       "tier": 3,
@@ -3120,6 +4277,18 @@
       ],
       "to": [
         "Parameter"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "DEFINES_STEP": {
+      "tier": 4,
+      "from": [
+        "Dialect"
+      ],
+      "to": [
+        "StepDefinition"
       ],
       "min": 0,
       "max": "*",
@@ -3156,6 +4325,7 @@
       ],
       "to": [
         "Agent",
+        "Dialect",
         "Policy",
         "Sensor",
         "Suite",
@@ -3177,10 +4347,23 @@
       "max": "*",
       "definition": ""
     },
+    "EVIDENCE_BY": {
+      "tier": 4,
+      "from": [
+        "ContentNode"
+      ],
+      "to": [
+        "Human"
+      ],
+      "min": 0,
+      "max": 1,
+      "definition": "Required when decided"
+    },
     "EXECUTED_IN": {
       "tier": 3,
       "from": [
-        "SensorRun"
+        "SensorRun",
+        "TestRun"
       ],
       "to": [
         "Environment"
@@ -3189,13 +4372,27 @@
       "max": "*",
       "definition": ""
     },
+    "EXECUTES": {
+      "tier": 4,
+      "from": [
+        "TestRun"
+      ],
+      "to": [
+        "Bundle"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
     "EXTENDS": {
       "tier": 1,
       "from": [
+        "Dialect",
         "Policy",
         "Profile"
       ],
       "to": [
+        "Dialect",
         "Policy",
         "Profile"
       ],
@@ -3224,6 +4421,19 @@
       ],
       "to": [
         "Agent"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "FINDING_ABOUT": {
+      "tier": 4,
+      "from": [
+        "Finding"
+      ],
+      "to": [
+        "ContentNode",
+        "ContentStatement"
       ],
       "min": 0,
       "max": "*",
@@ -3265,6 +4475,54 @@
       "max": "*",
       "definition": ""
     },
+    "GRAPH_DERIVED_FROM": {
+      "tier": 4,
+      "from": [
+        "ContentGraph"
+      ],
+      "to": [
+        "Artifact"
+      ],
+      "min": 1,
+      "max": "*",
+      "definition": "the wasDerivedFrom link; a changed artifact hash makes the graph stale (INV-27)"
+    },
+    "GRAPH_HAS_NODE": {
+      "tier": 4,
+      "from": [
+        "ContentGraph"
+      ],
+      "to": [
+        "ContentNode"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "GRAPH_HAS_STATEMENT": {
+      "tier": 4,
+      "from": [
+        "ContentGraph"
+      ],
+      "to": [
+        "ContentStatement"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "GRAPH_USES_LAYER": {
+      "tier": 4,
+      "from": [
+        "ContentGraph"
+      ],
+      "to": [
+        "ContentLayer"
+      ],
+      "min": 1,
+      "max": "*",
+      "definition": ""
+    },
     "HAS_CONDITION": {
       "tier": 2,
       "from": [
@@ -3276,6 +4534,18 @@
       "min": 0,
       "max": "*",
       "definition": "the only ways a sensor, or one of its rules, may be skipped"
+    },
+    "HAS_CONTENT_GRAPH": {
+      "tier": 4,
+      "from": [
+        "Specification"
+      ],
+      "to": [
+        "ContentGraph"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
     },
     "HAS_FEATURE": {
       "tier": 1,
@@ -3334,6 +4604,8 @@
         "ApplicabilityCondition",
         "Artifact",
         "Baseline",
+        "ContentGraph",
+        "Dialect",
         "Environment",
         "Eval",
         "EvalDataset",
@@ -3352,6 +4624,7 @@
         "Role",
         "Rubric",
         "Sensor",
+        "SensorPlugin",
         "Specification",
         "Store",
         "Suite",
@@ -3374,6 +4647,18 @@
       "max": "*",
       "definition": "a deterministic eval run as ITB test scripts. The eval is the purpose, the suite is the mechanism; see INV-32"
     },
+    "IMPLEMENTED_BY": {
+      "tier": 4,
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "SensorPlugin"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "the plugin manifest is generated from the SensorPlugin node and may be augmented by hand; see INV-22"
+    },
     "INCLUDES": {
       "tier": 1,
       "from": [
@@ -3386,12 +4671,38 @@
       "max": "*",
       "definition": ""
     },
+    "INSTANCE_OF": {
+      "tier": 4,
+      "from": [
+        "ContentNode"
+      ],
+      "to": [
+        "ContentClass"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
+    "INVOKED": {
+      "tier": 4,
+      "from": [
+        "TestRun"
+      ],
+      "to": [
+        "SensorRun"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
     "IN_CLASS": {
       "tier": 3,
       "from": [
         "ApplicabilityCondition",
         "Artifact",
         "Baseline",
+        "ContentGraph",
+        "Dialect",
         "Environment",
         "Eval",
         "EvalDataset",
@@ -3410,6 +4721,7 @@
         "Role",
         "Rubric",
         "Sensor",
+        "SensorPlugin",
         "Specification",
         "Store",
         "Suite",
@@ -3422,6 +4734,56 @@
       "min": 0,
       "max": "*",
       "definition": "materialised from ResourceClass.selector"
+    },
+    "LAYER": {
+      "tier": 4,
+      "from": [
+        "ContentClass",
+        "ContentPredicate"
+      ],
+      "to": [
+        "ContentLayer"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
+    "LAYER_DERIVES_FROM": {
+      "tier": 4,
+      "from": [
+        "ContentLayer"
+      ],
+      "to": [
+        "ContentLayer"
+      ],
+      "min": 0,
+      "max": 1,
+      "definition": "l1 to l2 to l2-bpmn to l2-dmn to l3; the order of derivation"
+    },
+    "MAPS_TO": {
+      "tier": 4,
+      "from": [
+        "StepDefinition"
+      ],
+      "to": [
+        "Policy",
+        "Sensor"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "MAPS_TO_ELEMENT": {
+      "tier": 4,
+      "from": [
+        "ContentNode"
+      ],
+      "to": [
+        "ModelElement"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
     },
     "NOT_APPLICABLE_BY": {
       "tier": 2,
@@ -3441,6 +4803,8 @@
         "ApplicabilityCondition",
         "Artifact",
         "Baseline",
+        "ContentGraph",
+        "Dialect",
         "Environment",
         "Eval",
         "EvalDataset",
@@ -3459,6 +4823,7 @@
         "Role",
         "Rubric",
         "Sensor",
+        "SensorPlugin",
         "Specification",
         "Store",
         "Suite",
@@ -3478,6 +4843,8 @@
         "ApplicabilityCondition",
         "Artifact",
         "Baseline",
+        "ContentGraph",
+        "Dialect",
         "Environment",
         "Eval",
         "EvalDataset",
@@ -3496,6 +4863,7 @@
         "Role",
         "Rubric",
         "Sensor",
+        "SensorPlugin",
         "Specification",
         "Store",
         "Suite",
@@ -3521,6 +4889,30 @@
       "max": "*",
       "definition": "symmetric; the two sensors pull in opposite directions"
     },
+    "PERFORMED_BY": {
+      "tier": 4,
+      "from": [
+        "AuditEvent"
+      ],
+      "to": [
+        "Actor"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "PREDICATE_IN_LAYER": {
+      "tier": 4,
+      "from": [
+        "ContentPredicate"
+      ],
+      "to": [
+        "ContentLayer"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
     "PRODUCED": {
       "tier": 1,
       "from": [
@@ -3528,6 +4920,18 @@
       ],
       "to": [
         "Finding"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "PROPOSED_BY": {
+      "tier": 4,
+      "from": [
+        "ChangeProposal"
+      ],
+      "to": [
+        "Actor"
       ],
       "min": 0,
       "max": "*",
@@ -3557,6 +4961,18 @@
       "max": "*",
       "definition": ""
     },
+    "REALISED_IN": {
+      "tier": 4,
+      "from": [
+        "ContentNode"
+      ],
+      "to": [
+        "Artifact"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "the artifact that holds the content, such as a narrative page, a BPMN file, a DMN file or a FHIR resource"
+    },
     "RELIES_ON": {
       "tier": 3,
       "from": [
@@ -3568,6 +4984,18 @@
       "min": 0,
       "max": "*",
       "definition": "the sensors an agent-eval uses to score; each needs a recent passing sensor-eval (INV-30)"
+    },
+    "REPRESENTS": {
+      "tier": 4,
+      "from": [
+        "Artifact"
+      ],
+      "to": [
+        "ModelElement"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
     },
     "RULE_FOR": {
       "tier": 3,
@@ -3618,14 +5046,60 @@
       "max": "*",
       "definition": ""
     },
+    "STATEMENT_PREDICATE": {
+      "tier": 4,
+      "from": [
+        "ContentStatement"
+      ],
+      "to": [
+        "ContentPredicate"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
+    "STATEMENT_SOURCE": {
+      "tier": 4,
+      "from": [
+        "ContentStatement"
+      ],
+      "to": [
+        "ContentNode"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
+    "STATEMENT_TARGET": {
+      "tier": 4,
+      "from": [
+        "ContentStatement"
+      ],
+      "to": [
+        "ContentNode"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
     "SUPERSEDES": {
       "tier": 1,
       "from": [
         "Actor",
         "ApplicabilityCondition",
+        "Approval",
         "Artifact",
         "ArtifactType",
         "Baseline",
+        "Bundle",
+        "ChangeProposal",
+        "ContentClass",
+        "ContentGraph",
+        "ContentLayer",
+        "ContentNode",
+        "ContentPredicate",
+        "ContentStatement",
+        "Dialect",
         "Environment",
         "Eval",
         "EvalDataset",
@@ -3637,6 +5111,7 @@
         "Fixture",
         "GamingMode",
         "Judge",
+        "ModelElement",
         "Outcome",
         "OutcomeAnchor",
         "Parameter",
@@ -3648,20 +5123,33 @@
         "Rubric",
         "Scenario",
         "Sensor",
+        "SensorPlugin",
         "SensorRun",
         "Specification",
+        "StepDefinition",
         "Store",
         "Suite",
         "Suppression",
+        "TestRun",
         "Tripwire",
         "Verdict"
       ],
       "to": [
         "Actor",
         "ApplicabilityCondition",
+        "Approval",
         "Artifact",
         "ArtifactType",
         "Baseline",
+        "Bundle",
+        "ChangeProposal",
+        "ContentClass",
+        "ContentGraph",
+        "ContentLayer",
+        "ContentNode",
+        "ContentPredicate",
+        "ContentStatement",
+        "Dialect",
         "Environment",
         "Eval",
         "EvalDataset",
@@ -3673,6 +5161,7 @@
         "Fixture",
         "GamingMode",
         "Judge",
+        "ModelElement",
         "Outcome",
         "OutcomeAnchor",
         "Parameter",
@@ -3684,11 +5173,14 @@
         "Rubric",
         "Scenario",
         "Sensor",
+        "SensorPlugin",
         "SensorRun",
         "Specification",
+        "StepDefinition",
         "Store",
         "Suite",
         "Suppression",
+        "TestRun",
         "Tripwire",
         "Verdict"
       ],
@@ -3739,10 +5231,23 @@
       ],
       "to": [
         "Agent",
+        "Dialect",
         "Policy",
         "Sensor",
         "Suite",
         "Tripwire"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "TEST_RUN_FOR": {
+      "tier": 4,
+      "from": [
+        "TestRun"
+      ],
+      "to": [
+        "Specification"
       ],
       "min": 0,
       "max": "*",
@@ -3755,6 +5260,18 @@
       ],
       "to": [
         "EvalDataset"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "USES_DIALECT": {
+      "tier": 4,
+      "from": [
+        "Suite"
+      ],
+      "to": [
+        "Dialect"
       ],
       "min": 0,
       "max": "*",
@@ -3832,6 +5349,18 @@
       "max": "*",
       "definition": ""
     },
+    "WAIVES": {
+      "tier": 4,
+      "from": [
+        "Approval"
+      ],
+      "to": [
+        "Verdict"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "purpose waiver: a human let a failing verdict stand, with a reason and an expiry (INV-36)"
+    },
     "WATCHES": {
       "tier": 3,
       "from": [
@@ -3839,6 +5368,18 @@
       ],
       "to": [
         "ResourceClass"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "YIELDED": {
+      "tier": 4,
+      "from": [
+        "TestRun"
+      ],
+      "to": [
+        "Verdict"
       ],
       "min": 0,
       "max": "*",
