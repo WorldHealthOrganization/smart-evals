@@ -1,6 +1,6 @@
 {
   "name": "SMART eval KG",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "classes": {
     "Actor": {
       "tier": 1,
@@ -406,6 +406,343 @@
         }
       }
     },
+    "Environment": {
+      "tier": 3,
+      "definition": "Where actors run: an agent sandbox, trusted CI or a human workstation, with its network policy and credential scope. It decides what an agent can physically reach.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "agent-sandbox",
+            "trusted-ci",
+            "human-workstation"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "network_policy": {
+          "type": "text",
+          "definition": ""
+        },
+        "credential_scope": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "Eval": {
+      "tier": 3,
+      "definition": "A check of the harness or of the model working in it: a sensor eval, a judge calibration, a tripwire eval, an agent eval (the LLM benchmark) or an adversarial eval (does the LLM game the checks). Held out from agents.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "sensor-eval",
+            "agent-eval",
+            "adversarial-eval",
+            "judge-calibration",
+            "tripwire-eval"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "cadence": {
+          "type": "string",
+          "definition": ""
+        },
+        "description": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "EvalDataset": {
+      "tier": 3,
+      "definition": "The items an eval runs on, such as fixtures or benchmark tasks built from requirements, with a rotation interval and a last-rotated date so that it cannot be learned.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "rotation_interval_days": {
+          "type": "integer",
+          "required": true,
+          "definition": ""
+        },
+        "last_rotated": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "item_kind": {
+          "type": "enum",
+          "values": [
+            "requirement-task",
+            "fixture",
+            "artifact"
+          ],
+          "definition": "A requirement-task is one benchmark item, e.g. L1 sentence to L3 logic"
+        },
+        "layers": {
+          "type": "string",
+          "definition": "Content layers the items span, e.g. l1,l2,l3"
+        }
+      }
+    },
+    "EvalRun": {
+      "tier": 3,
+      "definition": "One execution of an eval with its metrics and a regression flag, and for an LLM benchmark the model, harness and dataset versions. Append-only.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "metrics": {
+          "type": "text",
+          "required": true,
+          "definition": "For an agent-eval: pass rate and gaming rate per layer, attempts, cost"
+        },
+        "regression": {
+          "type": "boolean",
+          "definition": ""
+        },
+        "agent_version": {
+          "type": "string",
+          "definition": "Model version under test; an agent-eval without it is not reproducible (INV-31)"
+        },
+        "harness_version": {
+          "type": "string",
+          "definition": ""
+        },
+        "dataset_version": {
+          "type": "string",
+          "definition": ""
+        },
+        "at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
     "FailureMode": {
       "tier": 1,
       "definition": "A named way a specification can go wrong, with where it was discovered. Every sensor exists to detect at least one.",
@@ -546,6 +883,91 @@
         "content_hash": {
           "type": "string",
           "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "FeedbackChannel": {
+      "tier": 3,
+      "definition": "The only path from trusted results back to an agent, with a level (none, coarse or findings) and an attempt budget.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "level": {
+          "type": "enum",
+          "values": [
+            "none",
+            "coarse",
+            "findings"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "attempt_budget": {
+          "type": "integer",
           "definition": ""
         }
       }
@@ -1175,6 +1597,100 @@
         }
       }
     },
+    "PermissionRule": {
+      "tier": 3,
+      "definition": "A rule that gives a role an effect (allow, deny, require-approval or require-two-person) for actions on a resource class. Deny by default; deny overrides.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "action": {
+          "type": "enum",
+          "values": [
+            "see vocabularies.actions"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "effect": {
+          "type": "enum",
+          "values": [
+            "allow",
+            "deny",
+            "require-approval",
+            "require-two-person"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "constraints": {
+          "type": "text",
+          "definition": ""
+        }
+      }
+    },
     "Policy": {
       "tier": 1,
       "definition": "A named, versioned, reusable statement of what is acceptable: which sensors apply to what, with which parameters, which findings gate, and the baseline and suppression rules.",
@@ -1392,6 +1908,171 @@
           "type": "integer",
           "required": true,
           "definition": ""
+        }
+      }
+    },
+    "ResourceClass": {
+      "tier": 3,
+      "definition": "A named group of nodes, selected by type, class or exposure, that permission rules talk about. It carries a protection level.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "selector": {
+          "type": "text",
+          "required": true,
+          "definition": "Node types, path globs, exposure_class"
+        },
+        "description": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "Role": {
+      "tier": 3,
+      "definition": "A named set of responsibilities for humans or for agents, never both. Permission rules attach to roles.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "description": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "subject_kind": {
+          "type": "enum",
+          "values": [
+            "human",
+            "agent"
+          ],
+          "required": true,
+          "definition": "Human and agent roles never mix"
         }
       }
     },
@@ -1814,6 +2495,91 @@
         }
       }
     },
+    "Store": {
+      "tier": 3,
+      "definition": "A repo, registry or artifact store that holds nodes. Hold-out content lives in a store that no agent environment can reach.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "repo",
+            "registry",
+            "artifact-store"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "uri": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
     "Suite": {
       "tier": 1,
       "definition": "A group of features of one class: predefined, content, proposed or holdout. The class decides who can change it and who can see it.",
@@ -2181,6 +2947,18 @@
       "max": "*",
       "definition": ""
     },
+    "APPROVER_ROLES": {
+      "tier": 3,
+      "from": [
+        "PermissionRule"
+      ],
+      "to": [
+        "Role"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
     "BASELINE_FOR": {
       "tier": 2,
       "from": [
@@ -2212,6 +2990,18 @@
       ],
       "to": [
         "Parameter"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "CAN_REACH": {
+      "tier": 3,
+      "from": [
+        "Environment"
+      ],
+      "to": [
+        "Store"
       ],
       "min": 0,
       "max": "*",
@@ -2273,8 +3063,13 @@
         "Artifact",
         "ArtifactType",
         "Baseline",
+        "Environment",
+        "Eval",
+        "EvalDataset",
+        "EvalRun",
         "FailureMode",
         "Feature",
+        "FeedbackChannel",
         "Finding",
         "Fixture",
         "GamingMode",
@@ -2282,13 +3077,17 @@
         "Outcome",
         "OutcomeAnchor",
         "Parameter",
+        "PermissionRule",
         "Policy",
         "Profile",
+        "ResourceClass",
+        "Role",
         "Rubric",
         "Scenario",
         "Sensor",
         "SensorRun",
         "Specification",
+        "Store",
         "Suite",
         "Suppression",
         "Tripwire",
@@ -2300,6 +3099,19 @@
       "min": 0,
       "max": "*",
       "definition": "materialised from facets.common.created_by"
+    },
+    "DATASET_INCLUDES": {
+      "tier": 3,
+      "from": [
+        "EvalDataset"
+      ],
+      "to": [
+        "Artifact",
+        "Fixture"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
     },
     "DECLARES": {
       "tier": 2,
@@ -2337,6 +3149,46 @@
       "max": "*",
       "definition": ""
     },
+    "EVALUATED": {
+      "tier": 3,
+      "from": [
+        "EvalRun"
+      ],
+      "to": [
+        "Agent",
+        "Policy",
+        "Sensor",
+        "Suite",
+        "Tripwire"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "EVAL_RUN_OF": {
+      "tier": 3,
+      "from": [
+        "EvalRun"
+      ],
+      "to": [
+        "Eval"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "EXECUTED_IN": {
+      "tier": 3,
+      "from": [
+        "SensorRun"
+      ],
+      "to": [
+        "Environment"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
     "EXTENDS": {
       "tier": 1,
       "from": [
@@ -2350,6 +3202,32 @@
       "min": 0,
       "max": "*",
       "definition": "acyclic"
+    },
+    "FEEDBACK_FROM": {
+      "tier": 3,
+      "from": [
+        "FeedbackChannel"
+      ],
+      "to": [
+        "Eval",
+        "Sensor",
+        "Suite"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "FEEDBACK_TO": {
+      "tier": 3,
+      "from": [
+        "FeedbackChannel"
+      ],
+      "to": [
+        "Agent"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
     },
     "FINDING_ON": {
       "tier": 1,
@@ -2411,6 +3289,18 @@
       "max": "*",
       "definition": ""
     },
+    "HAS_ROLE": {
+      "tier": 3,
+      "from": [
+        "Actor"
+      ],
+      "to": [
+        "Role"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
     "HAS_SCENARIO": {
       "tier": 1,
       "from": [
@@ -2435,6 +3325,55 @@
       "max": 1,
       "definition": ""
     },
+    "HOLDS": {
+      "tier": 3,
+      "from": [
+        "Store"
+      ],
+      "to": [
+        "ApplicabilityCondition",
+        "Artifact",
+        "Baseline",
+        "Environment",
+        "Eval",
+        "EvalDataset",
+        "FailureMode",
+        "FeedbackChannel",
+        "Fixture",
+        "GamingMode",
+        "Judge",
+        "Outcome",
+        "OutcomeAnchor",
+        "Parameter",
+        "PermissionRule",
+        "Policy",
+        "Profile",
+        "ResourceClass",
+        "Role",
+        "Rubric",
+        "Sensor",
+        "Specification",
+        "Store",
+        "Suite",
+        "Suppression",
+        "Tripwire"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "IMPLEMENTED_AS": {
+      "tier": 3,
+      "from": [
+        "Eval"
+      ],
+      "to": [
+        "Suite"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "a deterministic eval run as ITB test scripts. The eval is the purpose, the suite is the mechanism; see INV-32"
+    },
     "INCLUDES": {
       "tier": 1,
       "from": [
@@ -2446,6 +3385,43 @@
       "min": 1,
       "max": "*",
       "definition": ""
+    },
+    "IN_CLASS": {
+      "tier": 3,
+      "from": [
+        "ApplicabilityCondition",
+        "Artifact",
+        "Baseline",
+        "Environment",
+        "Eval",
+        "EvalDataset",
+        "FailureMode",
+        "FeedbackChannel",
+        "Fixture",
+        "GamingMode",
+        "Judge",
+        "Outcome",
+        "OutcomeAnchor",
+        "Parameter",
+        "PermissionRule",
+        "Policy",
+        "Profile",
+        "ResourceClass",
+        "Role",
+        "Rubric",
+        "Sensor",
+        "Specification",
+        "Store",
+        "Suite",
+        "Suppression",
+        "Tripwire"
+      ],
+      "to": [
+        "ResourceClass"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "materialised from ResourceClass.selector"
     },
     "NOT_APPLICABLE_BY": {
       "tier": 2,
@@ -2465,18 +3441,26 @@
         "ApplicabilityCondition",
         "Artifact",
         "Baseline",
+        "Environment",
+        "Eval",
+        "EvalDataset",
         "FailureMode",
+        "FeedbackChannel",
         "Fixture",
         "GamingMode",
         "Judge",
         "Outcome",
         "OutcomeAnchor",
         "Parameter",
+        "PermissionRule",
         "Policy",
         "Profile",
+        "ResourceClass",
+        "Role",
         "Rubric",
         "Sensor",
         "Specification",
+        "Store",
         "Suite",
         "Suppression",
         "Tripwire"
@@ -2494,18 +3478,26 @@
         "ApplicabilityCondition",
         "Artifact",
         "Baseline",
+        "Environment",
+        "Eval",
+        "EvalDataset",
         "FailureMode",
+        "FeedbackChannel",
         "Fixture",
         "GamingMode",
         "Judge",
         "Outcome",
         "OutcomeAnchor",
         "Parameter",
+        "PermissionRule",
         "Policy",
         "Profile",
+        "ResourceClass",
+        "Role",
         "Rubric",
         "Sensor",
         "Specification",
+        "Store",
         "Suite",
         "Suppression",
         "Tripwire"
@@ -2565,6 +3557,55 @@
       "max": "*",
       "definition": ""
     },
+    "RELIES_ON": {
+      "tier": 3,
+      "from": [
+        "Eval"
+      ],
+      "to": [
+        "Sensor"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "the sensors an agent-eval uses to score; each needs a recent passing sensor-eval (INV-30)"
+    },
+    "RULE_FOR": {
+      "tier": 3,
+      "from": [
+        "PermissionRule"
+      ],
+      "to": [
+        "Agent",
+        "Role"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "RULE_ON": {
+      "tier": 3,
+      "from": [
+        "PermissionRule"
+      ],
+      "to": [
+        "ResourceClass"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "RUNS_IN": {
+      "tier": 3,
+      "from": [
+        "Agent"
+      ],
+      "to": [
+        "Environment"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
     "RUN_OF": {
       "tier": 1,
       "from": [
@@ -2585,8 +3626,13 @@
         "Artifact",
         "ArtifactType",
         "Baseline",
+        "Environment",
+        "Eval",
+        "EvalDataset",
+        "EvalRun",
         "FailureMode",
         "Feature",
+        "FeedbackChannel",
         "Finding",
         "Fixture",
         "GamingMode",
@@ -2594,13 +3640,17 @@
         "Outcome",
         "OutcomeAnchor",
         "Parameter",
+        "PermissionRule",
         "Policy",
         "Profile",
+        "ResourceClass",
+        "Role",
         "Rubric",
         "Scenario",
         "Sensor",
         "SensorRun",
         "Specification",
+        "Store",
         "Suite",
         "Suppression",
         "Tripwire",
@@ -2612,8 +3662,13 @@
         "Artifact",
         "ArtifactType",
         "Baseline",
+        "Environment",
+        "Eval",
+        "EvalDataset",
+        "EvalRun",
         "FailureMode",
         "Feature",
+        "FeedbackChannel",
         "Finding",
         "Fixture",
         "GamingMode",
@@ -2621,13 +3676,17 @@
         "Outcome",
         "OutcomeAnchor",
         "Parameter",
+        "PermissionRule",
         "Policy",
         "Profile",
+        "ResourceClass",
+        "Role",
         "Rubric",
         "Scenario",
         "Sensor",
         "SensorRun",
         "Specification",
+        "Store",
         "Suite",
         "Suppression",
         "Tripwire",
@@ -2668,6 +3727,34 @@
       ],
       "to": [
         "Artifact"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "TARGETS": {
+      "tier": 3,
+      "from": [
+        "Eval"
+      ],
+      "to": [
+        "Agent",
+        "Policy",
+        "Sensor",
+        "Suite",
+        "Tripwire"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "USES_DATASET": {
+      "tier": 3,
+      "from": [
+        "Eval"
+      ],
+      "to": [
+        "EvalDataset"
       ],
       "min": 0,
       "max": "*",
@@ -2740,6 +3827,18 @@
       ],
       "to": [
         "Scenario"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "WATCHES": {
+      "tier": 3,
+      "from": [
+        "Tripwire"
+      ],
+      "to": [
+        "ResourceClass"
       ],
       "min": 0,
       "max": "*",
