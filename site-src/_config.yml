@@ -27,6 +27,10 @@ mermaid:
 defaults:
   - scope: { path: "" }
     values: { layout: default }
+  # the tables as Markdown, for download: folio-assistant's gems (jekyll-optional-front-matter) also render them
+  # as pages, which stay out of the menu
+  - scope: { path: "assets/md" }
+    values: { nav_exclude: true }
 
 callouts:
   note:
