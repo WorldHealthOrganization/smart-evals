@@ -1,10 +1,10 @@
 # The eval KG: tables
 
-Generated 2026-12-17 12:44 UTC by tools/bin/build-site.mjs from schema/schema.json.
+Generated 2026-12-17 13:09 UTC by tools/bin/build-site.mjs from schema/schema.json.
 
 ## Summary
 
-Compared: eval-framework → eval-kg/tier-1.
+Compared: main → eval-kg/tier-1.
 
 | Tier | Classes | new | changed | removed | Links | new | changed | removed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
