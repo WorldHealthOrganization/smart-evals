@@ -41,6 +41,9 @@ const view = (src, extra = '') => `<div class="kg-view" data-src="{{ '${src}' | 
 
 // ---------- static sources ----------
 cpSync(join(ROOT, 'site-src'), OUT, { recursive: true });
+// the graph viewer is shared with the review page, so it lives with the tools
+cpSync(join(ROOT, 'tools/lib/kg-view.js'), join(OUT, 'assets/js/kg-view.js'));
+cpSync(join(ROOT, 'tools/lib/kg-view.css'), join(OUT, 'assets/css/kg-view.css'));
 
 // ---------- the eval KG ----------
 const baseRef = opt('base', 'main');

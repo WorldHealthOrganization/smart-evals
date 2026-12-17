@@ -39,8 +39,9 @@ node tools/bin/evals.mjs page  --repo . --base main --out review.html
 ## The site
 
 The site shows the eval KG and the smart-kg layers as graphs and as tables, what a change adds to them, the
-glossary, and the review page. GitHub Actions builds it for every pull request (artifact `site`) and publishes it
-from `main`. The smart-kg layers are read from smart-kg itself, never copied here.
+glossary, and the review page. GitHub Actions builds it on every push and publishes it to GitHub Pages: `main` at
+the root, every other branch under `branches/<branch>/`, so a change can be seen before it is merged
+([list of branch previews](https://worldhealthorganization.github.io/smart-evals/branches/)). The smart-kg layers are read from smart-kg itself, never copied here.
 
 ```
 node tools/bin/build-site.mjs --base main                       # smart-kg main, compared with main
