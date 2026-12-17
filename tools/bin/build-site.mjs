@@ -66,7 +66,7 @@ write('eval-kg/index.md', fm({ title: 'Eval KG', nav_order: 2, has_children: tru
   'It is built up from empty, one reviewed change at a time ([proposal 0001](../proposals/0001-evaluation-framework.html)).', '',
   '[Review the changes](review/){: .btn .btn-primary } [Glossary](glossary.html){: .btn } [Tables as Markdown]({{ \'/assets/md/eval-kg.md\' | relative_url }}){: .btn }', '',
   '## Graph', '',
-  view('/assets/kg/eval-kg.json', ' data-attrs="off"'), '',
+  view('/assets/kg/eval-kg.json'), '',
   evalTables.replace(/^## /gm, '## ').replace(/^### /gm, '### '), '',
 ].join('\n'));
 
@@ -108,7 +108,7 @@ try {
     'Pick the layers to show (L1 alone to start). New classes and links are dashed and green. A class of another ' +
     'layer that a shown class links to is drawn faint. Click a class for its definition and properties.', '',
     `[Tables as Markdown]({{ '/assets/md/content-kg.md' | relative_url }}){: .btn } [smart-kg's own site](https://worldhealthorganization.github.io/smart-kg/){: .btn }`, '',
-    view('/assets/kg/content-kg.json', ' data-groups="l1" data-attrs="off"'), '',
+    view('/assets/kg/content-kg.json', ' data-groups="l1"'), '',
     kgTables.split('\n## ').shift(), '',
   ].join('\n'));
   const lab = new Map(kgModel.nodes.map(n => [n.id, n.label]));
