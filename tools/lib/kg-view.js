@@ -130,7 +130,9 @@
     const hubNames = [...new Set(M.edges.filter(e => (e.fan || 1) > HUB).map(e => e.label))].sort();
     const controls = $('div', { class: 'kgv-controls' });
     const legend = $('div', { class: 'kgv-legend' });
-    const stage = $('div', { class: 'kgv-stage' });
+    // fa-figure-scope: a page in folio-assistant's site chrome wraps every large SVG in its own zoomable figure,
+    // and skips only those already inside one. The viewer pans and zooms itself, so it says it is one.
+    const stage = $('div', { class: 'kgv-stage fa-figure-scope' });
     const details = $('div', { class: 'kgv-details' });
     el.replaceChildren(controls, legend, stage, details);
     const uid = Math.random().toString(36).slice(2, 8);
@@ -344,7 +346,7 @@
         const bb = layer.getBBox();
         const r0 = svg.getBoundingClientRect();
         const wantH = (r0.width || 900) * (bb.height + 60) / (bb.width + 60);
-        svg.style.height = `${Math.round(Math.min(window.innerHeight * 0.8, Math.max(280, wantH)))}px`;
+        svg.style.setProperty('height', `${Math.round(Math.min(window.innerHeight * 0.8, Math.max(280, wantH)))}px`, 'important');
         const r = svg.getBoundingClientRect();
         const w = Math.max(bb.width + 60, r.width || 0), h = Math.max(bb.height + 60, r.height || 0);
         const sc = Math.max(w / (r.width || w), h / (r.height || h));
