@@ -169,7 +169,7 @@
   },"24": {
     "doc": "Home",
     "title": "SMART evals",
-    "content": "The evaluation framework for WHO SMART Guidelines work: how agents, content and the machinery that checks them are evaluated. This site shows the framework’s graph and the content graphs it evaluates, and what a change adds to them, so a human can decide each change. | Page | Shows | . | Eval KG | The eval KG schema as a graph and as tables: overlay, before and after, by tier | . | Glossary | The framework’s terms and the eval KG’s concepts | . | Review the changes | One card per change awaiting a decision, the gold records, the checks | . | Content KG | The smart-kg layers L1 to L3, read from smart-kg, filterable by layer, with what is new | . | Proposals | Proposals for the framework | . Built 2026-12-17 13:07 UTC. Eval KG: main → eval-kg/tier-3. ",
+    "content": "The evaluation framework for WHO SMART Guidelines work: how agents, content and the machinery that checks them are evaluated. This site shows the framework’s graph and the content graphs it evaluates, and what a change adds to them, so a human can decide each change. | Page | Shows | . | Eval KG | The eval KG schema as a graph and as tables: overlay, before and after, by tier | . | Glossary | The framework’s terms and the eval KG’s concepts | . | Review the changes | One card per change awaiting a decision, the gold records, the checks | . | Content KG | The smart-kg layers L1 to L3, read from smart-kg, filterable by layer, with what is new | . | Proposals | Proposals for the framework | . Built 2026-12-17 13:09 UTC. Eval KG: main → eval-kg/tier-3. ",
     "url": "/smart-evals/branches/eval-kg/tier-3/#smart-evals",
     
     "relUrl": "/#smart-evals"
