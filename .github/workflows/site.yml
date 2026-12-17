@@ -122,11 +122,11 @@ jobs:
           bundler-cache: true
           working-directory: site
 
-      - name: Jekyll build (just-the-docs)
+      - name: Jekyll build (folio-assistant's site chrome, just-the-docs)
         working-directory: site
         env:
           JEKYLL_ENV: production
-        run: bundle exec jekyll build --baseurl "${{ steps.dest.outputs.baseurl }}" -d ../_site
+        run: bundle exec jekyll build --config _config.chrome.yml,_config.yml --baseurl "${{ steps.dest.outputs.baseurl }}" -d ../_site
 
       - uses: actions/upload-artifact@v4
         with:
