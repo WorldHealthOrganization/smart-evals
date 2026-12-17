@@ -47,7 +47,7 @@
   };
 
   function header() {
-    const top = document.getElementById('top');
+    const top = document.getElementById('review-top');
     const fails = M.failures.length, open = M.records.filter(r => r.open).length;
     const v = x => (x ? ` (v${x})` : '');
     top.append(
@@ -60,9 +60,9 @@
 
   function render() {
     const { path, params } = route();
-    const nav = document.getElementById('tabs');
+    const nav = document.getElementById('review-tabs');
     nav.replaceChildren(...tabs.map(([p, t]) => $('a', { href: `#${p}`, class: path === p ? 'on' : null }, t)));
-    const main = document.getElementById('view');
+    const main = document.getElementById('review-view');
     main.replaceChildren();
     if (path === 'schema') viewSchema(main, params);
     else if (path.startsWith('cal/')) viewGraph(main, graphs.find(g => `cal/${g.slice}` === path), params);
@@ -144,7 +144,7 @@
   }
 
   function cardView(r) {
-    const row = (label, ...body) => $('div', { class: 'row' }, $('div', { class: 'label' }, label), $('div', { class: 'body' }, ...body));
+    const row = (label, ...body) => $('div', { class: 'row' }, $('div', { class: 'rv-label' }, label), $('div', { class: 'body' }, ...body));
     const examples = Object.entries(r.examples || {});
     return $('section', { class: 'card', id: r.id },
       $('div', { class: 'card-head' }, $('span', { class: 'rid' }, r.id), $('span', { class: 'rtitle' }, r.title || ''), $('span', { class: 'badge open' }, 'open')),
@@ -166,15 +166,15 @@
     const open = M.records.filter(r => r.open), done = M.records.filter(r => !r.open && !r.earlier);
     const earlier = M.records.filter(r => r.earlier);
     main.append($('h2', {}, plural(open.length, 'change') + ' awaiting a decision'));
-    main.append($('p', { class: 'note' }, 'One card per change. For each, ask: is the definition clear, and is it one thing? Is the need real? Is the example real content, recorded correctly? Does what is lost without it matter? Would an alternative be simpler? The decision is yours; this page only shows it.'));
-    if (!M.changes.length) main.append($('p', { class: 'note' }, 'No schema change between base and head.'));
+    main.append($('p', { class: 'rv-note' }, 'One card per change. For each, ask: is the definition clear, and is it one thing? Is the need real? Is the example real content, recorded correctly? Does what is lost without it matter? Would an alternative be simpler? The decision is yours; this page only shows it.'));
+    if (!M.changes.length) main.append($('p', { class: 'rv-note' }, 'No schema change between base and head.'));
     const claimedParent = c => c.parent && M.changes.find(p => p.element === c.parent)?.record;
     const unclaimed = M.changes.filter(c => !c.record && !claimedParent(c));
     if (unclaimed.length) main.append($('div', { class: 'banner lost' }, 'Changed, but claimed by no open record: ',
       unclaimed.map((c, i) => [i ? ', ' : '', $('code', {}, c.element)])));
     if (open.length) main.append($('nav', { class: 'cards-toc' }, open.map(r => $('a', { href: `#changes`, onclick: ev => { ev.preventDefault(); document.getElementById(r.id).scrollIntoView(); } }, `${r.id} ${r.title || ''}`))));
     for (const r of open) main.append(cardView(r));
-    if (earlier.length) main.append($('p', { class: 'note' }, 'Still awaiting a decision in an earlier change, not reviewed here: ',
+    if (earlier.length) main.append($('p', { class: 'rv-note' }, 'Still awaiting a decision in an earlier change, not reviewed here: ',
       earlier.map((r, i) => [i ? ', ' : '', $('strong', {}, r.id), ` ${r.title || ''}`]), '.'));
     if (done.length) {
       main.append($('details', {}, $('summary', {}, `Decided records (${done.length})`),
@@ -366,7 +366,7 @@
   function viewSchema(main, params) {
     const mode = ['overlay', 'before', 'after'].includes(params.get('mode')) ? params.get('mode') : 'overlay';
     main.append($('h2', {}, 'The schema'));
-    main.append($('p', { class: 'note' }, 'Overlay marks what the change adds, changes and removes; before and after use the same layout, so nothing moves between them. Each class shows its attributes as a tree, with what changes highlighted. Click a class or a link for its definition.'));
+    main.append($('p', { class: 'rv-note' }, 'Overlay marks what the change adds, changes and removes; before and after use the same layout, so nothing moves between them. Each class shows its attributes as a tree, with what changes highlighted. Click a class or a link for its definition.'));
     const C = M.schema.classes;
     if (!C.length) { main.append($('div', { class: 'empty' }, 'The schema is empty. The first change adds its first class.')); return; }
     // the same viewer as the site: overlay, before and after; tiers; only what changed; attribute trees
@@ -420,7 +420,7 @@
     const rec = recs.find(r => r.id === params.get('record'));
     if (view === 'without' && !rec) view = 'head';
     main.append($('h2', {}, `Gold record: ${g.title}`));
-    main.append($('p', { class: 'note' }, 'Calibration content: a hand-checked graph typed by the schema. It is public and never used as hold-out.'));
+    main.append($('p', { class: 'rv-note' }, 'Calibration content: a hand-checked graph typed by the schema. It is public and never used as hold-out.'));
     const opts = [['head', 'As recorded'], ['diff', 'Changes to this gold record'], ...recs.map(r => [`without:${r.id}`, `Without ${r.id}`])];
     const cur = view === 'without' ? `without:${rec.id}` : view;
     main.append($('div', { class: 'controls' }, $('label', {}, 'Show ', $('select', {
@@ -492,10 +492,10 @@
     }, pos);
 
     main.append($('h2', {}, 'Findings on this gold record'));
-    if (!g.findings.length) main.append($('p', { class: 'note' }, 'None: the schema licenses everything in it.'));
+    if (!g.findings.length) main.append($('p', { class: 'rv-note' }, 'None: the schema licenses everything in it.'));
     else main.append(findingTable(g.findings));
     main.append($('h2', {}, 'Seeded defects'));
-    if (!g.defects.length) main.append($('p', { class: 'note' }, 'None yet.'));
+    if (!g.defects.length) main.append($('p', { class: 'rv-note' }, 'None yet.'));
     else main.append($('table', {}, $('thead', {}, $('tr', {}, ['Defect', 'Expects', 'Result'].map(h => $('th', {}, h)))),
       $('tbody', {}, g.defects.map(d => $('tr', {},
         $('td', {}, $('strong', {}, d.name), $('br'), d.title),
@@ -511,7 +511,7 @@
   }
   function viewChecks(main) {
     main.append($('h2', {}, 'Checks'));
-    main.append($('p', { class: 'note' }, 'The schema is well formed; every gold record is licensed by it; every seeded defect is caught; every change is claimed by a complete record and shown by a gold record or a caught seeded defect.'));
+    main.append($('p', { class: 'rv-note' }, 'The schema is well formed; every gold record is licensed by it; every seeded defect is caught; every change is claimed by a complete record and shown by a gold record or a caught seeded defect.'));
     if (!M.failures.length) main.append($('div', { class: 'banner info' }, 'All checks pass.'));
     else main.append(findingTable(M.failures));
   }
