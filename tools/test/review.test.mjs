@@ -124,3 +124,13 @@ test('a card lists the failing checks that concern its change', () => {
   assert.deepEqual(mb.records.find(r => r.id === 'E-0003').failures.map(f => f.rule), ['unshown:value:Sensor.kind=inferential']);
   assert.deepEqual(mb.records.find(r => r.id === 'E-0002').failures, []);
 });
+
+test('the review page draws its schema with the same viewer as the site', () => {
+  const base = loadDir(new URL('./fixtures/demo/base', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+  const head = loadDir(new URL('./fixtures/demo/head', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+  const m = reviewModel(base, head, { base: 'base', head: 'head' });
+  assert.ok(m.graph.nodes.some(n => n.id === 'Fixture' && n.status === 'added'));
+  const html = renderPage(m);
+  assert.match(html, /window\.KgView = \{ mount/);
+  assert.match(html, /\.kgv-row\.added/);
+});

@@ -16,6 +16,7 @@ import { normalise, validateGraph, runDefect } from './validate.mjs';
 import { without } from './without.mjs';
 import { check } from './check.mjs';
 import { openInChange } from './records.mjs';
+import { graphModel } from './graph-model.mjs';
 
 const keys = (a, b) => [...new Set([...Object.keys(a || {}), ...Object.keys(b || {})])];
 
@@ -96,6 +97,9 @@ export function reviewModel(baseState, headState, labels = {}) {
     labels: { base: labels.base || 'base', head: labels.head || 'head', built: labels.built || '' },
     schemaName: head.schema.name || '', version: { base: base.schema.version || '', head: head.schema.version || '' },
     schema: { classes, links, invariants },
+    // the same model the site's graphs are drawn from, so the review page uses the same viewer
+    graph: graphModel(base.schema, head.schema, { title: head.schema.name || '', groupNoun: 'tier',
+      labels: { base: labels.base || 'base', head: labels.head || 'head' }, groupLabel: g => `Tier ${String(g).replace(/^tier-/, '')}` }),
     changes: diff.map(c => ({ ...c, record: claimOf(c) })),
     records, graphs, failures,
   };
@@ -154,8 +158,8 @@ function examplesOf(head, w, adds) {
 const here = dirname(fileURLToPath(import.meta.url));
 
 export function renderPage(model) {
-  const css = readFileSync(join(here, 'review.css'), 'utf8');
-  const js = readFileSync(join(here, 'review-client.js'), 'utf8');
+  const css = readFileSync(join(here, 'kg-view.css'), 'utf8') + '\n' + readFileSync(join(here, 'review.css'), 'utf8');
+  const js = readFileSync(join(here, 'kg-view.js'), 'utf8') + '\n' + readFileSync(join(here, 'review-client.js'), 'utf8');
   const data = JSON.stringify(model).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>
 <html lang="en">

@@ -366,56 +366,15 @@
   function viewSchema(main, params) {
     const mode = ['overlay', 'before', 'after'].includes(params.get('mode')) ? params.get('mode') : 'overlay';
     main.append($('h2', {}, 'The schema'));
-    main.append($('p', { class: 'note' }, 'Overlay marks what the change adds, changes and removes. Before and after use the same layout, so nothing moves between them. Hover a box or a link for its definition; drag to pan, scroll to zoom.'));
-    radios(main, 'mode', [['overlay', 'Overlay'], ['before', `Before (${M.labels.base})`], ['after', `After (${M.labels.head})`]], mode, v => go('schema', { mode: v }));
-    if (mode === 'overlay') legend(main, [['', 'unchanged'], ['added', 'added'], ['changed', 'changed'], ['removed', 'removed']]);
+    main.append($('p', { class: 'note' }, 'Overlay marks what the change adds, changes and removes; before and after use the same layout, so nothing moves between them. Each class shows its attributes as a tree, with what changes highlighted. Click a class or a link for its definition.'));
     const C = M.schema.classes;
     if (!C.length) { main.append($('div', { class: 'empty' }, 'The schema is empty. The first change adds its first class.')); return; }
+    // the same viewer as the site: overlay, before and after; tiers; only what changed; attribute trees
+    const box = $('div', { class: 'kg-view', 'data-manual': '', 'data-mode': mode });
+    main.append(box);
+    window.KgView.mount(box, M.graph);
     const visible = x => mode === 'overlay' || (mode === 'before' ? x.inBase !== false && x.status !== 'added' : x.inHead !== false && x.status !== 'removed');
     const mark = st => (mode === 'overlay' && st !== 'same' ? st : null);
-    const linesOf = (c, all) => {
-      const out = [];
-      for (const a of c.attrs) {
-        if (!all && !visible(a)) continue;
-        out.push([{ text: `${a.name}: ${a.type}${a.required ? ' [1]' : ''}`, cls: mark(a.status) }]);
-        if (a.values.length) {
-          const vals = a.values.filter(v => all || visible(v));
-          let row = [{ text: '   ' }];
-          let len = 3;
-          vals.forEach((v, i) => {
-            const t = (i ? ' | ' : '') + v.value;
-            if (len + t.length > 44 && len > 3) { out.push(row); row = [{ text: '   ' }]; len = 3; }
-            row.push({ text: t, cls: mark(v.status) || mark(a.status) });
-            len += t.length;
-          });
-          out.push(row);
-        }
-      }
-      return out;
-    };
-    const sizes = new Map(C.map(c => [c.name, { id: c.name, ...boxSize(c.name, null, linesOf(c, true)) }]));
-    const pairs = [];
-    for (const l of M.schema.links) for (const f of l.from) for (const t of l.to) pairs.push({ l, f, t });
-    const pos = layout([...sizes.values()], pairs.map(p => ({ from: p.f.cls, to: p.t.cls })));
-    canvas(main, layer => {
-      const shown = new Set();
-      const edges = [];
-      for (const { l, f, t } of pairs) {
-        const st = l.status === 'added' || l.status === 'removed' ? l.status
-          : [f.status, t.status].includes('added') ? 'added' : [f.status, t.status].includes('removed') ? 'removed'
-            : l.status === 'changed' ? 'changed' : 'same';
-        if (!visible({ status: st, inBase: l.inBase, inHead: l.inHead })) continue;
-        edges.push({ from: f.cls, to: t.cls, label: `${l.name} ${l.min}..${l.max}`, cls: mark(st), marker: mark(st) || 'same',
-          tip: `${l.name}: ${l.definition || ''}` });
-      }
-      for (const c of C) {
-        if (!visible(c)) continue;
-        shown.add(c.name);
-        layer.append(drawBox(pos.get(c.name), c.name, null, linesOf(c, false), mark(c.status),
-          `${c.name}: ${c.definition || ''}${c.attrs.map(a => `\n${a.name}: ${a.definition || ''}`).join('')}`));
-      }
-      drawEdges(layer, pos, edges.filter(e => shown.has(e.from) && shown.has(e.to)));
-    }, pos);
 
     const inv = M.schema.invariants.filter(visible);
     if (inv.length) {
