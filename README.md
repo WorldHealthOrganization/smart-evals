@@ -25,7 +25,7 @@ agreed yet.
 | [proposals/](proposals/) | Proposals for the framework |
 | [glossary/](glossary/) | The framework's own terms; the eval KG's concepts are defined in the schema |
 | [tools/](tools/) | The checks, the review page and the site builder (Node 24, no dependencies) |
-| [site-src/](site-src/) | The site's own settings, laid over folio-assistant's site chrome |
+| [site-src/](site-src/) | The site's theme settings, with folio-assistant's look |
 
 ## Checking a change
 
@@ -46,12 +46,11 @@ the root, every other branch under `branches/<branch>/`, so a change can be seen
 ```
 node tools/bin/build-site.mjs --base main                       # smart-kg main, compared with main
 node tools/bin/build-site.mjs --base main --kg-head-dir ../smart-kg --kg-head-label "smart-kg working copy"
-cd site && bundle exec jekyll serve --config _config.chrome.yml,_config.yml --baseurl /smart-evals
+cd site && bundle exec jekyll serve --baseurl /smart-evals
 ```
 
-The template is folio-assistant's: its site chrome (just-the-docs v0.12.0 with its includes, styles and scripts),
-from [litlfred/cat-harness](https://github.com/litlfred/cat-harness/tree/main/site-chrome) at the commit folio-assistant
-pins, recorded in [tools/site-chrome.json](tools/site-chrome.json). `build-site.mjs` fetches it once into `.cache/` and
-lays this site's pages over it; the gems are folio-assistant's (`site-src/Gemfile`).
+The site has folio-assistant's look, not its functions: just-the-docs v0.12.0 as a remote theme, pinned as
+folio-assistant pins it, built with folio-assistant's gems (`site-src/Gemfile`), and its dark blue page bar
+(`site-src/_sass/custom/custom.scss`).
 
 The tables are always written as Markdown too: `site/assets/md/eval-kg.md`, `content-kg.md` and `glossary.md`.
