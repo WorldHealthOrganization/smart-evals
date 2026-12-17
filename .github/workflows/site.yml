@@ -140,9 +140,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    concurrency:
-      group: gh-pages
-      cancel-in-progress: false
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -152,49 +149,50 @@ jobs:
         with:
           ref: gh-pages
           path: gh
-      - name: Write the site into gh-pages
+          fetch-depth: 1
+      # Several branches may publish at once. Each try starts again from the latest gh-pages, writes this
+      # branch's folder and the list of previews, and pushes; a rejected push is tried again.
+      - name: Write the site into gh-pages and push
         env:
           BRANCH: ${{ needs.where.outputs.branch }}
         run: |
           set -e
           cd gh
-          if [ "$BRANCH" = "main" ]; then
-            # main is the root; keep the branch previews
-            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name branches ! -name .nojekyll -exec rm -rf {} +
-            cp -r ../_site/. .
-          else
-            dir="branches/$BRANCH"
-            rm -rf "$dir" && mkdir -p "$dir" && cp -r ../_site/. "$dir/"
-            printf '%s\n%s\n%s\n' "$BRANCH" "$GITHUB_SHA" "$(date -u '+%Y-%m-%d %H:%M UTC')" > "$dir/.preview"
-          fi
-          touch .nojekyll
-      - name: List the branch previews
-        run: |
-          cd gh
-          mkdir -p branches
-          {
-            echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Branch previews</title>'
-            echo '<style>body{font:15px system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem}td,th{padding:4px 12px 4px 0;text-align:left}code{font-size:13px}</style></head><body>'
-            echo "<h1>Branch previews of ${GITHUB_REPOSITORY#*/}</h1><p><a href=\"../\">main</a> · each branch is rebuilt on every push and removed when the branch is deleted.</p>"
-            echo '<table><tr><th>Branch</th><th>Commit</th><th>Built</th></tr>'
-            find branches -name .preview | sort | while read -r f; do
-              d=$(dirname "$f"); b=$(sed -n 1p "$f"); c=$(sed -n 2p "$f"); t=$(sed -n 3p "$f")
-              echo "<tr><td><a href=\"${d#branches/}/\">$b</a></td><td><a href=\"https://github.com/$GITHUB_REPOSITORY/commit/$c\"><code>${c:0:7}</code></a></td><td>$t</td></tr>"
-            done
-            echo '</table></body></html>'
-          } > branches/index.html
-          [ -f index.html ] || echo '<!DOCTYPE html><meta charset="utf-8"><title>smart-evals</title><p>Nothing is published from main yet. See the <a href="branches/">branch previews</a>.</p>' > index.html
-      - name: Push
-        env:
-          BRANCH: ${{ needs.where.outputs.branch }}
-        run: |
-          cd gh
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet && { echo "nothing to publish"; exit 0; }
-          git commit -q -m "Publish $BRANCH at ${GITHUB_SHA:0:7}"
-          for i in 1 2 3; do git push && exit 0; git pull --rebase -q; done
+          write() {
+            if [ "$BRANCH" = "main" ]; then
+              find . -mindepth 1 -maxdepth 1 ! -name .git ! -name branches ! -name .nojekyll -exec rm -rf {} +
+              cp -r ../_site/. .
+            else
+              dir="branches/$BRANCH"
+              rm -rf "$dir" && mkdir -p "$dir" && cp -r ../_site/. "$dir/"
+              printf '%s\n%s\n%s\n' "$BRANCH" "$GITHUB_SHA" "$(date -u '+%Y-%m-%d %H:%M UTC')" > "$dir/.preview"
+            fi
+            touch .nojekyll
+            mkdir -p branches
+            {
+              echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Branch previews</title>'
+              echo '<style>body{font:15px system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem}td,th{padding:4px 12px 4px 0;text-align:left}code{font-size:13px}</style></head><body>'
+              echo "<h1>Branch previews of ${GITHUB_REPOSITORY#*/}</h1><p><a href=\"../\">main</a> · each branch is rebuilt on every push and removed when the branch is deleted.</p>"
+              echo '<table><tr><th>Branch</th><th>Commit</th><th>Built</th></tr>'
+              find branches -name .preview | sort | while read -r f; do
+                d=$(dirname "$f"); b=$(sed -n 1p "$f"); c=$(sed -n 2p "$f"); t=$(sed -n 3p "$f")
+                echo "<tr><td><a href=\"${d#branches/}/\">$b</a></td><td><a href=\"https://github.com/$GITHUB_REPOSITORY/commit/$c\"><code>${c:0:7}</code></a></td><td>$t</td></tr>"
+              done
+              echo '</table></body></html>'
+            } > branches/index.html
+            [ -f index.html ] || echo '<!DOCTYPE html><meta charset="utf-8"><title>smart-evals</title><p>Nothing is published from main yet. See the <a href="branches/">branch previews</a>.</p>' > index.html
+          }
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin gh-pages && git reset -q --hard origin/gh-pages
+            write
+            git add -A
+            if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+            git commit -q -m "Publish $BRANCH at ${GITHUB_SHA:0:7}"
+            if git push -q origin HEAD:gh-pages; then exit 0; fi
+            echo "gh-pages moved on; trying again"; sleep $((i * 3))
+          done
           exit 1
       - name: Where to look
         run: |
@@ -209,9 +207,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    concurrency:
-      group: gh-pages
-      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
@@ -224,4 +219,5 @@ jobs:
           sed -i "\#href=\"$BRANCH/\"#d" branches/index.html || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "Remove the preview of $BRANCH" && git push
+          git add -A && git commit -q -m "Remove the preview of $BRANCH"
+          for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; done; exit 1
