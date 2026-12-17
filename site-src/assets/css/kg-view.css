@@ -71,3 +71,20 @@
 .kgv-badge.removed { background: var(--kgv-removed-bg); color: var(--kgv-removed); }
 .kgv-t.added { color: var(--kgv-added); font-weight: 600; }
 .kgv-t.removed { color: var(--kgv-removed); text-decoration: line-through; }
+
+/* the attribute tree inside a box */
+.kgv-row text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--kgv-ink); }
+.kgv-row text.guide { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; fill: #9aa4af; }
+.kgv-row .tog { fill: var(--kgv-muted); }
+.kgv-row .hit { fill: transparent; }
+.kgv-row.toggle { cursor: pointer; }
+.kgv-row.toggle:hover .hit, .kgv-row.toggle:hover .hl { stroke: var(--kgv-sel); stroke-width: 1; }
+.kgv-row .hl { stroke: none; }
+.kgv-row.added .hl { fill: var(--kgv-added-bg); }
+.kgv-row.added text.item { fill: var(--kgv-added); font-weight: 600; }
+.kgv-row.changed .hl { fill: var(--kgv-changed-bg); }
+.kgv-row.changed text.item { fill: var(--kgv-changed); font-weight: 600; }
+.kgv-row.removed .hl { fill: var(--kgv-removed-bg); }
+.kgv-row.removed text.item { fill: var(--kgv-removed); text-decoration: line-through; }
+.kgv-row.tint .hl { fill: var(--kgv-changed-bg); opacity: .6; }
+.kgv-box.added .kgv-row .hit, .kgv-box.removed .kgv-row .hit { fill: transparent; }
