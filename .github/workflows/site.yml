@@ -46,7 +46,14 @@ jobs:
       base: ${{ steps.base.outputs.base }}
       label: ${{ steps.base.outputs.label }}
       branch: ${{ steps.base.outputs.branch }}
+      ready: ${{ steps.ready.outputs.ready }}
     steps:
+      # a branch without the tools (main, until they are merged) has nothing to check or build
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/bin
+      - id: ready
+        run: echo "ready=$([ -f tools/bin/build-site.mjs ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - id: base
         env:
           GH_TOKEN: ${{ github.token }}
@@ -66,6 +73,7 @@ jobs:
   check:
     name: Tests and checks
     needs: where
+    if: needs.where.outputs.ready == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -82,6 +90,7 @@ jobs:
   site:
     name: Build the site
     needs: where
+    if: needs.where.outputs.ready == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -127,7 +136,7 @@ jobs:
   publish:
     name: Publish to GitHub Pages
     needs: [where, site]
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: needs.where.outputs.ready == 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
       contents: write
