@@ -1,0 +1,16 @@
+{
+  "note": "The framework's own terms: the words used to build and review the eval KG. The eval KG's concepts are defined in schema/schema.json and listed with these on the site's glossary page. Draft, open to review like everything else here.",
+  "terms": [
+    { "term": "Eval KG", "also": ["evaluation knowledge graph"], "definition": "The graph that describes how specifications, content and agents are evaluated: what is measured, by what, against which examples, and who decides. Its schema is schema/schema.json." },
+    { "term": "Schema", "definition": "The classes, attributes, links and rules the eval KG may contain. It starts empty and grows one reviewed change at a time." },
+    { "term": "Change", "definition": "One step in building the schema: the smallest addition, change or removal that makes a failing test pass." },
+    { "term": "Change record", "also": ["E-nnnn"], "definition": "The file that justifies a change: which elements it touches, why, what the gold records lose without it, the alternatives, and the human decision once taken." },
+    { "term": "Decision", "definition": "Accept, reject or amend a change, written by the human who decides, with a link to where it was taken. The tools never write one." },
+    { "term": "Gold record", "also": ["calibration content", "fixture"], "definition": "A small piece of hand-checked content, drawn from a guideline with a source on each node, that the schema must accept. Public, and never used as hold-out." },
+    { "term": "Seeded defect", "definition": "A deliberate mistake made in a copy of a gold record, with the findings it must produce. It is how a rule is tested: an added rule must catch at least one." },
+    { "term": "Element", "definition": "One part of the schema, named the same way everywhere: class:C, attr:C.a, value:C.a=v, link:L, end:L:from=C, inv:I." },
+    { "term": "Tier", "definition": "A stage of adoption of the eval KG, from 1 (measure and gate) to 5 (run and compare agents). Each tier is a set of changes built on the one before." },
+    { "term": "SMART level", "also": ["L1", "L2", "L3", "L4"], "definition": "The layer of a SMART guideline that content belongs to: L1 narrative, L2 operational (with BPMN and DMN), L3 machine-readable, L4 executable. Not the same as a tier." },
+    { "term": "Hold-out", "definition": "Test content kept from the agents being evaluated, so a result cannot be reached by having seen the answer. Gold records are never hold-out." }
+  ]
+}

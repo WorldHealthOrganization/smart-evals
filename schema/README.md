@@ -31,6 +31,8 @@
 ```
 
 - **Every element has a definition.** The definition lives here, once.
+- **Tier (optional):** a class or link may carry `"tier": n`, the stage of adoption that brought it in. The site
+  groups and filters by it; the checks ignore it.
 - **Attribute types:** `string`, `text`, `uri`, `boolean`, `integer`, `date`, `enum` (with `values`).
 - **Links:** `from` and `to` list the classes a link may join; `min` and `max` count a node's outgoing
   links of that type (`max` is a number or `"*"`).

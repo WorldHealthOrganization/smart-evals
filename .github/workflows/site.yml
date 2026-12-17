@@ -1,0 +1,109 @@
+# Checks every change and publishes the site (just-the-docs): the eval KG and the smart-kg layers as graphs and
+# tables, the glossary, and the review page.
+#
+# The site is generated here and never committed. Pull requests run the checks and build the site, so a
+# reviewer can download it (artifact "site"); only main deploys to GitHub Pages.
+# The smart-kg layers are read from WorldHealthOrganization/smart-kg on GitHub (main, compared with main unless
+# the run is started by hand with other refs).
+
+name: Checks and site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      kg_base:
+        description: smart-kg ref to compare from
+        default: main
+      kg_head:
+        description: smart-kg ref to show
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Tests of the tools
+        run: node --test "tools/test/*.test.mjs"
+
+      - id: base
+        name: What to compare with
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "ref=origin/${{ github.base_ref }}" >> "$GITHUB_OUTPUT"; echo "label=${{ github.base_ref }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=HEAD~1" >> "$GITHUB_OUTPUT"; echo "label=the previous commit" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check the change
+        run: node tools/bin/evals.mjs check --repo . --base "${{ steps.base.outputs.ref }}"
+
+      - name: Generate the site
+        if: always()
+        run: >
+          node tools/bin/build-site.mjs --out site
+          --base "${{ steps.base.outputs.ref }}" --base-label "${{ steps.base.outputs.label }}"
+          --head-label "${{ github.head_ref || github.ref_name }}"
+          --kg-base "${{ inputs.kg_base || 'main' }}" --kg-head "${{ inputs.kg_head || 'main' }}"
+
+      - uses: ruby/setup-ruby@v1
+        if: always()
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: site
+
+      - id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Jekyll build (just-the-docs)
+        if: always()
+        working-directory: site
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path || '/smart-evals' }}" -d ../_site
+
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          name: site
+          path: _site
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

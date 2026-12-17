@@ -1,0 +1,72 @@
+/* The graph viewer (assets/js/kg-view.js). New is dashed and green, changed amber, removed red. */
+.kg-view {
+  --kgv-ink: #1f2328; --kgv-muted: #59636e; --kgv-line: #d1d9e0; --kgv-soft: #f6f8fa;
+  --kgv-added: #15803d; --kgv-added-bg: #dcfce7; --kgv-changed: #b45309; --kgv-changed-bg: #fef3c7;
+  --kgv-removed: #b91c1c; --kgv-removed-bg: #fee2e2; --kgv-sel: #0969da;
+  margin: 1rem 0 1.5rem; font-size: 14px;
+}
+.kgv-controls { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+.kgv-controls > div { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.kgv-controls label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; white-space: nowrap; }
+.kgv-groups { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding-right: 8px; border-right: 1px solid var(--kgv-line); }
+.kgv-controls input[type=search] { min-width: 18rem; padding: 3px 6px; border: 1px solid var(--kgv-line); border-radius: 4px; }
+.kgv-link { background: none; border: none; color: var(--kgv-sel); cursor: pointer; padding: 0; text-decoration: underline; font-size: 13px; }
+.kgv-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 12px; color: var(--kgv-muted); margin: 6px 0; }
+.kgv-legend i { display: inline-block; width: 22px; height: 12px; border: 1.5px solid var(--kgv-ink); border-radius: 2px; margin-right: 5px; vertical-align: -2px; background: #fff; }
+.kgv-legend i.added { border: 2px dashed var(--kgv-added); background: var(--kgv-added-bg); }
+.kgv-legend i.changed { border-color: var(--kgv-changed); background: var(--kgv-changed-bg); }
+.kgv-legend i.removed { border-color: var(--kgv-removed); background: var(--kgv-removed-bg); }
+.kgv-legend i.ghost { border: 1px dotted var(--kgv-muted); opacity: .6; }
+.kgv-count { margin-left: auto; }
+.kgv-stage { position: relative; border: 1px solid var(--kgv-line); border-radius: 6px; background: #fff; }
+.kgv-svg { display: block; width: 100%; cursor: grab; user-select: none; }
+.kgv-svg.drag { cursor: grabbing; }
+.kgv-empty { padding: 3rem 1rem; text-align: center; color: var(--kgv-muted); }
+.kgv-zoom { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+.kgv-zoom button { border: 1px solid var(--kgv-line); background: #fff; border-radius: 4px; padding: 1px 8px; cursor: pointer; font-size: 13px; }
+.kgv-hint { font-size: 11px; color: var(--kgv-muted); padding: 2px 8px 4px; border-top: 1px solid var(--kgv-line); }
+
+.kgv-box { cursor: pointer; }
+.kgv-box .frame { fill: #fff; stroke: var(--kgv-ink); stroke-width: 1.3; }
+.kgv-box text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--kgv-ink); }
+.kgv-box text.name { font-size: 13px; font-weight: 600; }
+.kgv-box text.sub { font-size: 11px; fill: var(--kgv-muted); }
+.kgv-box line { stroke: var(--kgv-line); }
+.kgv-box.added .frame { stroke: var(--kgv-added); stroke-dasharray: 6 4; stroke-width: 2; fill: var(--kgv-added-bg); }
+.kgv-box.changed .frame, .kgv-box.touched .frame { stroke: var(--kgv-changed); stroke-width: 2; fill: var(--kgv-changed-bg); }
+.kgv-box.removed .frame { stroke: var(--kgv-removed); stroke-width: 2; fill: var(--kgv-removed-bg); }
+.kgv-box.removed text.name { text-decoration: line-through; }
+.kgv-box.ghost { opacity: .55; }
+.kgv-box.ghost .frame { stroke: var(--kgv-muted); stroke-dasharray: 2 3; fill: var(--kgv-soft); }
+.kgv-box.sel .frame { stroke: var(--kgv-sel); stroke-width: 3; }
+.kgv-box tspan.added { fill: var(--kgv-added); font-weight: 600; }
+.kgv-box tspan.changed { fill: var(--kgv-changed); font-weight: 600; }
+.kgv-box tspan.removed { fill: var(--kgv-removed); text-decoration: line-through; }
+
+.kgv-edge { cursor: pointer; }
+.kgv-edge path { fill: none; stroke: #6b7280; stroke-width: 1.3; }
+.kgv-edge text { font: 11px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--kgv-muted); }
+.kgv-edge .lbl { fill: #fff; opacity: .9; }
+.kgv-edge.added path { stroke: var(--kgv-added); stroke-dasharray: 6 4; stroke-width: 2; }
+.kgv-edge.added text { fill: var(--kgv-added); font-weight: 600; }
+.kgv-edge.changed path { stroke: var(--kgv-changed); stroke-width: 2; }
+.kgv-edge.changed text { fill: var(--kgv-changed); }
+.kgv-edge.removed path { stroke: var(--kgv-removed); stroke-width: 2; }
+.kgv-edge.removed text { fill: var(--kgv-removed); text-decoration: line-through; }
+.kgv-edge.ghost path { stroke-dasharray: 2 3; opacity: .6; }
+.kgv-edge:hover path { stroke-width: 2.5; }
+
+.kgv-details { margin-top: 10px; }
+.kgv-details:empty { display: none; }
+.kgv-details { border: 1px solid var(--kgv-line); border-radius: 6px; padding: 10px 14px; background: var(--kgv-soft); }
+.kgv-details h4 { margin: 0 0 2px; }
+.kgv-meta { font-size: 12px; color: var(--kgv-muted); margin-bottom: 6px; }
+.kgv-was { color: var(--kgv-removed); font-size: 13px; }
+.kgv-note { color: var(--kgv-muted); font-size: 13px; }
+.kgv-details table { font-size: 13px; margin: 6px 0; background: #fff; }
+.kgv-badge { font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 3px; white-space: nowrap; }
+.kgv-badge.added { background: var(--kgv-added-bg); color: var(--kgv-added); }
+.kgv-badge.changed, .kgv-badge.touched { background: var(--kgv-changed-bg); color: var(--kgv-changed); }
+.kgv-badge.removed { background: var(--kgv-removed-bg); color: var(--kgv-removed); }
+.kgv-t.added { color: var(--kgv-added); font-weight: 600; }
+.kgv-t.removed { color: var(--kgv-removed); text-decoration: line-through; }

@@ -1,0 +1,30 @@
+# Jekyll config for the smart-evals site. tools/bin/build-site.mjs copies this into site/.
+title: SMART evals
+description: The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed.
+theme: just-the-docs
+
+aux_links:
+  "smart-evals on GitHub": "https://github.com/WorldHealthOrganization/smart-evals"
+  "smart-kg": "https://worldhealthorganization.github.io/smart-kg/"
+aux_links_new_tab: true
+
+search_enabled: true
+heading_anchors: true
+back_to_top: true
+color_scheme: light
+gh_edit_link: false
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+
+callouts:
+  note:
+    color: blue
+  warning:
+    color: yellow
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
