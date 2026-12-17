@@ -30,14 +30,18 @@
   const ctx = document.createElement('canvas').getContext('2d');
   const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
   const textW = (s, size = 12, bold = false) => { ctx.font = `${bold ? '600 ' : ''}${size}px ${FONT}`; return ctx.measureText(s).width; };
+  const MONO = 'ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace';
+  const monoW = s => { ctx.font = `12px ${MONO}`; return ctx.measureText(s).width; };
   const WORD = { added: 'new', removed: 'removed', changed: 'changed', touched: 'changed inside', same: '' };
 
   // ---------- layout: force-directed, deterministic ----------
   // Linked classes pull together, all classes push apart, then overlapping boxes are separated. The start is
   // a circle in a fixed order, so the same graph always gets the same picture.
-  function layout(nodes, edges) {
+  function layout(nodes, edges, prev) {
     const n = nodes.length;
     const P = nodes.map((v, i) => {
+      const was = prev?.get(v.id);
+      if (was) return { id: v.id, w: v.w, h: v.h, ghost: !!v.ghost, x: was.x + was.w / 2, y: was.y + was.h / 2, dx: 0, dy: 0 };
       const a = (2 * Math.PI * i) / Math.max(1, n);
       const r = 120 * Math.sqrt(n);
       return { id: v.id, w: v.w, h: v.h, ghost: !!v.ghost, x: r * Math.cos(a), y: r * Math.sin(a), dx: 0, dy: 0 };
@@ -54,7 +58,8 @@
     const density = springs.length / Math.max(1, n);
     const L = (90 + avg * 1.3) * (1 + Math.min(1, 0.18 * density));
     let temp = L * 1.5;
-    const iters = n > 60 ? 250 : 400;
+    // a box that only grew or shrank keeps its place: skip the forces, only separate overlaps
+    const iters = prev && nodes.every(v => prev.has(v.id)) ? 0 : n > 60 ? 250 : 400;
     for (let it = 0; it < iters; it++) {
       for (const p of P) { p.dx = 0; p.dy = 0; }
       for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
@@ -115,6 +120,7 @@
       attrs: el.dataset.attrs !== 'off',
       neighbours: true,
       hubs: false,
+      open: new Map(),
       focus: '',
       selected: null,
     };
@@ -161,32 +167,57 @@
       return { nodes: [...nodes, ...[...ghosts].map(id => byId.get(id))], ghosts, edges };
     }
 
-    function linesOf(n, ghost, mode = st.mode) {
+    // The attributes of a class as a tree: attributes, with attributes sharing a prefix (exposure_*) under
+    // it, and the values of an enum under the attribute. A row that changes is highlighted; a collapsed row
+    // hiding a change is tinted. A class without changes starts collapsed to one row.
+    function treeRows(n, ghost, mode = st.mode) {
       if (ghost || !st.attrs) return [];
       const inMode = inModeOf(mode);
-      const mk = s => (mode === 'overlay' && s !== 'same' ? s : null);
-      const out = [];
-      for (const a of n.attrs) {
-        if (!inMode(a.status)) continue;
-        out.push([{ text: `${a.name}: ${a.type}${a.required ? ' [1]' : ''}`, cls: mk(a.status) }]);
-        if (a.values.length) {
-          let row = [{ text: '   ' }], len = 3;
-          a.values.filter(v => inMode(v.status)).forEach((v, i) => {
-            const t = (i ? ' | ' : '') + v.value;
-            if (len + t.length > 40 && len > 3) { out.push(row); row = [{ text: '   ' }]; len = 3; }
-            row.push({ text: t, cls: mk(v.status) || mk(a.status) }); len += t.length;
-          });
-          out.push(row);
-        }
+      const attrs = n.attrs.filter(a => inMode(a.status));
+      if (!attrs.length) return [];
+      const whole = n.status === 'added' || n.status === 'removed'; // the box already says it
+      const hl = s => (mode === 'overlay' && !whole && s && s !== 'same' ? s : null);
+      const prefix = a => (a.name.includes('_') ? a.name.split('_')[0] : null);
+      const shared = {};
+      for (const a of attrs) { const x = prefix(a); if (x) shared[x] = (shared[x] || 0) + 1; }
+      const attrNode = (a, label) => {
+        const vals = a.values.filter(v => inMode(v.status));
+        const inner = a.status === 'same' && vals.some(v => v.status !== 'same');
+        return { key: `a:${a.name}`, text: `${label}: ${a.type}${a.required ? ' [1]' : ''}`, status: hl(a.status), hides: inner,
+          open: !whole && (a.status !== 'same' || inner),
+          kids: vals.map(v => ({ key: `v:${a.name}=${v.value}`, text: v.value, status: a.status === 'same' ? hl(v.status) : null, kids: [] })) };
+      };
+      const top = [], groups = new Map();
+      for (const a of attrs) {
+        const x = prefix(a);
+        if (x && shared[x] > 1) {
+          if (!groups.has(x)) { const g = { key: `g:${x}`, text: x, status: null, kids: [], open: true }; groups.set(x, g); top.push(g); }
+          groups.get(x).kids.push(attrNode(a, a.name.slice(x.length + 1)));
+        } else top.push(attrNode(a, a.name));
       }
-      return out;
+      const changedIn = k => !!(k.status || k.hides || k.kids.some(changedIn));
+      for (const g of groups.values()) g.hides = g.kids.some(changedIn);
+      const anyChange = top.some(changedIn);
+      const root = { key: 'root', text: `${attrs.length} attribute${attrs.length === 1 ? '' : 's'}`, status: null, kids: top, root: true,
+        open: n.status !== 'same' || anyChange, hides: anyChange && !whole };
+      const rows = [];
+      const walk = (k, guide, last) => {
+        const has = k.kids.length > 0;
+        const open = has && (st.open.has(`${n.id}|${k.key}`) ? st.open.get(`${n.id}|${k.key}`) : k.open);
+        rows.push({ key: k.key, guide: k.root ? '' : guide + (last ? '└─ ' : '├─ '), toggle: has ? (open ? '▾ ' : '▸ ') : '',
+          text: k.text + (has && !open && !k.root ? ` (${k.kids.length})` : ''),
+          status: k.status, tint: !k.status && !open && mode === 'overlay' && (k.root ? k.hides : changedIn(k)), has, open });
+        if (open) k.kids.forEach((c, i) => walk(c, k.root ? '' : guide + (last ? '   ' : '│  '), i === k.kids.length - 1));
+      };
+      walk(root, '', true);
+      return rows;
     }
     const groupLabel = new Map(M.groups.map(g => [g.id, g.label]));
     function size(n, ghost, mode) {
-      const lines = linesOf(n, ghost, mode);
+      const rows = treeRows(n, ghost, mode);
       const sub = [groupLabel.get(n.group), n.kind].filter(Boolean).join(' · ');
-      const w = Math.max(textW(n.label, 13, true), textW(sub, 11), ...lines.map(l => textW(l.map(p => p.text).join(''), 12))) + 2 * PAD;
-      return { id: n.id, ghost, w: Math.max(110, Math.ceil(w)), h: HEAD + (lines.length ? lines.length * LINE + 8 : 0), lines, sub };
+      const w = Math.max(textW(n.label, 13, true), textW(sub, 11), ...rows.map(r => monoW(r.guide) + textW(r.toggle + r.text, 12))) + 2 * PAD + 4;
+      return { id: n.id, ghost, w: Math.max(110, Math.ceil(w)), h: HEAD + (rows.length ? rows.length * LINE + 8 : 0), rows, sub };
     }
 
     function draw() {
@@ -196,10 +227,11 @@
         return;
       }
       // one layout for overlay, before and after, so nothing moves between them
-      const key = JSON.stringify([[...st.groups].sort(), st.onlyChanges, st.attrs, st.neighbours, st.hubs, st.focus]);
+      const key = JSON.stringify([[...st.groups].sort(), st.onlyChanges, st.attrs, st.neighbours, st.hubs, st.focus, [...st.open]]);
       if (layoutCache.key !== key) {
         const U = visible('overlay');
-        layoutCache = { key, pos: layout(U.nodes.map(n => size(n, U.ghosts.has(n.id), 'overlay')), U.edges) };
+        const prev = layoutCache.keep ? layoutCache.pos : null;
+        layoutCache = { key, pos: layout(U.nodes.map(n => size(n, U.ghosts.has(n.id), 'overlay')), U.edges, prev) };
       }
       const pos = layoutCache.pos;
       const sz = new Map(V.nodes.map(n => [n.id, size(n, V.ghosts.has(n.id))]));
@@ -275,10 +307,26 @@
         g.append(S('rect', { class: 'frame', width: p.w, height: p.h, rx: 4 }));
         g.append(S('text', { class: 'name', x: PAD, y: 16 }, n.label));
         if (s.sub) g.append(S('text', { class: 'sub', x: PAD, y: 29 }, s.sub));
-        if (s.lines.length) {
+        if (s.rows.length) {
           g.append(S('line', { x1: 0, x2: p.w, y1: HEAD, y2: HEAD }));
-          let y = HEAD + 14;
-          for (const l of s.lines) { g.append(S('text', { x: PAD, y }, l.map(part => S('tspan', { class: part.cls || null }, part.text)))); y += LINE; }
+          let y = HEAD + 4;
+          for (const r of s.rows) {
+            const cls = r.status || (r.tint ? 'tint' : '');
+            const row = S('g', { class: `kgv-row ${cls} ${r.has ? 'toggle' : ''}` });
+            if (cls) row.append(S('rect', { class: 'hl', x: 2, y, width: p.w - 4, height: LINE, rx: 2 }));
+            else if (r.has) row.append(S('rect', { class: 'hit', x: 2, y, width: p.w - 4, height: LINE }));
+            const gw = monoW(r.guide);
+            if (r.guide) row.append(S('text', { class: 'guide', x: PAD, y: y + 12 }, r.guide));
+            row.append(S('text', { class: 'item', x: PAD + gw, y: y + 12 }, r.toggle ? S('tspan', { class: 'tog' }, r.toggle) : null, r.text));
+            if (r.has) row.addEventListener('click', ev => {
+              ev.stopPropagation();
+              st.open.set(`${n.id}|${r.key}`, !r.open);
+              layoutCache.keep = true;
+              refresh();
+            });
+            g.append(row);
+            y += LINE;
+          }
         }
         g.addEventListener('click', ev => { ev.stopPropagation(); select({ node: n.id }); });
         g.addEventListener('dblclick', ev => { ev.stopPropagation(); st.focus = n.id; refresh(); });
