@@ -1,10 +1,242 @@
+
+
 <!DOCTYPE html>
-<html lang="en">
+
+<html lang="en-US">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schema change review</title>
-<style>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="/smart-evals/branches/eval-framework/assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="/smart-evals/branches/eval-framework/assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+    .site-nav > ul.nav-list:first-child > li > a,
+    
+    .site-nav > ul.nav-list:first-child > li > ul > li:not(:nth-child(2)) > a,
+    .site-nav > ul.nav-list:first-child > li > ul > li > ul > li a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:not(:first-child) a,
+    .site-nav li.external a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:first-child > li:nth-child(2) > ul > li:nth-child(2) > a {
+      font-weight: 600;
+      text-decoration: none;
+    }.site-nav > ul.nav-list:first-child > li:nth-child(2) > button svg,
+    .site-nav > ul.nav-list:first-child > li:nth-child(2) > ul > li:nth-child(2) > button svg {
+      transform: rotate(-90deg);
+    }.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(2) > ul.nav-list,
+    .site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(2) > ul.nav-list > li.nav-list-item:nth-child(2) > ul.nav-list {
+      display: block;
+    }
+  </style>
+
+  
+
+  
+    <script src="/smart-evals/branches/eval-framework/assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="/smart-evals/branches/eval-framework/assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Review the changes | SMART evals</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Review the changes" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed." />
+<meta property="og:description" content="The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed." />
+<meta property="og:site_name" content="SMART evals" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Review the changes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed.","headline":"Review the changes","url":"/smart-evals/branches/eval-framework/eval-kg/review/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="stylesheet" href="/smart-evals/branches/eval-framework/assets/css/kg-view.css">
+<script defer src="/smart-evals/branches/eval-framework/assets/js/kg-view.js"></script>
+<script defer src="/smart-evals/branches/eval-framework/assets/js/rail.js"></script>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    <header class="side-bar">
+  <div class="site-header">
+    <a href="/smart-evals/branches/eval-framework/" class="site-title lh-tight">
+  SMART evals
+
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div>
+
+  <nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-framework/" class="nav-list-link">Home</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Eval KG submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/smart-evals/branches/eval-framework/eval-kg/" class="nav-list-link">Eval KG</a><ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-framework/eval-kg/glossary.html" class="nav-list-link">Glossary</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-framework/eval-kg/review/" class="nav-list-link">Review the changes</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Content KG (smart-kg) submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/smart-evals/branches/eval-framework/content-kg/" class="nav-list-link">Content KG (smart-kg)</a><ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-framework/content-kg/l1.html" class="nav-list-link">L1</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-framework/content-kg/l2.html" class="nav-list-link">L2</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-framework/content-kg/l2-bpmn.html" class="nav-list-link">L2 BPMN</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-framework/content-kg/l2-dmn.html" class="nav-list-link">L2 DMN</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-framework/content-kg/l3.html" class="nav-list-link">L3</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Proposals submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/smart-evals/branches/eval-framework/proposals/" class="nav-list-link">Proposals</a><ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-framework/proposals/0001-evaluation-framework.html" class="nav-list-link">Proposal 0001: build the eval KG test-first, with a human deciding each change</a></li></ul></li></ul>
+  
+</nav>
+
+
+<div class="d-md-block d-none site-footer">
+  
+  
+    This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+  
+  </div>
+</header>
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search SMART evals" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search SMART evals</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+    <nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    
+      <li class="aux-nav-list-item">
+        <a href="https://github.com/WorldHealthOrganization/smart-evals" class="site-button"
+          
+          target="_blank" rel="noopener noreferrer"
+          
+        >
+          smart-evals on GitHub
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://worldhealthorganization.github.io/smart-kg/" class="site-button"
+          
+          target="_blank" rel="noopener noreferrer"
+          
+        >
+          smart-kg
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-nav-list">
+    <li class="breadcrumb-nav-list-item"><a href="/smart-evals/branches/eval-framework/eval-kg/">Eval KG</a></li>
+    <li class="breadcrumb-nav-list-item"><span>Review the changes</span></li>
+  </ol>
+</nav>
+
+
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <style>
 /* The graph viewer (assets/js/kg-view.js). New is dashed and green, changed amber, removed red. */
 .kg-view {
   --kgv-ink: #1f2328; --kgv-muted: #59636e; --kgv-line: #d1d9e0; --kgv-soft: #f6f8fa;
@@ -96,118 +328,118 @@
 .kgv-row.tint .hl { fill: var(--kgv-changed-bg); opacity: .6; }
 .kgv-box.added .kgv-row .hit, .kgv-box.removed .kgv-row .hit { fill: transparent; }
 
-:root {
-  --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; --paper: #ffffff; --soft: #f6f8fa;
+/* The review page's styles, all under .review-page, so the page can sit inside the site's layout (just-the-docs,
+   with folio-assistant's look) without touching it. The colours are the theme's: text #5c5962, headings #27262b,
+   links #7253ed, lines #eeebee, soft #f5f6fa; the status colours are the graph viewer's. Typography, tables and the
+   page bar come from the theme in the site; .review-standalone gives a page written on its own (evals.mjs page) the same. */
+.review-page {
+  --ink: #27262b; --text: #5c5962; --muted: #5c5962; --line: #eeebee; --paper: #ffffff; --soft: #f5f6fa; --link: #7253ed;
   --added: #1a7f37; --added-bg: #dafbe1; --changed: #9a6700; --changed-bg: #fff8c5;
   --removed: #cf222e; --removed-bg: #ffebe9; --checked: #0969da; --checked-bg: #ddf4ff;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper);
 }
-body { margin: 0; }
-header { padding: 16px 24px 8px; border-bottom: 1px solid var(--line); }
-header h1 { font-size: 20px; margin: 0 0 4px; }
-header .sub { color: var(--muted); font-size: 14px; }
-.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-left: 8px; }
-.badge.ok { background: var(--added-bg); color: var(--added); }
-.badge.fail { background: var(--removed-bg); color: var(--removed); }
-.badge.open { background: var(--changed-bg); color: var(--changed); }
-nav { display: flex; gap: 4px; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--soft); flex-wrap: wrap; }
-nav a { padding: 8px 12px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; font-size: 14px; }
-nav a.on { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
-main { padding: 16px 24px 48px; }
-h2 { font-size: 17px; margin: 20px 0 8px; }
-p.note { color: var(--muted); font-size: 14px; margin: 4px 0 12px; max-width: 80ch; }
-table { border-collapse: collapse; font-size: 13px; width: 100%; }
-th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
-th { background: var(--soft); font-weight: 600; }
-td ul { margin: 0; padding-left: 16px; }
-code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12px; }
-.op { font-size: 11px; font-weight: 600; padding: 0 5px; border-radius: 3px; margin-right: 4px; }
-.op.added { background: var(--added-bg); color: var(--added); }
-.op.changed, .op.touched { background: var(--changed-bg); color: var(--changed); }
-.op.removed { background: var(--removed-bg); color: var(--removed); }
-.controls { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin: 8px 0; font-size: 14px; }
-.controls label { display: inline-flex; gap: 4px; align-items: center; }
-.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 6px 0 10px; }
-.legend span { display: inline-flex; align-items: center; gap: 5px; }
-.legend i { display: inline-block; width: 22px; height: 12px; border: 2px solid var(--ink); background: var(--paper); }
-.legend i.added { border: 2px dashed var(--added); background: var(--added-bg); }
-.legend i.changed { border-color: var(--changed); background: var(--changed-bg); }
-.legend i.removed { border-color: var(--removed); background: var(--removed-bg); opacity: .7; }
-.legend i.lost { border: 2px dashed var(--removed); background: var(--removed-bg); }
-.legend i.checked { border-color: var(--checked); background: var(--checked-bg); }
-.canvas { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); position: relative; overflow: hidden; }
-.canvas svg { display: block; width: 100%; height: 70vh; cursor: grab; touch-action: none; }
-.canvas svg.drag { cursor: grabbing; }
-.canvas .zoom { position: absolute; right: 8px; top: 8px; display: flex; gap: 4px; }
-.canvas .zoom button { font-size: 13px; padding: 2px 8px; border: 1px solid var(--line); background: var(--paper); border-radius: 4px; cursor: pointer; }
-.empty { padding: 32px; text-align: center; color: var(--muted); }
-.banner { padding: 8px 12px; border-radius: 6px; margin: 8px 0; font-size: 14px; }
-.banner.lost { background: var(--removed-bg); color: var(--removed); }
-.banner.info { background: var(--soft); color: var(--muted); }
-.def-old { color: var(--removed); text-decoration: line-through; }
-.def-new { color: var(--added); }
-details summary { cursor: pointer; font-weight: 600; margin: 12px 0 6px; }
+.review-page #review-top { padding: 0 0 8px; }
+.review-page #review-top h1 { margin: 0 0 4px; }
+.review-page #review-top .sub { color: var(--muted); font-size: 14px; }
+.review-page .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-left: 8px; }
+.review-page .badge.ok { background: var(--added-bg); color: var(--added); }
+.review-page .badge.fail { background: var(--removed-bg); color: var(--removed); }
+.review-page .badge.open { background: var(--changed-bg); color: var(--changed); }
+.review-page #review-tabs { display: flex; gap: 4px; padding: 0 8px; margin: 8px 0 0; border-bottom: 1px solid var(--line); background: var(--soft); border-radius: 4px 4px 0 0; flex-wrap: wrap; }
+.review-page #review-tabs a { padding: 8px 12px; text-decoration: none; color: var(--text); border-bottom: 2px solid transparent; font-size: 14px; }
+.review-page #review-tabs a.on { color: var(--link); border-bottom-color: var(--link); font-weight: 500; }
+.review-page #review-view { padding: 8px 0 48px; }
+.review-page h2 { margin: 20px 0 8px; }
+.review-page p.rv-note { color: var(--muted); font-size: 14px; margin: 4px 0 12px; max-width: 80ch; }
+.review-page table { width: 100%; table-layout: fixed; }
+.review-page th, .review-page td { min-width: 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.review-page td ul { margin: 0; padding-left: 16px; }
+.review-page .op { font-size: 11px; font-weight: 600; padding: 0 5px; border-radius: 3px; margin-right: 4px; }
+.review-page .op.added { background: var(--added-bg); color: var(--added); }
+.review-page .op.changed, .review-page .op.touched { background: var(--changed-bg); color: var(--changed); }
+.review-page .op.removed { background: var(--removed-bg); color: var(--removed); }
+.review-page .controls { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin: 8px 0; font-size: 14px; }
+.review-page .controls label { display: inline-flex; gap: 4px; align-items: center; }
+.review-page .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 6px 0 10px; }
+.review-page .legend span { display: inline-flex; align-items: center; gap: 5px; }
+.review-page .legend i { display: inline-block; width: 22px; height: 12px; border: 2px solid var(--ink); background: var(--paper); }
+.review-page .legend i.added { border: 2px dashed var(--added); background: var(--added-bg); }
+.review-page .legend i.changed { border-color: var(--changed); background: var(--changed-bg); }
+.review-page .legend i.removed { border-color: var(--removed); background: var(--removed-bg); opacity: .7; }
+.review-page .legend i.lost { border: 2px dashed var(--removed); background: var(--removed-bg); }
+.review-page .legend i.checked { border-color: var(--checked); background: var(--checked-bg); }
+.review-page .canvas { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); position: relative; overflow: hidden; }
+.review-page .canvas svg { display: block; width: 100%; height: 70vh; cursor: grab; touch-action: none; }
+.review-page .canvas svg.drag { cursor: grabbing; }
+.review-page .canvas .zoom { position: absolute; right: 8px; top: 8px; display: flex; gap: 4px; }
+.review-page .canvas .zoom button { font-size: 13px; padding: 2px 8px; border: 1px solid var(--line); background: var(--paper); border-radius: 4px; cursor: pointer; }
+.review-page .empty { padding: 32px; text-align: center; color: var(--muted); }
+.review-page .banner { padding: 8px 12px; border-radius: 6px; margin: 8px 0; font-size: 14px; }
+.review-page .banner.lost { background: var(--removed-bg); color: var(--removed); }
+.review-page .banner.info { background: var(--soft); color: var(--muted); }
+.review-page .def-old { color: var(--removed); text-decoration: line-through; }
+.review-page .def-new { color: var(--added); }
+.review-page details summary { cursor: pointer; font-weight: 600; margin: 12px 0 6px; }
 /* diagram */
-svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: var(--ink); }
-svg .box rect.frame { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
-svg .box rect.head { fill: var(--soft); stroke: none; }
-svg .box text.name { font-weight: 600; font-size: 13px; }
-svg .box text.type { fill: var(--muted); }
-svg .box.added rect.frame { stroke: var(--added); stroke-dasharray: 6 3; stroke-width: 2; fill: var(--added-bg); }
-svg .box.changed rect.frame, svg .box.touched rect.frame { stroke: var(--changed); stroke-width: 2; }
-svg .box.changed rect.head { fill: var(--changed-bg); }
-svg .box.removed rect.frame { stroke: var(--removed); fill: var(--removed-bg); opacity: .8; }
-svg .box.removed text { fill: var(--removed); text-decoration: line-through; }
-svg .box.lost rect.frame { stroke: var(--removed); stroke-dasharray: 6 3; stroke-width: 2; fill: var(--removed-bg); }
-svg .box.checked rect.frame { stroke: var(--checked); stroke-width: 2.5; }
-svg .box.checked rect.head { fill: var(--checked-bg); }
-svg tspan.added, svg text.added { fill: var(--added); font-weight: 600; }
-svg tspan.removed, svg text.removed { fill: var(--removed); text-decoration: line-through; }
-svg tspan.changed, svg text.changed { fill: var(--changed); font-weight: 600; }
-svg tspan.lost, svg text.lost { fill: var(--removed); text-decoration: line-through; }
-svg .edge path { fill: none; stroke: var(--muted); stroke-width: 1.3; }
-svg .edge.added path { stroke: var(--added); stroke-dasharray: 6 3; stroke-width: 2; }
-svg .edge.removed path, svg .edge.lost path { stroke: var(--removed); stroke-dasharray: 6 3; stroke-width: 2; }
-svg .edge.changed path, svg .edge.touched path { stroke: var(--changed); stroke-width: 2; }
-svg .edge rect.lbl { fill: var(--paper); opacity: .9; }
-svg .edge text { font-size: 11px; fill: var(--muted); }
-svg .edge.added text { fill: var(--added); font-weight: 600; }
-svg .edge.removed text, svg .edge.lost text { fill: var(--removed); }
-svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weight: 600; }
+.review-page svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: var(--ink); }
+.review-page svg .box rect.frame { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.review-page svg .box rect.head { fill: var(--soft); stroke: none; }
+.review-page svg .box text.name { font-weight: 600; font-size: 13px; }
+.review-page svg .box text.type { fill: var(--muted); }
+.review-page svg .box.added rect.frame { stroke: var(--added); stroke-dasharray: 6 3; stroke-width: 2; fill: var(--added-bg); }
+.review-page svg .box.changed rect.frame, .review-page svg .box.touched rect.frame { stroke: var(--changed); stroke-width: 2; }
+.review-page svg .box.changed rect.head { fill: var(--changed-bg); }
+.review-page svg .box.removed rect.frame { stroke: var(--removed); fill: var(--removed-bg); opacity: .8; }
+.review-page svg .box.removed text { fill: var(--removed); text-decoration: line-through; }
+.review-page svg .box.lost rect.frame { stroke: var(--removed); stroke-dasharray: 6 3; stroke-width: 2; fill: var(--removed-bg); }
+.review-page svg .box.checked rect.frame { stroke: var(--checked); stroke-width: 2.5; }
+.review-page svg .box.checked rect.head { fill: var(--checked-bg); }
+.review-page svg tspan.added, .review-page svg text.added { fill: var(--added); font-weight: 600; }
+.review-page svg tspan.removed, .review-page svg text.removed { fill: var(--removed); text-decoration: line-through; }
+.review-page svg tspan.changed, .review-page svg text.changed { fill: var(--changed); font-weight: 600; }
+.review-page svg tspan.lost, .review-page svg text.lost { fill: var(--removed); text-decoration: line-through; }
+.review-page svg .edge path { fill: none; stroke: var(--muted); stroke-width: 1.3; }
+.review-page svg .edge.added path { stroke: var(--added); stroke-dasharray: 6 3; stroke-width: 2; }
+.review-page svg .edge.removed path, .review-page svg .edge.lost path { stroke: var(--removed); stroke-dasharray: 6 3; stroke-width: 2; }
+.review-page svg .edge.changed path, .review-page svg .edge.touched path { stroke: var(--changed); stroke-width: 2; }
+.review-page svg .edge rect.lbl { fill: var(--paper); opacity: .9; }
+.review-page svg .edge text { font-size: 11px; fill: var(--muted); }
+.review-page svg .edge.added text { fill: var(--added); font-weight: 600; }
+.review-page svg .edge.removed text, .review-page svg .edge.lost text { fill: var(--removed); }
+.review-page svg .edge.changed text, .review-page svg .edge.touched text { fill: var(--changed); font-weight: 600; }
 /* review cards */
-.card { border: 1px solid var(--line); border-radius: 8px; margin: 18px 0; background: var(--paper); }
-.card-head { display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
-.card-head .rid { font-weight: 700; }
-.card-head .rtitle { font-weight: 600; flex: 1; }
-.card .row { display: grid; grid-template-columns: 130px 1fr; border-top: 1px solid var(--line); }
-.card .row:first-of-type { border-top: none; }
-.card .label { padding: 10px 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.card .body { padding: 10px 14px 10px 0; font-size: 14px; line-height: 1.5; max-width: 110ch; }
-.card .body ul { margin: 0; padding-left: 18px; }
-.card ul.items { list-style: none; padding-left: 0; }
-.card ul.items li { margin: 3px 0; }
-.card ul.items li.child { margin-left: 22px; }
-.card .def.missing { color: var(--removed); font-style: italic; }
-.card .redef { margin: 2px 0 0 0; }
-.card .rule { color: var(--muted); font-size: 13px; }
-.card code.el { color: var(--muted); font-size: 11px; margin-left: 4px; }
-.card .example { margin: 4px 0 12px; }
-.card .example .ex-title { font-weight: 600; margin-bottom: 4px; }
-.card .example .canvas svg { height: auto; }
-.card .example .more { font-size: 13px; margin-top: 2px; }
-.card .ok { color: var(--added); font-weight: 600; }
-.card ul.fails li { color: var(--removed); }
-.card .muted, .muted { color: var(--muted); }
-.cards-toc { display: flex; flex-direction: column; gap: 2px; font-size: 14px; margin: 4px 0 8px; background: none; border: none; padding: 0; }
-.cards-toc a { color: var(--checked); text-decoration: none; padding: 0; border: none; }
+.review-page .card { border: 1px solid var(--line); border-radius: 8px; margin: 18px 0; background: var(--paper); }
+.review-page .card-head { display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+.review-page .card-head .rid { font-weight: 700; }
+.review-page .card-head .rtitle { font-weight: 600; flex: 1; }
+.review-page .card .row { display: grid; grid-template-columns: 130px 1fr; border-top: 1px solid var(--line); }
+.review-page .card .row:first-of-type { border-top: none; }
+.review-page .card .rv-label { padding: 10px 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.review-page .card .body { padding: 10px 14px 10px 0; font-size: 14px; line-height: 1.5; max-width: 110ch; }
+.review-page .card .body ul { margin: 0; padding-left: 18px; }
+.review-page .card ul.items { list-style: none; padding-left: 0; }
+.review-page .card ul.items li { margin: 3px 0; }
+.review-page .card ul.items li.child { margin-left: 22px; }
+.review-page .card .def.missing { color: var(--removed); font-style: italic; }
+.review-page .card .redef { margin: 2px 0 0 0; }
+.review-page .card .rule { color: var(--muted); font-size: 13px; }
+.review-page .card code.el { color: var(--muted); font-size: 11px; margin-left: 4px; }
+.review-page .card .example { margin: 4px 0 12px; }
+.review-page .card .example .ex-title { font-weight: 600; margin-bottom: 4px; }
+.review-page .card .example .canvas svg { height: auto; }
+.review-page .card .example .more { font-size: 13px; margin-top: 2px; }
+.review-page .card .ok { color: var(--added); font-weight: 600; }
+.review-page .card ul.fails li { color: var(--removed); }
+.review-page .card .muted, .review-page .muted { color: var(--muted); }
+.review-page .cards-toc { display: flex; flex-direction: column; gap: 2px; font-size: 14px; margin: 4px 0 8px; background: none; border: none; padding: 0; }
+.review-page .cards-toc a { color: var(--link); text-decoration: none; padding: 0; border: none; }
 
 </style>
-</head>
-<body>
-<header id="top"></header>
-<nav id="tabs"></nav>
-<main id="view"></main>
-<script type="application/json" id="model">{"labels":{"base":"main","head":"eval-framework","built":"2026-12-17 13:46 UTC"},"schemaName":"SMART eval KG","version":{"base":"","head":"0.0.0"},"schema":{"classes":[],"links":[],"invariants":[]},"graph":{"title":"SMART eval KG","labels":{"base":"main","head":"eval-framework"},"version":{"base":"","head":"0.0.0"},"groupNoun":"tier","groups":[],"nodes":[],"edges":[],"summary":{"classes":0,"links":0,"added":0,"changed":0,"removed":0}},"changes":[],"records":[],"graphs":[],"failures":[]}</script>
+<div class="review-page">
+<div id="review-top"></div>
+<div id="review-tabs"></div>
+<div id="review-view"></div>
+</div>
+<script type="application/json" id="model">{"labels":{"base":"main","head":"eval-framework","built":"2026-12-17 13:55 UTC"},"schemaName":"SMART eval KG","version":{"base":"","head":"0.0.0"},"schema":{"classes":[],"links":[],"invariants":[]},"graph":{"title":"SMART eval KG","labels":{"base":"main","head":"eval-framework"},"version":{"base":"","head":"0.0.0"},"groupNoun":"tier","groups":[],"nodes":[],"edges":[],"summary":{"classes":0,"links":0,"added":0,"changed":0,"removed":0}},"changes":[],"records":[],"graphs":[],"failures":[]}</script>
 <script>
 // Draws a schema graph from a model built by tools/lib/graph-model.mjs. One viewer for every graph of the
 // site: the eval KG and the smart-kg layers. No dependencies.
@@ -720,7 +952,7 @@ svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weig
   };
 
   function header() {
-    const top = document.getElementById('top');
+    const top = document.getElementById('review-top');
     const fails = M.failures.length, open = M.records.filter(r => r.open).length;
     const v = x => (x ? ` (v${x})` : '');
     top.append(
@@ -733,9 +965,9 @@ svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weig
 
   function render() {
     const { path, params } = route();
-    const nav = document.getElementById('tabs');
+    const nav = document.getElementById('review-tabs');
     nav.replaceChildren(...tabs.map(([p, t]) => $('a', { href: `#${p}`, class: path === p ? 'on' : null }, t)));
-    const main = document.getElementById('view');
+    const main = document.getElementById('review-view');
     main.replaceChildren();
     if (path === 'schema') viewSchema(main, params);
     else if (path.startsWith('cal/')) viewGraph(main, graphs.find(g => `cal/${g.slice}` === path), params);
@@ -817,7 +1049,7 @@ svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weig
   }
 
   function cardView(r) {
-    const row = (label, ...body) => $('div', { class: 'row' }, $('div', { class: 'label' }, label), $('div', { class: 'body' }, ...body));
+    const row = (label, ...body) => $('div', { class: 'row' }, $('div', { class: 'rv-label' }, label), $('div', { class: 'body' }, ...body));
     const examples = Object.entries(r.examples || {});
     return $('section', { class: 'card', id: r.id },
       $('div', { class: 'card-head' }, $('span', { class: 'rid' }, r.id), $('span', { class: 'rtitle' }, r.title || ''), $('span', { class: 'badge open' }, 'open')),
@@ -839,15 +1071,15 @@ svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weig
     const open = M.records.filter(r => r.open), done = M.records.filter(r => !r.open && !r.earlier);
     const earlier = M.records.filter(r => r.earlier);
     main.append($('h2', {}, plural(open.length, 'change') + ' awaiting a decision'));
-    main.append($('p', { class: 'note' }, 'One card per change. For each, ask: is the definition clear, and is it one thing? Is the need real? Is the example real content, recorded correctly? Does what is lost without it matter? Would an alternative be simpler? The decision is yours; this page only shows it.'));
-    if (!M.changes.length) main.append($('p', { class: 'note' }, 'No schema change between base and head.'));
+    main.append($('p', { class: 'rv-note' }, 'One card per change. For each, ask: is the definition clear, and is it one thing? Is the need real? Is the example real content, recorded correctly? Does what is lost without it matter? Would an alternative be simpler? The decision is yours; this page only shows it.'));
+    if (!M.changes.length) main.append($('p', { class: 'rv-note' }, 'No schema change between base and head.'));
     const claimedParent = c => c.parent && M.changes.find(p => p.element === c.parent)?.record;
     const unclaimed = M.changes.filter(c => !c.record && !claimedParent(c));
     if (unclaimed.length) main.append($('div', { class: 'banner lost' }, 'Changed, but claimed by no open record: ',
       unclaimed.map((c, i) => [i ? ', ' : '', $('code', {}, c.element)])));
     if (open.length) main.append($('nav', { class: 'cards-toc' }, open.map(r => $('a', { href: `#changes`, onclick: ev => { ev.preventDefault(); document.getElementById(r.id).scrollIntoView(); } }, `${r.id} ${r.title || ''}`))));
     for (const r of open) main.append(cardView(r));
-    if (earlier.length) main.append($('p', { class: 'note' }, 'Still awaiting a decision in an earlier change, not reviewed here: ',
+    if (earlier.length) main.append($('p', { class: 'rv-note' }, 'Still awaiting a decision in an earlier change, not reviewed here: ',
       earlier.map((r, i) => [i ? ', ' : '', $('strong', {}, r.id), ` ${r.title || ''}`]), '.'));
     if (done.length) {
       main.append($('details', {}, $('summary', {}, `Decided records (${done.length})`),
@@ -1039,7 +1271,7 @@ svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weig
   function viewSchema(main, params) {
     const mode = ['overlay', 'before', 'after'].includes(params.get('mode')) ? params.get('mode') : 'overlay';
     main.append($('h2', {}, 'The schema'));
-    main.append($('p', { class: 'note' }, 'Overlay marks what the change adds, changes and removes; before and after use the same layout, so nothing moves between them. Each class shows its attributes as a tree, with what changes highlighted. Click a class or a link for its definition.'));
+    main.append($('p', { class: 'rv-note' }, 'Overlay marks what the change adds, changes and removes; before and after use the same layout, so nothing moves between them. Each class shows its attributes as a tree, with what changes highlighted. Click a class or a link for its definition.'));
     const C = M.schema.classes;
     if (!C.length) { main.append($('div', { class: 'empty' }, 'The schema is empty. The first change adds its first class.')); return; }
     // the same viewer as the site: overlay, before and after; tiers; only what changed; attribute trees
@@ -1093,7 +1325,7 @@ svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weig
     const rec = recs.find(r => r.id === params.get('record'));
     if (view === 'without' && !rec) view = 'head';
     main.append($('h2', {}, `Gold record: ${g.title}`));
-    main.append($('p', { class: 'note' }, 'Calibration content: a hand-checked graph typed by the schema. It is public and never used as hold-out.'));
+    main.append($('p', { class: 'rv-note' }, 'Calibration content: a hand-checked graph typed by the schema. It is public and never used as hold-out.'));
     const opts = [['head', 'As recorded'], ['diff', 'Changes to this gold record'], ...recs.map(r => [`without:${r.id}`, `Without ${r.id}`])];
     const cur = view === 'without' ? `without:${rec.id}` : view;
     main.append($('div', { class: 'controls' }, $('label', {}, 'Show ', $('select', {
@@ -1165,10 +1397,10 @@ svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weig
     }, pos);
 
     main.append($('h2', {}, 'Findings on this gold record'));
-    if (!g.findings.length) main.append($('p', { class: 'note' }, 'None: the schema licenses everything in it.'));
+    if (!g.findings.length) main.append($('p', { class: 'rv-note' }, 'None: the schema licenses everything in it.'));
     else main.append(findingTable(g.findings));
     main.append($('h2', {}, 'Seeded defects'));
-    if (!g.defects.length) main.append($('p', { class: 'note' }, 'None yet.'));
+    if (!g.defects.length) main.append($('p', { class: 'rv-note' }, 'None yet.'));
     else main.append($('table', {}, $('thead', {}, $('tr', {}, ['Defect', 'Expects', 'Result'].map(h => $('th', {}, h)))),
       $('tbody', {}, g.defects.map(d => $('tr', {},
         $('td', {}, $('strong', {}, d.name), $('br'), d.title),
@@ -1184,7 +1416,7 @@ svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weig
   }
   function viewChecks(main) {
     main.append($('h2', {}, 'Checks'));
-    main.append($('p', { class: 'note' }, 'The schema is well formed; every gold record is licensed by it; every seeded defect is caught; every change is claimed by a complete record and shown by a gold record or a caught seeded defect.'));
+    main.append($('p', { class: 'rv-note' }, 'The schema is well formed; every gold record is licensed by it; every seeded defect is caught; every change is claimed by a complete record and shown by a gold record or a caught seeded defect.'));
     if (!M.failures.length) main.append($('div', { class: 'banner info' }, 'All checks pass.'));
     else main.append(findingTable(M.failures));
   }
@@ -1195,5 +1427,63 @@ svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weig
 })();
 
 </script>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+    <p><a href="#top" id="back-to-top"></a></p>
+  
+
+  
+
+  <div class="d-md-none mt-4 fs-2">
+    
+    
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    
+  </div>
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+    
+
+
+
+
+
+<script type="module">
+  
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.esm.min.mjs';
+  
+
+  var config = {}
+;
+  mermaid.initialize(config);
+  mermaid.run({
+    querySelector: '.language-mermaid',
+  });
+</script>
+
+
+
+  
 </body>
 </html>
+
