@@ -7453,5 +7453,96 @@ blockquote.warning-title > p:last-child {
     border-radius: 4px;
   }
 }
+.rail-glyph {
+  display: inline-flex;
+  flex: 0 0 2rem;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 3px;
+  background-color: #e5d9f2;
+  color: #311452;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.rail-pin {
+  display: none;
+}
+
+@media (min-width: 50rem) {
+  .side-bar {
+    width: 56px !important;
+    min-width: 0 !important;
+    align-items: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: #f6f8fa;
+    z-index: 101;
+    transition: width 0.15s ease, box-shadow 0.15s ease;
+  }
+  .side-bar .site-header, .side-bar .site-nav {
+    width: 16.5rem;
+    flex-shrink: 0;
+  }
+  .side-bar .site-footer {
+    display: none !important;
+  }
+  .side-bar .site-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-left: 0.75rem;
+    white-space: nowrap;
+  }
+  .side-bar .site-nav > .nav-list > .nav-list-item > .nav-list-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-left: 0.75rem;
+    white-space: nowrap;
+  }
+  .side-bar .nav-list-item.active > .nav-list-link .rail-glyph {
+    background-color: #2d4271;
+    color: #fff;
+  }
+  .side-bar:hover, .side-bar:focus-within, .rail-open .side-bar {
+    width: 16.5rem !important;
+  }
+  .side-bar:hover, .side-bar:focus-within {
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.12);
+  }
+  .rail-open .side-bar {
+    box-shadow: none;
+  }
+  html:not(.rail-open) .side-bar:not(:hover):not(:focus-within) .nav-list .nav-list, html:not(.rail-open) .side-bar:not(:hover):not(:focus-within) .nav-list-expander {
+    display: none;
+  }
+  .side-bar + .main {
+    max-width: none;
+    margin-left: 56px !important;
+    transition: margin-left 0.15s ease;
+  }
+  .rail-open .side-bar + .main {
+    margin-left: 16.5rem !important;
+  }
+  .rail-pin {
+    display: flex;
+    position: sticky;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 2.75rem;
+    margin-top: auto;
+    flex-shrink: 0;
+    background-color: #f6f8fa;
+    color: #1f2328;
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+}
 
 /*# sourceMappingURL=just-the-docs-default.css.map */
