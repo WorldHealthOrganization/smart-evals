@@ -4,7 +4,7 @@
 //   index.md                    what this is
 //   eval-kg/index.md            the eval KG as a graph, before and after, with its tables
 //   eval-kg/glossary.md         the framework's terms and the eval KG's concepts
-//   eval-kg/review/index.html   the review page for the change (cards, gold records, checks)
+//   eval-kg/review/index.html   the review page for the change (cards, gold records, checks), in the site's layout
 //   content-kg/index.md         the smart-kg layers as one filterable graph, before and after
 //   content-kg/<layer>.md       each layer's tables
 //   proposals/                  the proposals
@@ -81,15 +81,12 @@ write('eval-kg/glossary.md', fm({ title: 'Glossary', parent: 'Eval KG', nav_orde
   glossary, '',
 ].join('\n'));
 
-// the review page: standalone, its own layout
+// the review page: a page of the site, in its layout (the menu, the page bar, the theme); Liquid leaves it as it is
 const labels = { base: evalLabels.base, head: evalLabels.head, built };
-write('eval-kg/review/index.html', renderPage(reviewModel(base, head, labels)));
-write('eval-kg/review.md', fm({ title: 'Review the changes', parent: 'Eval KG', nav_order: 2 }) + [
-  '# Review the changes', '',
-  'One card per change awaiting a decision: what it adds, why, the example that shows it, what is lost without ' +
-  'it, the alternatives, and the checks. It also shows the gold records and every check.', '',
-  '[Open the review page](review/){: .btn .btn-primary }', '',
-].join('\n'));
+const reviewPart = renderPage(reviewModel(base, head, labels), { fragment: true });
+if (/\{%-?\s*endraw/.test(reviewPart)) throw new Error('the review page contains an endraw tag');
+write('eval-kg/review/index.html', fm({ title: 'Review the changes', parent: 'Eval KG', nav_order: 2 }) +
+  `{% raw %}\n${reviewPart}{% endraw %}\n`);
 
 // ---------- the content KG, read from smart-kg ----------
 const kgRepo = opt('kg-repo', 'WorldHealthOrganization/smart-kg');

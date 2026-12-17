@@ -134,3 +134,19 @@ test('the review page draws its schema with the same viewer as the site', () => 
   assert.match(html, /window\.KgView = \{ mount/);
   assert.match(html, /\.kgv-row\.added/);
 });
+
+test('the review page can sit inside the site\'s layout, its styles scoped to it', () => {
+  const base = loadDir(new URL('./fixtures/demo/base', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+  const head = loadDir(new URL('./fixtures/demo/head', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+  const part = renderPage(reviewModel(base, head, { base: 'base', head: 'head' }), { fragment: true });
+  assert.doesNotMatch(part, /<!DOCTYPE|<html|<body/);
+  assert.match(part, /<div class="review-page">/);
+  assert.match(part, /<script type="application\/json" id="model">/);
+  // every rule is under .review-page, so nothing reaches the site around it
+  const css = part.match(/<style>([\s\S]*?)<\/style>/)[1].replace(/\/\*[\s\S]*?\*\//g, '');
+  const reviewCss = css.slice(css.indexOf('.review-page'));
+  for (const rule of reviewCss.match(/[^{}]+(?=\{)/g)) {
+    for (const sel of rule.split(',')) assert.match(sel.trim(), /^\.review-page\b/, `unscoped: ${sel.trim()}`);
+  }
+  assert.match(renderPage(reviewModel(base, head, {})), /^<!DOCTYPE html>[\s\S]*<body class="review-standalone">/);
+});

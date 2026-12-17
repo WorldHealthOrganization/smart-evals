@@ -1,104 +1,104 @@
-:root {
-  --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; --paper: #ffffff; --soft: #f6f8fa;
+/* The review page's styles, all under .review-page, so the page can sit inside the site's layout (just-the-docs,
+   with folio-assistant's look) without touching it. The colours are the theme's: text #5c5962, headings #27262b,
+   links #7253ed, lines #eeebee, soft #f5f6fa; the status colours are the graph viewer's. Typography, tables and the
+   page bar come from the theme in the site; .review-standalone gives a page written on its own (evals.mjs page) the same. */
+.review-page {
+  --ink: #27262b; --text: #5c5962; --muted: #5c5962; --line: #eeebee; --paper: #ffffff; --soft: #f5f6fa; --link: #7253ed;
   --added: #1a7f37; --added-bg: #dafbe1; --changed: #9a6700; --changed-bg: #fff8c5;
   --removed: #cf222e; --removed-bg: #ffebe9; --checked: #0969da; --checked-bg: #ddf4ff;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper);
 }
-body { margin: 0; }
-header { padding: 16px 24px 8px; border-bottom: 1px solid var(--line); }
-header h1 { font-size: 20px; margin: 0 0 4px; }
-header .sub { color: var(--muted); font-size: 14px; }
-.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-left: 8px; }
-.badge.ok { background: var(--added-bg); color: var(--added); }
-.badge.fail { background: var(--removed-bg); color: var(--removed); }
-.badge.open { background: var(--changed-bg); color: var(--changed); }
-nav { display: flex; gap: 4px; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--soft); flex-wrap: wrap; }
-nav a { padding: 8px 12px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; font-size: 14px; }
-nav a.on { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
-main { padding: 16px 24px 48px; }
-h2 { font-size: 17px; margin: 20px 0 8px; }
-p.note { color: var(--muted); font-size: 14px; margin: 4px 0 12px; max-width: 80ch; }
-table { border-collapse: collapse; font-size: 13px; width: 100%; }
-th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
-th { background: var(--soft); font-weight: 600; }
-td ul { margin: 0; padding-left: 16px; }
-code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12px; }
-.op { font-size: 11px; font-weight: 600; padding: 0 5px; border-radius: 3px; margin-right: 4px; }
-.op.added { background: var(--added-bg); color: var(--added); }
-.op.changed, .op.touched { background: var(--changed-bg); color: var(--changed); }
-.op.removed { background: var(--removed-bg); color: var(--removed); }
-.controls { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin: 8px 0; font-size: 14px; }
-.controls label { display: inline-flex; gap: 4px; align-items: center; }
-.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 6px 0 10px; }
-.legend span { display: inline-flex; align-items: center; gap: 5px; }
-.legend i { display: inline-block; width: 22px; height: 12px; border: 2px solid var(--ink); background: var(--paper); }
-.legend i.added { border: 2px dashed var(--added); background: var(--added-bg); }
-.legend i.changed { border-color: var(--changed); background: var(--changed-bg); }
-.legend i.removed { border-color: var(--removed); background: var(--removed-bg); opacity: .7; }
-.legend i.lost { border: 2px dashed var(--removed); background: var(--removed-bg); }
-.legend i.checked { border-color: var(--checked); background: var(--checked-bg); }
-.canvas { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); position: relative; overflow: hidden; }
-.canvas svg { display: block; width: 100%; height: 70vh; cursor: grab; touch-action: none; }
-.canvas svg.drag { cursor: grabbing; }
-.canvas .zoom { position: absolute; right: 8px; top: 8px; display: flex; gap: 4px; }
-.canvas .zoom button { font-size: 13px; padding: 2px 8px; border: 1px solid var(--line); background: var(--paper); border-radius: 4px; cursor: pointer; }
-.empty { padding: 32px; text-align: center; color: var(--muted); }
-.banner { padding: 8px 12px; border-radius: 6px; margin: 8px 0; font-size: 14px; }
-.banner.lost { background: var(--removed-bg); color: var(--removed); }
-.banner.info { background: var(--soft); color: var(--muted); }
-.def-old { color: var(--removed); text-decoration: line-through; }
-.def-new { color: var(--added); }
-details summary { cursor: pointer; font-weight: 600; margin: 12px 0 6px; }
+.review-page #review-top { padding: 0 0 8px; }
+.review-page #review-top h1 { margin: 0 0 4px; }
+.review-page #review-top .sub { color: var(--muted); font-size: 14px; }
+.review-page .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-left: 8px; }
+.review-page .badge.ok { background: var(--added-bg); color: var(--added); }
+.review-page .badge.fail { background: var(--removed-bg); color: var(--removed); }
+.review-page .badge.open { background: var(--changed-bg); color: var(--changed); }
+.review-page #review-tabs { display: flex; gap: 4px; padding: 0 8px; margin: 8px 0 0; border-bottom: 1px solid var(--line); background: var(--soft); border-radius: 4px 4px 0 0; flex-wrap: wrap; }
+.review-page #review-tabs a { padding: 8px 12px; text-decoration: none; color: var(--text); border-bottom: 2px solid transparent; font-size: 14px; }
+.review-page #review-tabs a.on { color: var(--link); border-bottom-color: var(--link); font-weight: 500; }
+.review-page #review-view { padding: 8px 0 48px; }
+.review-page h2 { margin: 20px 0 8px; }
+.review-page p.rv-note { color: var(--muted); font-size: 14px; margin: 4px 0 12px; max-width: 80ch; }
+.review-page table { width: 100%; table-layout: fixed; }
+.review-page th, .review-page td { min-width: 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.review-page td ul { margin: 0; padding-left: 16px; }
+.review-page .op { font-size: 11px; font-weight: 600; padding: 0 5px; border-radius: 3px; margin-right: 4px; }
+.review-page .op.added { background: var(--added-bg); color: var(--added); }
+.review-page .op.changed, .review-page .op.touched { background: var(--changed-bg); color: var(--changed); }
+.review-page .op.removed { background: var(--removed-bg); color: var(--removed); }
+.review-page .controls { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin: 8px 0; font-size: 14px; }
+.review-page .controls label { display: inline-flex; gap: 4px; align-items: center; }
+.review-page .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 6px 0 10px; }
+.review-page .legend span { display: inline-flex; align-items: center; gap: 5px; }
+.review-page .legend i { display: inline-block; width: 22px; height: 12px; border: 2px solid var(--ink); background: var(--paper); }
+.review-page .legend i.added { border: 2px dashed var(--added); background: var(--added-bg); }
+.review-page .legend i.changed { border-color: var(--changed); background: var(--changed-bg); }
+.review-page .legend i.removed { border-color: var(--removed); background: var(--removed-bg); opacity: .7; }
+.review-page .legend i.lost { border: 2px dashed var(--removed); background: var(--removed-bg); }
+.review-page .legend i.checked { border-color: var(--checked); background: var(--checked-bg); }
+.review-page .canvas { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); position: relative; overflow: hidden; }
+.review-page .canvas svg { display: block; width: 100%; height: 70vh; cursor: grab; touch-action: none; }
+.review-page .canvas svg.drag { cursor: grabbing; }
+.review-page .canvas .zoom { position: absolute; right: 8px; top: 8px; display: flex; gap: 4px; }
+.review-page .canvas .zoom button { font-size: 13px; padding: 2px 8px; border: 1px solid var(--line); background: var(--paper); border-radius: 4px; cursor: pointer; }
+.review-page .empty { padding: 32px; text-align: center; color: var(--muted); }
+.review-page .banner { padding: 8px 12px; border-radius: 6px; margin: 8px 0; font-size: 14px; }
+.review-page .banner.lost { background: var(--removed-bg); color: var(--removed); }
+.review-page .banner.info { background: var(--soft); color: var(--muted); }
+.review-page .def-old { color: var(--removed); text-decoration: line-through; }
+.review-page .def-new { color: var(--added); }
+.review-page details summary { cursor: pointer; font-weight: 600; margin: 12px 0 6px; }
 /* diagram */
-svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: var(--ink); }
-svg .box rect.frame { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
-svg .box rect.head { fill: var(--soft); stroke: none; }
-svg .box text.name { font-weight: 600; font-size: 13px; }
-svg .box text.type { fill: var(--muted); }
-svg .box.added rect.frame { stroke: var(--added); stroke-dasharray: 6 3; stroke-width: 2; fill: var(--added-bg); }
-svg .box.changed rect.frame, svg .box.touched rect.frame { stroke: var(--changed); stroke-width: 2; }
-svg .box.changed rect.head { fill: var(--changed-bg); }
-svg .box.removed rect.frame { stroke: var(--removed); fill: var(--removed-bg); opacity: .8; }
-svg .box.removed text { fill: var(--removed); text-decoration: line-through; }
-svg .box.lost rect.frame { stroke: var(--removed); stroke-dasharray: 6 3; stroke-width: 2; fill: var(--removed-bg); }
-svg .box.checked rect.frame { stroke: var(--checked); stroke-width: 2.5; }
-svg .box.checked rect.head { fill: var(--checked-bg); }
-svg tspan.added, svg text.added { fill: var(--added); font-weight: 600; }
-svg tspan.removed, svg text.removed { fill: var(--removed); text-decoration: line-through; }
-svg tspan.changed, svg text.changed { fill: var(--changed); font-weight: 600; }
-svg tspan.lost, svg text.lost { fill: var(--removed); text-decoration: line-through; }
-svg .edge path { fill: none; stroke: var(--muted); stroke-width: 1.3; }
-svg .edge.added path { stroke: var(--added); stroke-dasharray: 6 3; stroke-width: 2; }
-svg .edge.removed path, svg .edge.lost path { stroke: var(--removed); stroke-dasharray: 6 3; stroke-width: 2; }
-svg .edge.changed path, svg .edge.touched path { stroke: var(--changed); stroke-width: 2; }
-svg .edge rect.lbl { fill: var(--paper); opacity: .9; }
-svg .edge text { font-size: 11px; fill: var(--muted); }
-svg .edge.added text { fill: var(--added); font-weight: 600; }
-svg .edge.removed text, svg .edge.lost text { fill: var(--removed); }
-svg .edge.changed text, svg .edge.touched text { fill: var(--changed); font-weight: 600; }
+.review-page svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: var(--ink); }
+.review-page svg .box rect.frame { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.review-page svg .box rect.head { fill: var(--soft); stroke: none; }
+.review-page svg .box text.name { font-weight: 600; font-size: 13px; }
+.review-page svg .box text.type { fill: var(--muted); }
+.review-page svg .box.added rect.frame { stroke: var(--added); stroke-dasharray: 6 3; stroke-width: 2; fill: var(--added-bg); }
+.review-page svg .box.changed rect.frame, .review-page svg .box.touched rect.frame { stroke: var(--changed); stroke-width: 2; }
+.review-page svg .box.changed rect.head { fill: var(--changed-bg); }
+.review-page svg .box.removed rect.frame { stroke: var(--removed); fill: var(--removed-bg); opacity: .8; }
+.review-page svg .box.removed text { fill: var(--removed); text-decoration: line-through; }
+.review-page svg .box.lost rect.frame { stroke: var(--removed); stroke-dasharray: 6 3; stroke-width: 2; fill: var(--removed-bg); }
+.review-page svg .box.checked rect.frame { stroke: var(--checked); stroke-width: 2.5; }
+.review-page svg .box.checked rect.head { fill: var(--checked-bg); }
+.review-page svg tspan.added, .review-page svg text.added { fill: var(--added); font-weight: 600; }
+.review-page svg tspan.removed, .review-page svg text.removed { fill: var(--removed); text-decoration: line-through; }
+.review-page svg tspan.changed, .review-page svg text.changed { fill: var(--changed); font-weight: 600; }
+.review-page svg tspan.lost, .review-page svg text.lost { fill: var(--removed); text-decoration: line-through; }
+.review-page svg .edge path { fill: none; stroke: var(--muted); stroke-width: 1.3; }
+.review-page svg .edge.added path { stroke: var(--added); stroke-dasharray: 6 3; stroke-width: 2; }
+.review-page svg .edge.removed path, .review-page svg .edge.lost path { stroke: var(--removed); stroke-dasharray: 6 3; stroke-width: 2; }
+.review-page svg .edge.changed path, .review-page svg .edge.touched path { stroke: var(--changed); stroke-width: 2; }
+.review-page svg .edge rect.lbl { fill: var(--paper); opacity: .9; }
+.review-page svg .edge text { font-size: 11px; fill: var(--muted); }
+.review-page svg .edge.added text { fill: var(--added); font-weight: 600; }
+.review-page svg .edge.removed text, .review-page svg .edge.lost text { fill: var(--removed); }
+.review-page svg .edge.changed text, .review-page svg .edge.touched text { fill: var(--changed); font-weight: 600; }
 /* review cards */
-.card { border: 1px solid var(--line); border-radius: 8px; margin: 18px 0; background: var(--paper); }
-.card-head { display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
-.card-head .rid { font-weight: 700; }
-.card-head .rtitle { font-weight: 600; flex: 1; }
-.card .row { display: grid; grid-template-columns: 130px 1fr; border-top: 1px solid var(--line); }
-.card .row:first-of-type { border-top: none; }
-.card .label { padding: 10px 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.card .body { padding: 10px 14px 10px 0; font-size: 14px; line-height: 1.5; max-width: 110ch; }
-.card .body ul { margin: 0; padding-left: 18px; }
-.card ul.items { list-style: none; padding-left: 0; }
-.card ul.items li { margin: 3px 0; }
-.card ul.items li.child { margin-left: 22px; }
-.card .def.missing { color: var(--removed); font-style: italic; }
-.card .redef { margin: 2px 0 0 0; }
-.card .rule { color: var(--muted); font-size: 13px; }
-.card code.el { color: var(--muted); font-size: 11px; margin-left: 4px; }
-.card .example { margin: 4px 0 12px; }
-.card .example .ex-title { font-weight: 600; margin-bottom: 4px; }
-.card .example .canvas svg { height: auto; }
-.card .example .more { font-size: 13px; margin-top: 2px; }
-.card .ok { color: var(--added); font-weight: 600; }
-.card ul.fails li { color: var(--removed); }
-.card .muted, .muted { color: var(--muted); }
-.cards-toc { display: flex; flex-direction: column; gap: 2px; font-size: 14px; margin: 4px 0 8px; background: none; border: none; padding: 0; }
-.cards-toc a { color: var(--checked); text-decoration: none; padding: 0; border: none; }
+.review-page .card { border: 1px solid var(--line); border-radius: 8px; margin: 18px 0; background: var(--paper); }
+.review-page .card-head { display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+.review-page .card-head .rid { font-weight: 700; }
+.review-page .card-head .rtitle { font-weight: 600; flex: 1; }
+.review-page .card .row { display: grid; grid-template-columns: 130px 1fr; border-top: 1px solid var(--line); }
+.review-page .card .row:first-of-type { border-top: none; }
+.review-page .card .rv-label { padding: 10px 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.review-page .card .body { padding: 10px 14px 10px 0; font-size: 14px; line-height: 1.5; max-width: 110ch; }
+.review-page .card .body ul { margin: 0; padding-left: 18px; }
+.review-page .card ul.items { list-style: none; padding-left: 0; }
+.review-page .card ul.items li { margin: 3px 0; }
+.review-page .card ul.items li.child { margin-left: 22px; }
+.review-page .card .def.missing { color: var(--removed); font-style: italic; }
+.review-page .card .redef { margin: 2px 0 0 0; }
+.review-page .card .rule { color: var(--muted); font-size: 13px; }
+.review-page .card code.el { color: var(--muted); font-size: 11px; margin-left: 4px; }
+.review-page .card .example { margin: 4px 0 12px; }
+.review-page .card .example .ex-title { font-weight: 600; margin-bottom: 4px; }
+.review-page .card .example .canvas svg { height: auto; }
+.review-page .card .example .more { font-size: 13px; margin-top: 2px; }
+.review-page .card .ok { color: var(--added); font-weight: 600; }
+.review-page .card ul.fails li { color: var(--removed); }
+.review-page .card .muted, .review-page .muted { color: var(--muted); }
+.review-page .cards-toc { display: flex; flex-direction: column; gap: 2px; font-size: 14px; margin: 4px 0 8px; background: none; border: none; padding: 0; }
+.review-page .cards-toc a { color: var(--link); text-decoration: none; padding: 0; border: none; }
