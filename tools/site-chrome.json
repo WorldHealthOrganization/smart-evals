@@ -1,0 +1,7 @@
+{
+  "comment": "The site's template: the site chrome folio-assistant's docs site is built with (just-the-docs v0.12.0 and its includes, layouts, plugins, styles and scripts). It lives in litlfred/cat-harness, directory site-chrome, and folio-assistant mounts it at the ref in its index.lock.json; this is the same ref. tools/bin/build-site.mjs fetches it and lays this site's pages over it. Move the ref when folio-assistant moves its pin.",
+  "repo": "litlfred/cat-harness",
+  "ref": "d805d686752b30ad77a67a9b96fe0b03389c46f7",
+  "path": "site-chrome",
+  "pinnedBy": "litlfred/folio-assistant@3c4d9a7ccd3c1c2cc86076ba063d4e360c100978 index.lock.json"
+}
