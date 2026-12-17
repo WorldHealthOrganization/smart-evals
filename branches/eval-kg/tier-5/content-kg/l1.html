@@ -1,0 +1,1662 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="/smart-evals/branches/eval-kg/tier-5/assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="/smart-evals/branches/eval-kg/tier-5/assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+    .site-nav > ul.nav-list:first-child > li > a,
+    
+    .site-nav > ul.nav-list:first-child > li > ul > li:not(:nth-child(1)) > a,
+    .site-nav > ul.nav-list:first-child > li > ul > li > ul > li a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:not(:first-child) a,
+    .site-nav li.external a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:first-child > li:nth-child(3) > ul > li:nth-child(1) > a {
+      font-weight: 600;
+      text-decoration: none;
+    }.site-nav > ul.nav-list:first-child > li:nth-child(3) > button svg,
+    .site-nav > ul.nav-list:first-child > li:nth-child(3) > ul > li:nth-child(1) > button svg {
+      transform: rotate(-90deg);
+    }.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(3) > ul.nav-list,
+    .site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(3) > ul.nav-list > li.nav-list-item:nth-child(1) > ul.nav-list {
+      display: block;
+    }
+  </style>
+
+  
+
+  
+    <script src="/smart-evals/branches/eval-kg/tier-5/assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="/smart-evals/branches/eval-kg/tier-5/assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>L1 | SMART evals</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="L1" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed." />
+<meta name="twitter:description" property="og:description" content="The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed." />
+<meta property="og:site_name" content="SMART evals" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="L1" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed.","headline":"L1","url":"/smart-evals/branches/eval-kg/tier-5/content-kg/l1.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="stylesheet" href="/smart-evals/branches/eval-kg/tier-5/assets/css/kg-view.css">
+<script defer src="/smart-evals/branches/eval-kg/tier-5/assets/js/kg-view.js"></script>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    <header class="side-bar">
+  <div class="site-header">
+    <a href="/smart-evals/branches/eval-kg/tier-5/" class="site-title lh-tight">
+  SMART evals
+
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div>
+
+  <nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-5/" class="nav-list-link">Home</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Eval KG submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/smart-evals/branches/eval-kg/tier-5/eval-kg/" class="nav-list-link">Eval KG</a><ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-5/eval-kg/glossary.html" class="nav-list-link">Glossary</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-5/eval-kg/review.html" class="nav-list-link">Review the changes</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Content KG (smart-kg) submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/smart-evals/branches/eval-kg/tier-5/content-kg/" class="nav-list-link">Content KG (smart-kg)</a><ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-5/content-kg/l1.html" class="nav-list-link">L1</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-5/content-kg/l2.html" class="nav-list-link">L2</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-5/content-kg/l2-bpmn.html" class="nav-list-link">L2 BPMN</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-5/content-kg/l2-dmn.html" class="nav-list-link">L2 DMN</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-5/content-kg/l3.html" class="nav-list-link">L3</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Proposals submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/smart-evals/branches/eval-kg/tier-5/proposals/" class="nav-list-link">Proposals</a><ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-5/proposals/0001-evaluation-framework.html" class="nav-list-link">Proposal 0001: build the eval KG test-first, with a human deciding each change</a></li></ul></li></ul>
+  
+</nav>
+
+
+<div class="d-md-block d-none site-footer">
+  
+  
+    This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+  
+  </div>
+</header>
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search SMART evals" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search SMART evals</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+    <nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    
+      <li class="aux-nav-list-item">
+        <a href="https://github.com/WorldHealthOrganization/smart-evals" class="site-button"
+          
+          target="_blank" rel="noopener noreferrer"
+          
+        >
+          smart-evals on GitHub
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://worldhealthorganization.github.io/smart-kg/" class="site-button"
+          
+          target="_blank" rel="noopener noreferrer"
+          
+        >
+          smart-kg
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-nav-list">
+    <li class="breadcrumb-nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-5/content-kg/">Content KG (smart-kg)</a></li>
+    <li class="breadcrumb-nav-list-item"><span>L1</span></li>
+  </ol>
+</nav>
+
+
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <h1 id="l1">
+  
+  
+    <a href="#l1" class="anchor-heading" aria-labelledby="l1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> L1
+  
+  
+</h1>
+    
+
+<div class="kg-view" data-src="/smart-evals/branches/eval-kg/tier-5/assets/kg/content-kg.json" data-groups="l1" data-attrs="on"></div>
+<h2 id="tables">
+  
+  
+    <a href="#tables" class="anchor-heading" aria-labelledby="tables"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Tables
+  
+  
+</h2>
+    
+
+<p>Authored, not generated. L1 holds what WHO says and where it is printed: layout (publication, section, element), content (recommendation, remark, key question, outcome, evidence, catalogued intervention, indicator) and the references a DAK uses to point at them (citation, reference entry, terminology code). Nothing in L1 points out of L1. Every class and edge is grounded in an artefact that exists today; groundedIn says which.</p>
+<h3 id="classes">
+  
+  
+    <a href="#classes" class="anchor-heading" aria-labelledby="classes"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Classes
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>Class</th>
+      <th>Status</th>
+      <th>Kind</th>
+      <th>Definition</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td> </td>
+      <td>Reference</td>
+      <td>One citation string exactly as written in a DAK artefact. A cell holding several citations yields several nodes. Content-addressed in the DAK’s namespace, so one string is one node across artefacts.</td>
+    </tr>
+    <tr>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td> </td>
+      <td>Concept</td>
+      <td>One row of an evidence profile: the evidence for one outcome of one key question, with its certainty (handbook §9.2).</td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td> </td>
+      <td>Concept</td>
+      <td>An intervention identified in a WHO catalogue or classification (UHC Compendium, ICHI, CDHI), digital interventions included. A peer of recommendation, not a recommendation. A DAK may draw on both.</td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td> </td>
+      <td>Concept</td>
+      <td>A WHO indicator, identified by its published reference number. Printed in several places (HIV SI 2022: summary list, Table 2.3, reference sheet) and stored once.</td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td> </td>
+      <td>Concept</td>
+      <td>A question in PICO format, framed before the evidence search (handbook §7.1–7.4). P and C are verbatim text with codes through crossReferences; I is also joined to a catalogued intervention; O is the outcome node.</td>
+    </tr>
+    <tr>
+      <td>Outcome (<code class="language-plaintext highlighter-rouge">outcome</code>)</td>
+      <td> </td>
+      <td>Concept</td>
+      <td>An outcome a guideline group chose to judge a key question by, with its importance in this guideline (handbook §7.6). A node because evidence attaches to it and one list is shared by several questions (ANC Web annex 1). Flat: one node per specific outcome.</td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td> </td>
+      <td>Source</td>
+      <td>A WHO publication: a guideline of any of the handbook’s types, a position paper, a summary table, a classification, implementation guidance, or a supplement. Metadata follows Dublin Core.</td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td> </td>
+      <td>Source</td>
+      <td>One printed block: a table, a table row, a footnote, a figure, a chart, an image, a flowchart, a box or a list. It records where something is printed and exactly what is printed that no content node holds. It carries no meaning of its own; meaning lives in content nodes, joined by presentedIn.</td>
+    </tr>
+    <tr>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td> </td>
+      <td>Source</td>
+      <td>A chapter, annex or numbered section, at any depth.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td> </td>
+      <td>Concept</td>
+      <td>A normative statement from a WHO guideline. Kinds other than a graded recommendation (context-specific, research-only, good practice statement, no-recommendation) are the same node with a different kind.</td>
+    </tr>
+    <tr>
+      <td>Reference entry (<code class="language-plaintext highlighter-rouge">reference-entry</code>)</td>
+      <td> </td>
+      <td>Reference</td>
+      <td>One row of a DAK artefact’s own reference list: ‘(1)’ and the full bibliographic text and URL it stands for. Resolved once; every citation numbered to it shares the result.</td>
+    </tr>
+    <tr>
+      <td>Remark (<code class="language-plaintext highlighter-rouge">remark</code>)</td>
+      <td> </td>
+      <td>Concept</td>
+      <td>A remark attached to a recommendation (handbook §10.6). May also be printed as a table footnote.</td>
+    </tr>
+    <tr>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td> </td>
+      <td>Reference</td>
+      <td>A code in an external terminology — ICD-10, ICD-11, SNOMED CT, ATC, or a WHO classification such as CDHI. CROSS-REFERENCE ONLY. It records system, code and display, and asserts NOTHING about the terminology: no hierarchy, no subsumption, no synonyms, no post-coordination. The terminology has its own authority, its own release cycle and its own tooling, and a partial copy here would be wrong within one release. Resolve meaning against the terminology server, not against this graph.</td>
+    </tr>
+  </tbody>
+</table></div>
+<h3 id="attributes">
+  
+  
+    <a href="#attributes" class="anchor-heading" aria-labelledby="attributes"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Attributes
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>Class</th>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Status</th>
+      <th>Definition</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">text</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">numbering</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">citationKind</code></td>
+      <td>enum: reference, placeholder</td>
+      <td> </td>
+      <td>From the value set citation-kind. Whether a citation string names a source, or stands in for one that is missing.</td>
+    </tr>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolutionStatus</code></td>
+      <td>enum: unresolved, resolved, ambiguous</td>
+      <td> </td>
+      <td>From the value set resolution-status. Whether a citation string has been matched to what it cites. <code class="language-plaintext highlighter-rouge">ambiguous</code> is a legitimate terminal state — two publications with similar titles is a question for a person — and must not be collapsed to resolved.</td>
+    </tr>
+    <tr>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">evidenceType</code></td>
+      <td>enum: effect, qualitative, resource-use, other</td>
+      <td> </td>
+      <td>From the value set evidence-type. Which kind of evidence a row is, and so which scale its certainty is on: GRADE for effects, GRADE-CERQual for qualitative findings.</td>
+    </tr>
+    <tr>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">certainty</code></td>
+      <td>enum: high, moderate, low, very-low</td>
+      <td> </td>
+      <td>From the value set certainty. GRADE certainty of evidence. The 2014 handbook calls it quality of evidence and names certainty as a synonym (§9.1). Rated per outcome on evidence; the overall certainty on a recommendation is the lowest across its critical outcomes (§9.6).</td>
+    </tr>
+    <tr>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">summary</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">studyCount</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">citation</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">contentHash</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">identifier</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">name</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">interventionType</code></td>
+      <td>enum: medicine, vaccine, diagnostic, procedure, device-product, behavioural, public-health, health-system, health-information, digital</td>
+      <td> </td>
+      <td>From the value set intervention-type. DRAFT. What kind of intervention a recommendation or catalogued intervention concerns. To be aligned with the UHC Compendium’s categories once checked.</td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">refNo</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">shortName</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">definition</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">numerator</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">denominator</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">variants</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">whatItMeasures</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">rationale</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">methodOfMeasurement</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">disaggregation</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">programmeArea</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">isCore</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">isSurveyBased</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">changeStatus</code></td>
+      <td>enum: new, updated, unchanged</td>
+      <td> </td>
+      <td>From the value set change-status. Whether this edition of a consolidated guideline introduces, updates or carries a recommendation or indicator unchanged. Printed as NEW / UPDATE tags.</td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">contentHash</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">identifier</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">text</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">population</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">intervention</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">comparator</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">setting</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">contentHash</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Outcome (<code class="language-plaintext highlighter-rouge">outcome</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">name</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Outcome (<code class="language-plaintext highlighter-rouge">outcome</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">importance</code></td>
+      <td>enum: critical, important</td>
+      <td> </td>
+      <td>From the value set outcome-importance. How the guideline development group rated an outcome on the 1–9 scale: 7–9 critical, 4–6 important. Unimportant outcomes are not carried into evidence profiles, so they have no code here.</td>
+    </tr>
+    <tr>
+      <td>Outcome (<code class="language-plaintext highlighter-rouge">outcome</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">aliases</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Outcome (<code class="language-plaintext highlighter-rouge">outcome</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">category</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">title</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">creator</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">publisher</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">issued</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">modified</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">version</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">identifiers</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">language</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">rights</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">url</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sha256</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">publicationType</code></td>
+      <td>enum: standard-guideline, consolidated-guideline, interim-guideline, rapid-advice-guideline, emergency-guideline, collaborative-guideline, external-guideline, adapted-guideline, position-paper, summary-table, classification, implementation-guidance, methodology, supplement</td>
+      <td> </td>
+      <td>From the value set publication-type. What kind of publication this is. The distinction that matters most for provenance is guideline versus not: a summary table or position paper restates recommendations made elsewhere, and a §1.9 product makes none of its own. Conflating them makes a citation resolve to the wrong authority.</td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">grcStatus</code></td>
+      <td>enum: approved, not-required, not-reviewed</td>
+      <td> </td>
+      <td>From the value set grc-status. Whether the Guideline Review Committee approved the publication. All WHO publications containing recommendations must be approved (handbook §1.10.1); a consolidated guideline whose recommendations were all previously approved and unchanged does not require review (§1.7.2). Absent means not recorded — not the same as not reviewed.</td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">reviewBy</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">elementType</code></td>
+      <td>enum: table, table-row, footnote, figure, chart, image, flowchart, box, list</td>
+      <td> </td>
+      <td>From the value set element-type. What kind of printed block a publication element is.</td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">label</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">caption</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">pageRange</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">ordinal</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">rowType</code></td>
+      <td>enum: header, group, data, note</td>
+      <td> </td>
+      <td>From the value set row-type. The role of a row within a table.</td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">columns</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">columnMap</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">cells</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">text</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sha256</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">heading</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">number</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">pageRange</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">ordinal</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">identifier</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">statement</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">kind</code></td>
+      <td>enum: recommendation, context-specific, research-context, good-practice-statement, no-recommendation</td>
+      <td> </td>
+      <td>From the value set recommendation-kind. What sort of normative statement this is. Grading is optional: ANC 2016 prints a direction (‘Recommended’, ‘Not recommended’) and no GRADE strength. A strength always needs a direction. A good practice statement and a no-recommendation carry no strength or certainty, and a no-recommendation carries no direction.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">direction</code></td>
+      <td>enum: for, against</td>
+      <td> </td>
+      <td>From the value set recommendation-direction. For or against. The handbook prefers “we recommend against X” to “X is not recommended”, which is ambiguous between against and no recommendation (§10.6).</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">strength</code></td>
+      <td>enum: strong, conditional</td>
+      <td> </td>
+      <td>From the value set recommendation-strength. GRADE strength. Strength is not certainty: a strong recommendation can rest on low-certainty evidence and a conditional one on high. Record “weak” as conditional; the handbook treats them as synonyms (§10.4).</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">overallCertainty</code></td>
+      <td>enum: high, moderate, low, very-low</td>
+      <td> </td>
+      <td>From the value set certainty. GRADE certainty of evidence. The 2014 handbook calls it quality of evidence and names certainty as a synonym (§9.1). Rated per outcome on evidence; the overall certainty on a recommendation is the lowest across its critical outcomes (§9.6).</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">justification</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">status</code></td>
+      <td>enum: current, under-review, superseded, withdrawn</td>
+      <td> </td>
+      <td>From the value set recommendation-status. Whether a recommendation is still in force. Recommendations in one guideline go out of date at different times (§1.7.2), and a department that doubts a recommendation’s validity should say so before the update is done (§12.5.4). This is what impact analysis filters on.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">changeStatus</code></td>
+      <td>enum: new, updated, unchanged</td>
+      <td> </td>
+      <td>From the value set change-status. Whether this edition of a consolidated guideline introduces, updates or carries a recommendation or indicator unchanged. Printed as NEW / UPDATE tags.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">intervention</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">interventionType</code></td>
+      <td>enum: medicine, vaccine, diagnostic, procedure, device-product, behavioural, public-health, health-system, health-information, digital</td>
+      <td> </td>
+      <td>From the value set intervention-type. DRAFT. What kind of intervention a recommendation or catalogued intervention concerns. To be aligned with the UHC Compendium’s categories once checked.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">population</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">setting</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">provider</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">timing</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">contentHash</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Reference entry (<code class="language-plaintext highlighter-rouge">reference-entry</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">number</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Reference entry (<code class="language-plaintext highlighter-rouge">reference-entry</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">text</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Reference entry (<code class="language-plaintext highlighter-rouge">reference-entry</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">url</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Reference entry (<code class="language-plaintext highlighter-rouge">reference-entry</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolutionStatus</code></td>
+      <td>enum: unresolved, resolved, ambiguous</td>
+      <td> </td>
+      <td>From the value set resolution-status. Whether a citation string has been matched to what it cites. <code class="language-plaintext highlighter-rouge">ambiguous</code> is a legitimate terminal state — two publications with similar titles is a question for a person — and must not be collapsed to resolved.</td>
+    </tr>
+    <tr>
+      <td>Remark (<code class="language-plaintext highlighter-rouge">remark</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">text</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Remark (<code class="language-plaintext highlighter-rouge">remark</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">remarkType</code></td>
+      <td>enum: definition, implementation, precaution, contraindication, subgroup, research-gap, training</td>
+      <td> </td>
+      <td>From the value set remark-type. What a remark is for. Grounded in the six remarks attached to ANC recommendation A.1.1.</td>
+    </tr>
+    <tr>
+      <td>Remark (<code class="language-plaintext highlighter-rouge">remark</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">ordinal</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Remark (<code class="language-plaintext highlighter-rouge">remark</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">contentHash</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">system</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">code</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">display</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">version</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table></div>
+<h3 id="links">
+  
+  
+    <a href="#links" class="anchor-heading" aria-labelledby="links"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Links
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>From</th>
+      <th>Link</th>
+      <th>To</th>
+      <th>Cardinality</th>
+      <th>Status</th>
+      <th>Definition</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">numberedAs</code></td>
+      <td>Reference entry (<code class="language-plaintext highlighter-rouge">reference-entry</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A citation’s ‘(n)’ to row n of the same artefact’s reference list. Mechanical.</td>
+    </tr>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolvesTo</code></td>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What a citation or reference entry refers to, as precisely as the string allows. Matching is a judgement: inferred, or decided when a person chose between candidates.</td>
+    </tr>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolvesTo</code></td>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What a citation or reference entry refers to, as precisely as the string allows. Matching is a judgement: inferred, or decided when a person chose between candidates.</td>
+    </tr>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolvesTo</code></td>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What a citation or reference entry refers to, as precisely as the string allows. Matching is a judgement: inferred, or decided when a person chose between candidates.</td>
+    </tr>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolvesTo</code></td>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What a citation or reference entry refers to, as precisely as the string allows. Matching is a judgement: inferred, or decided when a person chose between candidates.</td>
+    </tr>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolvesTo</code></td>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What a citation or reference entry refers to, as precisely as the string allows. Matching is a judgement: inferred, or decided when a person chose between candidates.</td>
+    </tr>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolvesTo</code></td>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What a citation or reference entry refers to, as precisely as the string allows. Matching is a judgement: inferred, or decided when a person chose between candidates.</td>
+    </tr>
+    <tr>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">addresses</code></td>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A row of an evidence profile addresses a key question.</td>
+    </tr>
+    <tr>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">definedIn</code></td>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>The one publication that issued this content: its authority.</td>
+    </tr>
+    <tr>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">forOutcome</code></td>
+      <td>Outcome (<code class="language-plaintext highlighter-rouge">outcome</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>An evidence row grades one outcome. Optional: qualitative evidence may concern a criterion such as values.</td>
+    </tr>
+    <tr>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">classifiedAs (CDHI)</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Placement of a catalogued intervention in UHC, ICHI or CDHI.</td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">classifiedAs (ICHI)</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Placement of a catalogued intervention in UHC, ICHI or CDHI.</td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">classifiedAs (UHC)</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Placement of a catalogued intervention in UHC, ICHI or CDHI.</td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Names an external code. Records that a code was cited, never what it means. Terminology is a leaf.</td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">definedIn</code></td>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>The one publication that issued this content: its authority.</td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Names an external code. Records that a code was cited, never what it means. Terminology is a leaf.</td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">definedIn</code></td>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>The one publication that issued this content: its authority.</td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">justifiedBy</code></td>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Why an indicator exists: the recommendation its rationale cites (HIV SI 2022, PRV.3).</td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">measures</code></td>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What an indicator counts: a catalogued intervention, or adherence to a recommendation (handbook Table 10.2).</td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">measures</code></td>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What an indicator counts: a catalogued intervention, or adherence to a recommendation (handbook Table 10.2).</td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">aboutIntervention</code></td>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>The I of a key question, joined to a catalogued intervention.</td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Names an external code. Records that a code was cited, never what it means. Terminology is a leaf.</td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">definedIn</code></td>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>The one publication that issued this content: its authority.</td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasOutcome</code></td>
+      <td>Outcome (<code class="language-plaintext highlighter-rouge">outcome</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A key question names an outcome. A list shared by several questions is one set of outcome nodes.</td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Outcome (<code class="language-plaintext highlighter-rouge">outcome</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Names an external code. Records that a code was cited, never what it means. Terminology is a leaf.</td>
+    </tr>
+    <tr>
+      <td>Outcome (<code class="language-plaintext highlighter-rouge">outcome</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">definedIn</code></td>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>The one publication that issued this content: its authority.</td>
+    </tr>
+    <tr>
+      <td>Outcome (<code class="language-plaintext highlighter-rouge">outcome</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Outcome (<code class="language-plaintext highlighter-rouge">outcome</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">contains</code></td>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Layout containment only: publication, sections, elements. It never points at content.</td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">contains (unsectioned)</code></td>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Layout containment only: publication, sections, elements. It never points at content.</td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasSupplement</code></td>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A guideline to its web annex or supplementary document (handbook §12.1).</td>
+    </tr>
+    <tr>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">supersedes</code></td>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>This replaces that, between publications and between individual recommendations (handbook §1.7.2, §12.5; ANC Table 1 footnotes).</td>
+    </tr>
+    <tr>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">contains (part)</code></td>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>table to row, row to footnote</td>
+    </tr>
+    <tr>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">contains</code></td>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Layout containment only: publication, sections, elements. It never points at content.</td>
+    </tr>
+    <tr>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">contains (subsection)</code></td>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Layout containment only: publication, sections, elements. It never points at content.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">answers</code></td>
+      <td>Key question (<code class="language-plaintext highlighter-rouge">key-question</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A recommendation answers a key question. Many-to-many (handbook §7.4).</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Names an external code. Records that a code was cited, never what it means. Terminology is a leaf.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences (intervention)</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Names an external code. Records that a code was cited, never what it means. Terminology is a leaf.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences (population)</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Names an external code. Records that a code was cited, never what it means. Terminology is a leaf.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences (provider)</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Names an external code. Records that a code was cited, never what it means. Terminology is a leaf.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences (setting)</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Names an external code. Records that a code was cited, never what it means. Terminology is a leaf.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences (timing)</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Names an external code. Records that a code was cited, never what it means. Terminology is a leaf.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">definedIn</code></td>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>The one publication that issued this content: its authority.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasRemark</code></td>
+      <td>Remark (<code class="language-plaintext highlighter-rouge">remark</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A recommendation to a remark: definition, implementation, precaution, contraindication, subgroup, research gap or training.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">partOf</code></td>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A sub-recommendation a), b) to its parent. Each part carries its own change status (HIV SI 2022).</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">recommends</code></td>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A recommendation concerns a catalogued intervention. Optional: only when the mapping is known.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">refines</code></td>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A recommendation narrows or conditions another.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">supersedes</code></td>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>This replaces that, between publications and between individual recommendations (handbook §1.7.2, §12.5; ANC Table 1 footnotes).</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">supportedBy</code></td>
+      <td>Evidence (<code class="language-plaintext highlighter-rouge">evidence</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A recommendation to the evidence it rests on.</td>
+    </tr>
+    <tr>
+      <td>Reference entry (<code class="language-plaintext highlighter-rouge">reference-entry</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolvesTo</code></td>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What a citation or reference entry refers to, as precisely as the string allows. Matching is a judgement: inferred, or decided when a person chose between candidates.</td>
+    </tr>
+    <tr>
+      <td>Reference entry (<code class="language-plaintext highlighter-rouge">reference-entry</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolvesTo</code></td>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What a citation or reference entry refers to, as precisely as the string allows. Matching is a judgement: inferred, or decided when a person chose between candidates.</td>
+    </tr>
+    <tr>
+      <td>Reference entry (<code class="language-plaintext highlighter-rouge">reference-entry</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolvesTo</code></td>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What a citation or reference entry refers to, as precisely as the string allows. Matching is a judgement: inferred, or decided when a person chose between candidates.</td>
+    </tr>
+    <tr>
+      <td>Reference entry (<code class="language-plaintext highlighter-rouge">reference-entry</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolvesTo</code></td>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What a citation or reference entry refers to, as precisely as the string allows. Matching is a judgement: inferred, or decided when a person chose between candidates.</td>
+    </tr>
+    <tr>
+      <td>Reference entry (<code class="language-plaintext highlighter-rouge">reference-entry</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolvesTo</code></td>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What a citation or reference entry refers to, as precisely as the string allows. Matching is a judgement: inferred, or decided when a person chose between candidates.</td>
+    </tr>
+    <tr>
+      <td>Reference entry (<code class="language-plaintext highlighter-rouge">reference-entry</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolvesTo</code></td>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>What a citation or reference entry refers to, as precisely as the string allows. Matching is a judgement: inferred, or decided when a person chose between candidates.</td>
+    </tr>
+    <tr>
+      <td>Remark (<code class="language-plaintext highlighter-rouge">remark</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">definedIn</code></td>
+      <td>Publication (<code class="language-plaintext highlighter-rouge">publication</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>The one publication that issued this content: its authority.</td>
+    </tr>
+    <tr>
+      <td>Remark (<code class="language-plaintext highlighter-rouge">remark</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication element (<code class="language-plaintext highlighter-rouge">publication-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+    <tr>
+      <td>Remark (<code class="language-plaintext highlighter-rouge">remark</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">presentedIn</code></td>
+      <td>Publication section (<code class="language-plaintext highlighter-rouge">publication-section</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A place this content is printed, in any publication. Many per node. Restatement is presentedIn into a publication other than definedIn. The edge carries renderedText only when the printed wording differs from the stored text.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+    <p><a href="#top" id="back-to-top"></a></p>
+  
+
+  
+
+  <div class="d-md-none mt-4 fs-2">
+    
+    
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    
+  </div>
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+</html>
+

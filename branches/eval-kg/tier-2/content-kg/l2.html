@@ -1,0 +1,1535 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="/smart-evals/branches/eval-kg/tier-2/assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="/smart-evals/branches/eval-kg/tier-2/assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+    .site-nav > ul.nav-list:first-child > li > a,
+    
+    .site-nav > ul.nav-list:first-child > li > ul > li:not(:nth-child(2)) > a,
+    .site-nav > ul.nav-list:first-child > li > ul > li > ul > li a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:not(:first-child) a,
+    .site-nav li.external a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:first-child > li:nth-child(3) > ul > li:nth-child(2) > a {
+      font-weight: 600;
+      text-decoration: none;
+    }.site-nav > ul.nav-list:first-child > li:nth-child(3) > button svg,
+    .site-nav > ul.nav-list:first-child > li:nth-child(3) > ul > li:nth-child(2) > button svg {
+      transform: rotate(-90deg);
+    }.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(3) > ul.nav-list,
+    .site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(3) > ul.nav-list > li.nav-list-item:nth-child(2) > ul.nav-list {
+      display: block;
+    }
+  </style>
+
+  
+
+  
+    <script src="/smart-evals/branches/eval-kg/tier-2/assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="/smart-evals/branches/eval-kg/tier-2/assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>L2 | SMART evals</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="L2" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed." />
+<meta name="twitter:description" property="og:description" content="The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed." />
+<meta property="og:site_name" content="SMART evals" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="L2" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed.","headline":"L2","url":"/smart-evals/branches/eval-kg/tier-2/content-kg/l2.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="stylesheet" href="/smart-evals/branches/eval-kg/tier-2/assets/css/kg-view.css">
+<script defer src="/smart-evals/branches/eval-kg/tier-2/assets/js/kg-view.js"></script>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    <header class="side-bar">
+  <div class="site-header">
+    <a href="/smart-evals/branches/eval-kg/tier-2/" class="site-title lh-tight">
+  SMART evals
+
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div>
+
+  <nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-2/" class="nav-list-link">Home</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Eval KG submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/smart-evals/branches/eval-kg/tier-2/eval-kg/" class="nav-list-link">Eval KG</a><ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-2/eval-kg/glossary.html" class="nav-list-link">Glossary</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-2/eval-kg/review.html" class="nav-list-link">Review the changes</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Content KG (smart-kg) submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/smart-evals/branches/eval-kg/tier-2/content-kg/" class="nav-list-link">Content KG (smart-kg)</a><ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-2/content-kg/l1.html" class="nav-list-link">L1</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-2/content-kg/l2.html" class="nav-list-link">L2</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-2/content-kg/l2-bpmn.html" class="nav-list-link">L2 BPMN</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-2/content-kg/l2-dmn.html" class="nav-list-link">L2 DMN</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-2/content-kg/l3.html" class="nav-list-link">L3</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Proposals submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/smart-evals/branches/eval-kg/tier-2/proposals/" class="nav-list-link">Proposals</a><ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-2/proposals/0001-evaluation-framework.html" class="nav-list-link">Proposal 0001: build the eval KG test-first, with a human deciding each change</a></li></ul></li></ul>
+  
+</nav>
+
+
+<div class="d-md-block d-none site-footer">
+  
+  
+    This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+  
+  </div>
+</header>
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search SMART evals" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search SMART evals</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+    <nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    
+      <li class="aux-nav-list-item">
+        <a href="https://github.com/WorldHealthOrganization/smart-evals" class="site-button"
+          
+          target="_blank" rel="noopener noreferrer"
+          
+        >
+          smart-evals on GitHub
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://worldhealthorganization.github.io/smart-kg/" class="site-button"
+          
+          target="_blank" rel="noopener noreferrer"
+          
+        >
+          smart-kg
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-nav-list">
+    <li class="breadcrumb-nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-2/content-kg/">Content KG (smart-kg)</a></li>
+    <li class="breadcrumb-nav-list-item"><span>L2</span></li>
+  </ol>
+</nav>
+
+
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <h1 id="l2">
+  
+  
+    <a href="#l2" class="anchor-heading" aria-labelledby="l2"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> L2
+  
+  
+</h1>
+    
+
+<div class="kg-view" data-src="/smart-evals/branches/eval-kg/tier-2/assets/kg/content-kg.json" data-groups="l2" data-attrs="on"></div>
+<h2 id="tables">
+  
+  
+    <a href="#tables" class="anchor-heading" aria-labelledby="tables"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Tables
+  
+  
+</h2>
+    
+
+<p>The DAK component layer. DAK.fsh declares NINE components and this layer carries all of them – eight as classes here, and healthInterventions as l1:health-intervention, which L1 already declares as its hinge to L2 – plus a TENTH, scheduling-logic, which DAK.fsh omits and the published SOP treats as an active L2 input. The internals of BPMN and DMN files are NOT here: they are separate subgraphs, l2-bpmn and l2-dmn, because a DAK component points at a file by URI and what is inside that file is a different question with a different vocabulary, a different extractor and a different failure mode. This layer also carries the L1-&gt;L2 hop, because l1 cannot name an l2 class without a circular import.</p>
+<h3 id="classes">
+  
+  
+    <a href="#classes" class="anchor-heading" aria-labelledby="classes"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Classes
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>Class</th>
+      <th>Status</th>
+      <th>Kind</th>
+      <th>Definition</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Business Process Workflow (<code class="language-plaintext highlighter-rouge">business-process</code>)</td>
+      <td> </td>
+      <td>Component</td>
+      <td>DAK component 4. NOT the BPMN file – the component that points at one. <code class="language-plaintext highlighter-rouge">source 1..1 uri</code> is that pointer, and the BPMN’s interior is the l2-bpmn subgraph, reached through the external-artifact this sourcedFrom targets.</td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td> </td>
+      <td>Kit</td>
+      <td>The kit itself. Properties are exactly the metadata fields DAK.fsh declares and dak.json carries – no more, so that a dak node can be produced from a real file without anything being invented.</td>
+    </tr>
+    <tr>
+      <td>Task Entry (<code class="language-plaintext highlighter-rouge">dak-task</code>)</td>
+      <td> </td>
+      <td>Element</td>
+      <td>One entry of BusinessProcessWorkflow’s <code class="language-plaintext highlighter-rouge">task 0..*</code> backbone: identifier, name, description. A node rather than a property because the same task is also drawn in the BPMN file, and the two lists have to be joinable to be checkable against each other.</td>
+    </tr>
+    <tr>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td> </td>
+      <td>Component</td>
+      <td>DAK component 5. CoreDataElement.fsh calls itself “the ONE EXCEPTION to allowing FHIR R4 models into the DAK LMs”: <code class="language-plaintext highlighter-rouge">type</code> is one of valueset | codesystem | conceptmap | logicalmodel and <code class="language-plaintext highlighter-rouge">canonical 1..1 uri</code> points at it. The canonical is recorded; nothing inside it is copied, because FHIR is its own query layer.</td>
+    </tr>
+    <tr>
+      <td>Decision-Support Logic (<code class="language-plaintext highlighter-rouge">decision-support-logic</code>)</td>
+      <td> </td>
+      <td>Component</td>
+      <td>DAK component 6. The whole model is an id, an optional description and <code class="language-plaintext highlighter-rouge">source 1..1 uri</code> to a DMN file. Nothing about the decision itself – which is the gap the l2-dmn subgraph fills.</td>
+    </tr>
+    <tr>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td> </td>
+      <td>Reference</td>
+      <td>A DAK file addressed by canonical URL: a BPMN process, a DMN decision table, a FHIR resource, a workbook. Deliberately opaque: it carries an IRI and a kind, and nothing about its interior. The L2-BPMN, L2-DMN and L3 classes that describe a file’s interior elaborate this class at the same IRI. Moved here from L1 in 3.0 unchanged: a DAK file is the DAK’s material, not WHO content.</td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td> </td>
+      <td>Component</td>
+      <td>DAK component 8, first half. The as-a/I-want/so-that shape: <code class="language-plaintext highlighter-rouge">activity</code>, <code class="language-plaintext highlighter-rouge">capability[x]</code>, <code class="language-plaintext highlighter-rouge">benefit[x]</code>, and <code class="language-plaintext highlighter-rouge">actor 0..* Reference(SGActor)</code>. The 41 committed instances use the R5 SGRequirements profile rather than this logical model, so a real instance carries <code class="language-plaintext highlighter-rouge">statement</code> entries and a userstory extension; both shapes are accommodated and <code class="language-plaintext highlighter-rouge">profile</code> records which was read.</td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td> </td>
+      <td>Component</td>
+      <td>DAK component 8, second half. <code class="language-plaintext highlighter-rouge">requirement 1..1 markdown</code>, an optional category and classification codings. Kept separate from the functional half because the fields genuinely differ – a non-functional requirement has no actor and no benefit.</td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td> </td>
+      <td>Component</td>
+      <td>DAK component 2. Grounded in GenericPersona.fsh – title, id, description, otherNames, iscoCode bound to ISCO08ValueSet – and in the 22 committed ActorDefinition instances that carry name, title, type and description. The two disagree about where ISCO lives, which the properties record rather than smooth over.</td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td> </td>
+      <td>Component</td>
+      <td>DAK component 7. Named program-indicator and not <code class="language-plaintext highlighter-rouge">indicator</code> because L1 already declares an <code class="language-plaintext highlighter-rouge">indicator</code> – one normatively defined in a publication. They are different things: this is the DAK’s operational measure, and <code class="language-plaintext highlighter-rouge">derivedFrom</code> is how it points at the normative one. Collapsing them would silently merge a WHO definition with a country’s implementation of it.</td>
+    </tr>
+    <tr>
+      <td>Requirement Statement (<code class="language-plaintext highlighter-rouge">requirement-statement</code>)</td>
+      <td> </td>
+      <td>Element</td>
+      <td>One numbered, labelled statement inside a requirement, with a conformance verb. A node rather than a property because conformance is queried across a whole DAK – ‘every SHALL in this kit, and what fulfils it’ is the question requirements exist to answer. It also carries its own success criteria, so ‘what would show this SHALL is met’ is answerable per statement rather than per requirement.</td>
+    </tr>
+    <tr>
+      <td>Scheduling Logic (<code class="language-plaintext highlighter-rouge">scheduling-logic</code>)</td>
+      <td> </td>
+      <td>Component</td>
+      <td>When an intervention is due, as a DAK component. NOT declared by DAK.fsh – it is added here because the published SOP lists Scheduling Logic as an active L2 input (spreadsheets under input/scheduling-logic), WHO’s ArchiMate model declares it a BusinessObject realised by PlanDefinition, and L1’s schedules needed an L2 component to reach (since L1 3.0, a recommendation’s timing slot). Note that the SOP’s own L3 row for scheduling is present but HTML-commented-out and there is no l3_schedulinglogic.md page, so WHO has drafted the mapping and not activated it; the L3 edge is licensed here as a deliberate departure, recorded rather than hidden.</td>
+    </tr>
+    <tr>
+      <td>Test Scenario (<code class="language-plaintext highlighter-rouge">test-scenario</code>)</td>
+      <td> </td>
+      <td>Component</td>
+      <td>DAK component 9. <code class="language-plaintext highlighter-rouge">feature 1..1 uri</code> to a Gherkin feature file, plus an optional description. The feature file’s interior is not modelled: no DAK in this estate ships one yet, so a subgraph for it would have no instance to check it against.</td>
+    </tr>
+    <tr>
+      <td>User Scenario (<code class="language-plaintext highlighter-rouge">user-scenario</code>)</td>
+      <td> </td>
+      <td>Component</td>
+      <td>DAK component 3. A narrative describing how personas interact. Carries <code class="language-plaintext highlighter-rouge">personas 0..* id</code>, which is the only structured link between the narrative layer and the personas it names.</td>
+    </tr>
+  </tbody>
+</table></div>
+<h3 id="attributes">
+  
+  
+    <a href="#attributes" class="anchor-heading" aria-labelledby="attributes"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Attributes
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>Class</th>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Status</th>
+      <th>Definition</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Business Process Workflow (<code class="language-plaintext highlighter-rouge">business-process</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Business Process Workflow (<code class="language-plaintext highlighter-rouge">business-process</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Business Process Workflow (<code class="language-plaintext highlighter-rouge">business-process</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">objectives</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Business Process Workflow (<code class="language-plaintext highlighter-rouge">business-process</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourceKind</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Business Process Workflow (<code class="language-plaintext highlighter-rouge">business-process</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">source</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Business Process Workflow (<code class="language-plaintext highlighter-rouge">business-process</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolutionStatus</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">name</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">title</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">version</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">status</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">publicationUrl</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">previewUrl</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">canonicalUrl</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">license</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">copyrightYear</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">publisherName</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">publisherUrl</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Task Entry (<code class="language-plaintext highlighter-rouge">dak-task</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">identifier</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Task Entry (<code class="language-plaintext highlighter-rouge">dak-task</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">name</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Task Entry (<code class="language-plaintext highlighter-rouge">dak-task</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">name</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">type</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">canonical</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourceKind</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">source</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolutionStatus</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">extractionRule</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Decision-Support Logic (<code class="language-plaintext highlighter-rouge">decision-support-logic</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Decision-Support Logic (<code class="language-plaintext highlighter-rouge">decision-support-logic</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Decision-Support Logic (<code class="language-plaintext highlighter-rouge">decision-support-logic</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourceKind</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Decision-Support Logic (<code class="language-plaintext highlighter-rouge">decision-support-logic</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">source</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Decision-Support Logic (<code class="language-plaintext highlighter-rouge">decision-support-logic</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolutionStatus</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">iri</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">targetKind</code></td>
+      <td>enum: dmn, bpmn, fhir-resource, spreadsheet, feature-file, document</td>
+      <td> </td>
+      <td>From the value set artifact-kind. What kind of file an external artefact is. Moved with the class from L1, where it was free text.</td>
+    </tr>
+    <tr>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">version</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">activity</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">capability</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">benefit</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">classification</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">title</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">profile</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourceKind</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">source</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolutionStatus</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">requirement</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">category</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">classification</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">title</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">profile</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourceKind</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">source</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolutionStatus</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">title</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">name</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">otherNames</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">iscoCode</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">personaType</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourceKind</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">source</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolutionStatus</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">name</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">definition</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">numerator</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">denominator</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">disaggregation</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourceKind</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">source</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolutionStatus</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Requirement Statement (<code class="language-plaintext highlighter-rouge">requirement-statement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">key</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Requirement Statement (<code class="language-plaintext highlighter-rouge">requirement-statement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">label</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Requirement Statement (<code class="language-plaintext highlighter-rouge">requirement-statement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">requirement</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Requirement Statement (<code class="language-plaintext highlighter-rouge">requirement-statement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">conformance</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Requirement Statement (<code class="language-plaintext highlighter-rouge">requirement-statement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">successCriteria</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Scheduling Logic (<code class="language-plaintext highlighter-rouge">scheduling-logic</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Scheduling Logic (<code class="language-plaintext highlighter-rouge">scheduling-logic</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Scheduling Logic (<code class="language-plaintext highlighter-rouge">scheduling-logic</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourceKind</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Scheduling Logic (<code class="language-plaintext highlighter-rouge">scheduling-logic</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">source</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Scheduling Logic (<code class="language-plaintext highlighter-rouge">scheduling-logic</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolutionStatus</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Test Scenario (<code class="language-plaintext highlighter-rouge">test-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Test Scenario (<code class="language-plaintext highlighter-rouge">test-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">feature</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Test Scenario (<code class="language-plaintext highlighter-rouge">test-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Test Scenario (<code class="language-plaintext highlighter-rouge">test-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourceKind</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Test Scenario (<code class="language-plaintext highlighter-rouge">test-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">source</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Test Scenario (<code class="language-plaintext highlighter-rouge">test-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolutionStatus</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>User Scenario (<code class="language-plaintext highlighter-rouge">user-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>User Scenario (<code class="language-plaintext highlighter-rouge">user-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">title</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>User Scenario (<code class="language-plaintext highlighter-rouge">user-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>User Scenario (<code class="language-plaintext highlighter-rouge">user-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourceKind</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>User Scenario (<code class="language-plaintext highlighter-rouge">user-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">source</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>User Scenario (<code class="language-plaintext highlighter-rouge">user-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">resolutionStatus</code></td>
+      <td>string</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table></div>
+<h3 id="links">
+  
+  
+    <a href="#links" class="anchor-heading" aria-labelledby="links"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Links
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>From</th>
+      <th>Link</th>
+      <th>To</th>
+      <th>Cardinality</th>
+      <th>Status</th>
+      <th>Definition</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Business Process Workflow (<code class="language-plaintext highlighter-rouge">business-process</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">listsTask</code></td>
+      <td>Task Entry (<code class="language-plaintext highlighter-rouge">dak-task</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>BusinessProcessWorkflow declares <code class="language-plaintext highlighter-rouge">task 0..*</code> with identifier, name and description – the same tasks the BPMN file draws. Two representations of one list, joined by identifier, which is why dak-task exists as a node rather than a property.</td>
+    </tr>
+    <tr>
+      <td>Business Process Workflow (<code class="language-plaintext highlighter-rouge">business-process</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">realises</code></td>
+      <td>User Scenario (<code class="language-plaintext highlighter-rouge">user-scenario</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A business process realises a user scenario. From <code class="language-plaintext highlighter-rouge">scenario 0..* id</code> on BusinessProcessWorkflow – a bare id string, so an instance carries a resolutionStatus.</td>
+    </tr>
+    <tr>
+      <td>Business Process Workflow (<code class="language-plaintext highlighter-rouge">business-process</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourcedFrom</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A component points at the file that defines it. TWO TARGETS ARE LICENSED, and which one an instance uses says how much is known about the file. Where a subgraph models that file type, the target is the file itself – <code class="language-plaintext highlighter-rouge">business-process sourcedFrom bpmn-definitions</code>, licensed in l2-bpmn – and the graph walks straight on into the file’s contents. Where none does (a Gherkin feature, a FHIR canonical, or a BPMN this graph simply does not hold), the target is an l1:external-artifact carrying a URI and nothing else. Prefer the first: routing through external-artifact when the file IS modelled adds a hop through a node that, at instance level, is the same node.</td>
+    </tr>
+    <tr>
+      <td>Citation (<code class="language-plaintext highlighter-rouge">citation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">appearsIn</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A citation string appears in an L2 or L3 artefact at a stated location.</td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasComponent (businessProcesses)</code></td>
+      <td>Business Process Workflow (<code class="language-plaintext highlighter-rouge">business-process</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A DAK contains one of its nine components. The qualifier carries the component name from DAK.fsh, so <code class="language-plaintext highlighter-rouge">dak hasComponent persona</code> and <code class="language-plaintext highlighter-rouge">dak hasComponent program-indicator</code> stay distinguishable when a query walks the kit.</td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasComponent (dataElements)</code></td>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A DAK contains one of its nine components. The qualifier carries the component name from DAK.fsh, so <code class="language-plaintext highlighter-rouge">dak hasComponent persona</code> and <code class="language-plaintext highlighter-rouge">dak hasComponent program-indicator</code> stay distinguishable when a query walks the kit.</td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasComponent (decisionLogic)</code></td>
+      <td>Decision-Support Logic (<code class="language-plaintext highlighter-rouge">decision-support-logic</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A DAK contains one of its nine components. The qualifier carries the component name from DAK.fsh, so <code class="language-plaintext highlighter-rouge">dak hasComponent persona</code> and <code class="language-plaintext highlighter-rouge">dak hasComponent program-indicator</code> stay distinguishable when a query walks the kit.</td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasComponent (healthInterventions)</code></td>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>) <em>(L1)</em></td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A DAK contains one of its nine components. The qualifier carries the component name from DAK.fsh, so <code class="language-plaintext highlighter-rouge">dak hasComponent persona</code> and <code class="language-plaintext highlighter-rouge">dak hasComponent program-indicator</code> stay distinguishable when a query walks the kit.</td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasComponent (indicators)</code></td>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A DAK contains one of its nine components. The qualifier carries the component name from DAK.fsh, so <code class="language-plaintext highlighter-rouge">dak hasComponent persona</code> and <code class="language-plaintext highlighter-rouge">dak hasComponent program-indicator</code> stay distinguishable when a query walks the kit.</td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasComponent (personas)</code></td>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A DAK contains one of its nine components. The qualifier carries the component name from DAK.fsh, so <code class="language-plaintext highlighter-rouge">dak hasComponent persona</code> and <code class="language-plaintext highlighter-rouge">dak hasComponent program-indicator</code> stay distinguishable when a query walks the kit.</td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasComponent (requirements)</code></td>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A DAK contains one of its nine components. The qualifier carries the component name from DAK.fsh, so <code class="language-plaintext highlighter-rouge">dak hasComponent persona</code> and <code class="language-plaintext highlighter-rouge">dak hasComponent program-indicator</code> stay distinguishable when a query walks the kit.</td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasComponent (requirements)</code></td>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A DAK contains one of its nine components. The qualifier carries the component name from DAK.fsh, so <code class="language-plaintext highlighter-rouge">dak hasComponent persona</code> and <code class="language-plaintext highlighter-rouge">dak hasComponent program-indicator</code> stay distinguishable when a query walks the kit.</td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasComponent (schedulingLogic)</code></td>
+      <td>Scheduling Logic (<code class="language-plaintext highlighter-rouge">scheduling-logic</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A DAK contains one of its nine components. The qualifier carries the component name from DAK.fsh, so <code class="language-plaintext highlighter-rouge">dak hasComponent persona</code> and <code class="language-plaintext highlighter-rouge">dak hasComponent program-indicator</code> stay distinguishable when a query walks the kit.</td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasComponent (testScenarios)</code></td>
+      <td>Test Scenario (<code class="language-plaintext highlighter-rouge">test-scenario</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A DAK contains one of its nine components. The qualifier carries the component name from DAK.fsh, so <code class="language-plaintext highlighter-rouge">dak hasComponent persona</code> and <code class="language-plaintext highlighter-rouge">dak hasComponent program-indicator</code> stay distinguishable when a query walks the kit.</td>
+    </tr>
+    <tr>
+      <td>Digital Adaptation Kit (<code class="language-plaintext highlighter-rouge">dak</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasComponent (userScenarios)</code></td>
+      <td>User Scenario (<code class="language-plaintext highlighter-rouge">user-scenario</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A DAK contains one of its nine components. The qualifier carries the component name from DAK.fsh, so <code class="language-plaintext highlighter-rouge">dak hasComponent persona</code> and <code class="language-plaintext highlighter-rouge">dak hasComponent program-indicator</code> stay distinguishable when a query walks the kit.</td>
+    </tr>
+    <tr>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>) <em>(L1)</em></td>
+      <td>0..*</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Core Data Element (<code class="language-plaintext highlighter-rouge">data-element</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourcedFrom</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A component points at the file that defines it. TWO TARGETS ARE LICENSED, and which one an instance uses says how much is known about the file. Where a subgraph models that file type, the target is the file itself – <code class="language-plaintext highlighter-rouge">business-process sourcedFrom bpmn-definitions</code>, licensed in l2-bpmn – and the graph walks straight on into the file’s contents. Where none does (a Gherkin feature, a FHIR canonical, or a BPMN this graph simply does not hold), the target is an l1:external-artifact carrying a URI and nothing else. Prefer the first: routing through external-artifact when the file IS modelled adds a hop through a node that, at instance level, is the same node.</td>
+    </tr>
+    <tr>
+      <td>Decision-Support Logic (<code class="language-plaintext highlighter-rouge">decision-support-logic</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourcedFrom</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A component points at the file that defines it. TWO TARGETS ARE LICENSED, and which one an instance uses says how much is known about the file. Where a subgraph models that file type, the target is the file itself – <code class="language-plaintext highlighter-rouge">business-process sourcedFrom bpmn-definitions</code>, licensed in l2-bpmn – and the graph walks straight on into the file’s contents. Where none does (a Gherkin feature, a FHIR canonical, or a BPMN this graph simply does not hold), the target is an l1:external-artifact carrying a URI and nothing else. Prefer the first: routing through external-artifact when the file IS modelled adds a hop through a node that, at instance level, is the same node.</td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>) <em>(L1)</em></td>
+      <td>0..*</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">derivedFrom</code></td>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>) <em>(L1)</em></td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Uses the derivedFrom predicate declared above (L1 3.0 points nothing out of L1, so the predicate lives here), as program-indicator derivedFrom indicator already does. Licensed here because l1 cannot name an l2 class. The requirement-level trace a reviewer asks for – which recommendation this requirement comes from – and a judgement: <code class="language-plaintext highlighter-rouge">inferred</code> or <code class="language-plaintext highlighter-rouge">decided</code>, with a note and evidence, never <code class="language-plaintext highlighter-rouge">derived</code>.</td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">fulfilledBy</code></td>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A functional requirement is fulfilled by a persona. THE ONE JOIN IN THIS LAYER THAT IS NOT STRING MATCHING: the committed instances write <code class="language-plaintext highlighter-rouge">actor[+] = Canonical(SGAuthoring.Persona.BusinessAnalyst)</code>, a canonical reference that resolves without guessing. It is the counter-example that shows the other joins are a choice, not a necessity.</td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasStatement</code></td>
+      <td>Requirement Statement (<code class="language-plaintext highlighter-rouge">requirement-statement</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A requirement carries numbered, labelled statements with a conformance verb. 170 of them exist today.</td>
+    </tr>
+    <tr>
+      <td>Functional Requirement (<code class="language-plaintext highlighter-rouge">functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourcedFrom</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A component points at the file that defines it. TWO TARGETS ARE LICENSED, and which one an instance uses says how much is known about the file. Where a subgraph models that file type, the target is the file itself – <code class="language-plaintext highlighter-rouge">business-process sourcedFrom bpmn-definitions</code>, licensed in l2-bpmn – and the graph walks straight on into the file’s contents. Where none does (a Gherkin feature, a FHIR canonical, or a BPMN this graph simply does not hold), the target is an l1:external-artifact carrying a URI and nothing else. Prefer the first: routing through external-artifact when the file IS modelled adds a hop through a node that, at instance level, is the same node.</td>
+    </tr>
+    <tr>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">implementedBy</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Reused from l1, and licensed here for the L1-&gt;L2 hop that L1 could not declare itself: l1 cannot name an l2 class without a circular import, but l2 imports l1 and sees both ends. A recommendation is implemented by the DAK component that realises it. Always <code class="language-plaintext highlighter-rouge">inferred</code>, never <code class="language-plaintext highlighter-rouge">derived</code> – deciding that a process realises a recommendation is adaptation, the judgement a DAK exists to record, and it carries a resolutionStatus like every other cross-artefact claim. Note health-intervention has NO implementedBy edge: the published SOP gives Health Interventions an L3 row of <code class="language-plaintext highlighter-rouge">n/a / n/a / n/a</code> and calls L1 recommendations inputs rather than outputs, so the trace runs through processes, decisions and indicators instead.</td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">implementedBy</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Reused from l1, and licensed here for the L1-&gt;L2 hop that L1 could not declare itself: l1 cannot name an l2 class without a circular import, but l2 imports l1 and sees both ends. A recommendation is implemented by the DAK component that realises it. Always <code class="language-plaintext highlighter-rouge">inferred</code>, never <code class="language-plaintext highlighter-rouge">derived</code> – deciding that a process realises a recommendation is adaptation, the judgement a DAK exists to record, and it carries a resolutionStatus like every other cross-artefact claim. Note health-intervention has NO implementedBy edge: the published SOP gives Health Interventions an L3 row of <code class="language-plaintext highlighter-rouge">n/a / n/a / n/a</code> and calls L1 recommendations inputs rather than outputs, so the trace runs through processes, decisions and indicators instead.</td>
+    </tr>
+    <tr>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">implementedBy</code></td>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Reused from l1, and licensed here for the L1-&gt;L2 hop that L1 could not declare itself: l1 cannot name an l2 class without a circular import, but l2 imports l1 and sees both ends. A recommendation is implemented by the DAK component that realises it. Always <code class="language-plaintext highlighter-rouge">inferred</code>, never <code class="language-plaintext highlighter-rouge">derived</code> – deciding that a process realises a recommendation is adaptation, the judgement a DAK exists to record, and it carries a resolutionStatus like every other cross-artefact claim. Note health-intervention has NO implementedBy edge: the published SOP gives Health Interventions an L3 row of <code class="language-plaintext highlighter-rouge">n/a / n/a / n/a</code> and calls L1 recommendations inputs rather than outputs, so the trace runs through processes, decisions and indicators instead.</td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>) <em>(L1)</em></td>
+      <td>0..*</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">derivedFrom</code></td>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>) <em>(L1)</em></td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Uses the derivedFrom predicate declared above (L1 3.0 points nothing out of L1, so the predicate lives here), as program-indicator derivedFrom indicator already does. Licensed here because l1 cannot name an l2 class. The requirement-level trace a reviewer asks for – which recommendation this requirement comes from – and a judgement: <code class="language-plaintext highlighter-rouge">inferred</code> or <code class="language-plaintext highlighter-rouge">decided</code>, with a note and evidence, never <code class="language-plaintext highlighter-rouge">derived</code>.</td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">hasStatement</code></td>
+      <td>Requirement Statement (<code class="language-plaintext highlighter-rouge">requirement-statement</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A requirement carries numbered, labelled statements with a conformance verb. 170 of them exist today.</td>
+    </tr>
+    <tr>
+      <td>Non-Functional Requirement (<code class="language-plaintext highlighter-rouge">non-functional-requirement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourcedFrom</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A component points at the file that defines it. TWO TARGETS ARE LICENSED, and which one an instance uses says how much is known about the file. Where a subgraph models that file type, the target is the file itself – <code class="language-plaintext highlighter-rouge">business-process sourcedFrom bpmn-definitions</code>, licensed in l2-bpmn – and the graph walks straight on into the file’s contents. Where none does (a Gherkin feature, a FHIR canonical, or a BPMN this graph simply does not hold), the target is an l1:external-artifact carrying a URI and nothing else. Prefer the first: routing through external-artifact when the file IS modelled adds a hop through a node that, at instance level, is the same node.</td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>) <em>(L1)</em></td>
+      <td>0..*</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourcedFrom</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A component points at the file that defines it. TWO TARGETS ARE LICENSED, and which one an instance uses says how much is known about the file. Where a subgraph models that file type, the target is the file itself – <code class="language-plaintext highlighter-rouge">business-process sourcedFrom bpmn-definitions</code>, licensed in l2-bpmn – and the graph walks straight on into the file’s contents. Where none does (a Gherkin feature, a FHIR canonical, or a BPMN this graph simply does not hold), the target is an l1:external-artifact carrying a URI and nothing else. Prefer the first: routing through external-artifact when the file IS modelled adds a hop through a node that, at instance level, is the same node.</td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">crossReferences</code></td>
+      <td>Terminology code (<code class="language-plaintext highlighter-rouge">terminology-code</code>) <em>(L1)</em></td>
+      <td>0..*</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">derivedFrom</code></td>
+      <td>Indicator (<code class="language-plaintext highlighter-rouge">indicator</code>) <em>(L1)</em></td>
+      <td>0..*</td>
+      <td> </td>
+      <td>This normative content restates or operationalises that recommendation.</td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">references</code></td>
+      <td>Health intervention (<code class="language-plaintext highlighter-rouge">health-intervention</code>) <em>(L1)</em></td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A program indicator names the health interventions that give it context. From <code class="language-plaintext highlighter-rouge">references 0..* id</code> on ProgramIndicator – bare id strings again, so an instance carries a resolutionStatus. Distinct from derivedFrom: referencing an intervention for context is not the same claim as restating a normative indicator.</td>
+    </tr>
+    <tr>
+      <td>Program Indicator (<code class="language-plaintext highlighter-rouge">program-indicator</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourcedFrom</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A component points at the file that defines it. TWO TARGETS ARE LICENSED, and which one an instance uses says how much is known about the file. Where a subgraph models that file type, the target is the file itself – <code class="language-plaintext highlighter-rouge">business-process sourcedFrom bpmn-definitions</code>, licensed in l2-bpmn – and the graph walks straight on into the file’s contents. Where none does (a Gherkin feature, a FHIR canonical, or a BPMN this graph simply does not hold), the target is an l1:external-artifact carrying a URI and nothing else. Prefer the first: routing through external-artifact when the file IS modelled adds a hop through a node that, at instance level, is the same node.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">implementedBy</code></td>
+      <td>Business Process Workflow (<code class="language-plaintext highlighter-rouge">business-process</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Reused from l1, and licensed here for the L1-&gt;L2 hop that L1 could not declare itself: l1 cannot name an l2 class without a circular import, but l2 imports l1 and sees both ends. A recommendation is implemented by the DAK component that realises it. Always <code class="language-plaintext highlighter-rouge">inferred</code>, never <code class="language-plaintext highlighter-rouge">derived</code> – deciding that a process realises a recommendation is adaptation, the judgement a DAK exists to record, and it carries a resolutionStatus like every other cross-artefact claim. Note health-intervention has NO implementedBy edge: the published SOP gives Health Interventions an L3 row of <code class="language-plaintext highlighter-rouge">n/a / n/a / n/a</code> and calls L1 recommendations inputs rather than outputs, so the trace runs through processes, decisions and indicators instead.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">implementedBy</code></td>
+      <td>Decision-Support Logic (<code class="language-plaintext highlighter-rouge">decision-support-logic</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Reused from l1, and licensed here for the L1-&gt;L2 hop that L1 could not declare itself: l1 cannot name an l2 class without a circular import, but l2 imports l1 and sees both ends. A recommendation is implemented by the DAK component that realises it. Always <code class="language-plaintext highlighter-rouge">inferred</code>, never <code class="language-plaintext highlighter-rouge">derived</code> – deciding that a process realises a recommendation is adaptation, the judgement a DAK exists to record, and it carries a resolutionStatus like every other cross-artefact claim. Note health-intervention has NO implementedBy edge: the published SOP gives Health Interventions an L3 row of <code class="language-plaintext highlighter-rouge">n/a / n/a / n/a</code> and calls L1 recommendations inputs rather than outputs, so the trace runs through processes, decisions and indicators instead.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">implementedBy</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Reused from l1, and licensed here for the L1-&gt;L2 hop that L1 could not declare itself: l1 cannot name an l2 class without a circular import, but l2 imports l1 and sees both ends. A recommendation is implemented by the DAK component that realises it. Always <code class="language-plaintext highlighter-rouge">inferred</code>, never <code class="language-plaintext highlighter-rouge">derived</code> – deciding that a process realises a recommendation is adaptation, the judgement a DAK exists to record, and it carries a resolutionStatus like every other cross-artefact claim. Note health-intervention has NO implementedBy edge: the published SOP gives Health Interventions an L3 row of <code class="language-plaintext highlighter-rouge">n/a / n/a / n/a</code> and calls L1 recommendations inputs rather than outputs, so the trace runs through processes, decisions and indicators instead.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">implementedBy</code></td>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Reused from l1, and licensed here for the L1-&gt;L2 hop that L1 could not declare itself: l1 cannot name an l2 class without a circular import, but l2 imports l1 and sees both ends. A recommendation is implemented by the DAK component that realises it. Always <code class="language-plaintext highlighter-rouge">inferred</code>, never <code class="language-plaintext highlighter-rouge">derived</code> – deciding that a process realises a recommendation is adaptation, the judgement a DAK exists to record, and it carries a resolutionStatus like every other cross-artefact claim. Note health-intervention has NO implementedBy edge: the published SOP gives Health Interventions an L3 row of <code class="language-plaintext highlighter-rouge">n/a / n/a / n/a</code> and calls L1 recommendations inputs rather than outputs, so the trace runs through processes, decisions and indicators instead.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">implementedBy</code></td>
+      <td>Scheduling Logic (<code class="language-plaintext highlighter-rouge">scheduling-logic</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Replaces schedule and schedule-entry implementedBy scheduling-logic: L1 3.0 carries timing on the recommendation.</td>
+    </tr>
+    <tr>
+      <td>Recommendation (<code class="language-plaintext highlighter-rouge">recommendation</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">implementedBy</code></td>
+      <td>User Scenario (<code class="language-plaintext highlighter-rouge">user-scenario</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>Reused from l1, and licensed here for the L1-&gt;L2 hop that L1 could not declare itself: l1 cannot name an l2 class without a circular import, but l2 imports l1 and sees both ends. A recommendation is implemented by the DAK component that realises it. Always <code class="language-plaintext highlighter-rouge">inferred</code>, never <code class="language-plaintext highlighter-rouge">derived</code> – deciding that a process realises a recommendation is adaptation, the judgement a DAK exists to record, and it carries a resolutionStatus like every other cross-artefact claim. Note health-intervention has NO implementedBy edge: the published SOP gives Health Interventions an L3 row of <code class="language-plaintext highlighter-rouge">n/a / n/a / n/a</code> and calls L1 recommendations inputs rather than outputs, so the trace runs through processes, decisions and indicators instead.</td>
+    </tr>
+    <tr>
+      <td>Requirement Statement (<code class="language-plaintext highlighter-rouge">requirement-statement</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">verifiedBy</code></td>
+      <td>Test Scenario (<code class="language-plaintext highlighter-rouge">test-scenario</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A requirement statement is verified by a test scenario. The statement is the granularity at which conformance is asserted, so it is also the granularity at which a test is claimed to check it. The edge records the claim that a scenario exists for the statement; whether the scenario actually exercises each success criterion is a review question, recorded per criterion by <code class="language-plaintext highlighter-rouge">verification</code> on successCriteria, not by this edge.</td>
+    </tr>
+    <tr>
+      <td>Scheduling Logic (<code class="language-plaintext highlighter-rouge">scheduling-logic</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourcedFrom</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A component points at the file that defines it. TWO TARGETS ARE LICENSED, and which one an instance uses says how much is known about the file. Where a subgraph models that file type, the target is the file itself – <code class="language-plaintext highlighter-rouge">business-process sourcedFrom bpmn-definitions</code>, licensed in l2-bpmn – and the graph walks straight on into the file’s contents. Where none does (a Gherkin feature, a FHIR canonical, or a BPMN this graph simply does not hold), the target is an l1:external-artifact carrying a URI and nothing else. Prefer the first: routing through external-artifact when the file IS modelled adds a hop through a node that, at instance level, is the same node.</td>
+    </tr>
+    <tr>
+      <td>Test Scenario (<code class="language-plaintext highlighter-rouge">test-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourcedFrom</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A component points at the file that defines it. TWO TARGETS ARE LICENSED, and which one an instance uses says how much is known about the file. Where a subgraph models that file type, the target is the file itself – <code class="language-plaintext highlighter-rouge">business-process sourcedFrom bpmn-definitions</code>, licensed in l2-bpmn – and the graph walks straight on into the file’s contents. Where none does (a Gherkin feature, a FHIR canonical, or a BPMN this graph simply does not hold), the target is an l1:external-artifact carrying a URI and nothing else. Prefer the first: routing through external-artifact when the file IS modelled adds a hop through a node that, at instance level, is the same node.</td>
+    </tr>
+    <tr>
+      <td>User Scenario (<code class="language-plaintext highlighter-rouge">user-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">involves</code></td>
+      <td>Generic Persona (<code class="language-plaintext highlighter-rouge">persona</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A user scenario involves a persona. From <code class="language-plaintext highlighter-rouge">personas 0..* id</code> on UserScenario – again bare ids, again a resolutionStatus.</td>
+    </tr>
+    <tr>
+      <td>User Scenario (<code class="language-plaintext highlighter-rouge">user-scenario</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">sourcedFrom</code></td>
+      <td>External artefact (<code class="language-plaintext highlighter-rouge">external-artifact</code>)</td>
+      <td>0..*</td>
+      <td> </td>
+      <td>A component points at the file that defines it. TWO TARGETS ARE LICENSED, and which one an instance uses says how much is known about the file. Where a subgraph models that file type, the target is the file itself – <code class="language-plaintext highlighter-rouge">business-process sourcedFrom bpmn-definitions</code>, licensed in l2-bpmn – and the graph walks straight on into the file’s contents. Where none does (a Gherkin feature, a FHIR canonical, or a BPMN this graph simply does not hold), the target is an l1:external-artifact carrying a URI and nothing else. Prefer the first: routing through external-artifact when the file IS modelled adds a hop through a node that, at instance level, is the same node.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+    <p><a href="#top" id="back-to-top"></a></p>
+  
+
+  
+
+  <div class="d-md-none mt-4 fs-2">
+    
+    
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    
+  </div>
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+</html>
+
