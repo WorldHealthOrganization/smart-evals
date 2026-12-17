@@ -1,7 +1,1504 @@
 {
   "name": "SMART eval KG",
-  "version": "0.0.0",
-  "classes": {},
-  "links": {},
+  "version": "0.1.0",
+  "classes": {
+    "Actor": {
+      "tier": 1,
+      "definition": "Abstract: anyone who can act in the harness, either a Human or an Agent.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "Agent": {
+      "tier": 1,
+      "definition": "An AI actor with a model lineage, a purpose, an autonomy level and a budget of gate attempts. It runs in a specific environment.",
+      "attributes": {
+        "model_lineage": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "model_version": {
+          "type": "string",
+          "definition": ""
+        },
+        "purpose": {
+          "type": "enum",
+          "values": [
+            "author",
+            "test-proposer",
+            "judge",
+            "reviewer",
+            "triage"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "autonomy": {
+          "type": "enum",
+          "values": [
+            "suggest",
+            "act-with-approval",
+            "act-in-scope"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "budget_max_gate_attempts": {
+          "type": "integer",
+          "definition": ""
+        },
+        "budget_max_tokens": {
+          "type": "integer",
+          "definition": ""
+        }
+      }
+    },
+    "Artifact": {
+      "tier": 1,
+      "definition": "One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported).",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "path": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "content_hash": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "origin": {
+          "type": "enum",
+          "values": [
+            "human-authored",
+            "agent-authored",
+            "generated",
+            "imported"
+          ],
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "ArtifactType": {
+      "tier": 1,
+      "definition": "A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "definition": "StructureDefinition, ValueSet, Example, NarrativePage, ..."
+        },
+        "format": {
+          "type": "string",
+          "definition": ""
+        },
+        "schema_ref": {
+          "type": "uri",
+          "definition": ""
+        }
+      }
+    },
+    "FailureMode": {
+      "tier": 1,
+      "definition": "A named way a specification can go wrong, with where it was discovered. Every sensor exists to detect at least one.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "description": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "severity_class": {
+          "type": "enum",
+          "values": [
+            "minor",
+            "major",
+            "critical"
+          ],
+          "definition": ""
+        },
+        "discovered_from": {
+          "type": "enum",
+          "values": [
+            "ballot-comment",
+            "bug",
+            "review-note",
+            "incident",
+            "red-team",
+            "other"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "source_ref": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "Feature": {
+      "tier": 1,
+      "definition": "A Gherkin feature file in a suite, with tags and a content hash.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "path": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "tags": {
+          "type": "string",
+          "definition": ""
+        },
+        "content_hash": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "Finding": {
+      "tier": 1,
+      "definition": "One structured result of a sensor run: rule, location, severity, evidence and a suggested action. Append-only; corrections add new findings.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "rule_id": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "location": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "severity": {
+          "type": "enum",
+          "values": [
+            "info",
+            "warning",
+            "error",
+            "critical"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "evidence": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "suggested_action": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "Fixture": {
+      "tier": 1,
+      "definition": "A known-good, known-bad, adversarial or seeded-defect example used to calibrate a sensor, with the findings it should produce.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "good",
+            "bad",
+            "adversarial",
+            "seeded-defect"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "path": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "content_hash": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "expected_findings": {
+          "type": "text",
+          "required": true,
+          "definition": ""
+        },
+        "target_rule": {
+          "type": "string",
+          "definition": "The rule this fixture breaks, or must not trigger"
+        },
+        "must_not_fire": {
+          "type": "boolean",
+          "definition": "A valid input that must produce no finding for target_rule"
+        }
+      }
+    },
+    "Human": {
+      "tier": 1,
+      "definition": "A person with accountability. Owners, approvers and custodians are always humans.",
+      "attributes": {
+        "org": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "Policy": {
+      "tier": 1,
+      "definition": "A named, versioned, reusable statement of what is acceptable: which sensors apply to what, with which parameters, which findings gate, and the baseline and suppression rules.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "applies_when": {
+          "type": "text",
+          "required": true,
+          "definition": ""
+        },
+        "gate_fail_on": {
+          "type": "enum",
+          "values": [
+            "info",
+            "warning",
+            "error",
+            "critical"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "gate_ratchet": {
+          "type": "enum",
+          "values": [
+            "none",
+            "baseline"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "gate_suppressions": {
+          "type": "enum",
+          "values": [
+            "no-increase",
+            "allow-with-approval"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "default_override_mode": {
+          "type": "enum",
+          "values": [
+            "locked",
+            "tighten-only",
+            "maintainer-only",
+            "free"
+          ],
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "Scenario": {
+      "tier": 1,
+      "definition": "One Gherkin scenario. It cites a policy instead of restating thresholds, and can cover model elements or artifact types.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "tags": {
+          "type": "string",
+          "definition": ""
+        },
+        "gherkin_hash": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "assertion_id": {
+          "type": "string",
+          "definition": "Req:<id>#<statement>/<criterion>; a check result and a test result share it (INV-43)"
+        }
+      }
+    },
+    "Sensor": {
+      "tier": 1,
+      "definition": "A detector for one failure mode: computational, inferential or human. It returns structured findings and never decides pass or fail on its own.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "computational",
+            "inferential",
+            "human"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "description": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "runs": {
+          "type": "enum",
+          "values": [
+            "on-edit",
+            "on-pr",
+            "nightly",
+            "periodic"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "output_schema_ref": {
+          "type": "uri",
+          "required": true,
+          "definition": "{rule_id, location, severity, evidence, suggested_action}"
+        },
+        "stale": {
+          "type": "boolean",
+          "definition": "Derived from review_by"
+        },
+        "validation_tier": {
+          "type": "enum",
+          "values": [
+            "shape",
+            "conformance",
+            "goal",
+            "fidelity",
+            "none"
+          ],
+          "definition": "Smart-kg tiers: T1 shape, T2 conformance, goal queries, T3 fidelity (human)"
+        }
+      }
+    },
+    "SensorRun": {
+      "tier": 1,
+      "definition": "One execution of a sensor on an artifact with its effective parameters. Append-only.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "completed",
+            "did-not-run",
+            "not-applicable"
+          ],
+          "required": true,
+          "definition": "Did-not-run is a failure of the check, never a pass (INV-33)"
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "trigger": {
+          "type": "enum",
+          "values": [
+            "edit",
+            "pr",
+            "nightly",
+            "gate",
+            "holdout",
+            "eval"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "started_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "finished_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "params_effective": {
+          "type": "text",
+          "required": true,
+          "definition": ""
+        },
+        "input_hash": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "reason": {
+          "type": "string",
+          "definition": "Required unless completed"
+        },
+        "sensor_fingerprint": {
+          "type": "string",
+          "required": true,
+          "definition": "Hash of sensor version, plugin version, effective parameters and the fixtures that validate it (INV-34)"
+        }
+      }
+    },
+    "Specification": {
+      "tier": 1,
+      "definition": "A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "title": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "fhir-ig",
+            "smart-guideline",
+            "architecture-model",
+            "other"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "repository": {
+          "type": "uri",
+          "definition": ""
+        },
+        "release_stream": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "Suite": {
+      "tier": 1,
+      "definition": "A group of features of one class: predefined, content, proposed or holdout. The class decides who can change it and who can see it.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "protection": {
+          "type": "enum",
+          "values": [
+            "open",
+            "guarded",
+            "protected"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_definition_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_results_to_agents": {
+          "type": "enum",
+          "values": [
+            "full",
+            "coarse",
+            "none"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "exposure_class": {
+          "type": "enum",
+          "values": [
+            "visible",
+            "deterrent",
+            "blackbox",
+            "holdout"
+          ],
+          "definition": "Derived from exposure"
+        },
+        "review_by": {
+          "type": "date",
+          "definition": "Past date => node is stale and flagged"
+        },
+        "class": {
+          "type": "enum",
+          "values": [
+            "predefined",
+            "content",
+            "proposed",
+            "holdout"
+          ],
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "Verdict": {
+      "tier": 1,
+      "definition": "The outcome of a scenario in a test run (SUCCESS, FAILURE or UNDEFINED), citing the policy version applied. Append-only.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "value": {
+          "type": "enum",
+          "values": [
+            "SUCCESS",
+            "FAILURE",
+            "UNDEFINED"
+          ],
+          "required": true,
+          "definition": "The ITB result; for gating UNDEFINED counts as FAILURE (INV-33)"
+        },
+        "at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "policy_fingerprint": {
+          "type": "string",
+          "required": true,
+          "definition": "Hash of the policy version, profile and baseline it was evaluated under (INV-34)"
+        },
+        "sensor_fingerprints": {
+          "type": "text",
+          "required": true,
+          "definition": "Sensor run id -> sensor_fingerprint, for every sensor run behind this verdict"
+        },
+        "waived": {
+          "type": "boolean",
+          "definition": "True only with an Approval of purpose waiver (INV-36)"
+        }
+      }
+    }
+  },
+  "links": {
+    "AFFECTS": {
+      "tier": 1,
+      "from": [
+        "FailureMode"
+      ],
+      "to": [
+        "ArtifactType"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "APPLIES_TO": {
+      "tier": 1,
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "ArtifactType"
+      ],
+      "min": 1,
+      "max": "*",
+      "definition": ""
+    },
+    "CITES": {
+      "tier": 1,
+      "from": [
+        "Scenario"
+      ],
+      "to": [
+        "Policy"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "CONTAINS": {
+      "tier": 1,
+      "from": [
+        "Specification"
+      ],
+      "to": [
+        "Artifact"
+      ],
+      "min": 1,
+      "max": "*",
+      "definition": ""
+    },
+    "COVERS": {
+      "tier": 1,
+      "from": [
+        "Scenario"
+      ],
+      "to": [
+        "ArtifactType"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "CREATED_BY": {
+      "tier": 1,
+      "from": [
+        "Actor",
+        "Artifact",
+        "ArtifactType",
+        "FailureMode",
+        "Feature",
+        "Finding",
+        "Fixture",
+        "Policy",
+        "Scenario",
+        "Sensor",
+        "SensorRun",
+        "Specification",
+        "Suite",
+        "Verdict"
+      ],
+      "to": [
+        "Actor"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "materialised from facets.common.created_by"
+    },
+    "DERIVED_FROM": {
+      "tier": 1,
+      "from": [
+        "Artifact"
+      ],
+      "to": [
+        "Artifact"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "provenance of generated or rewritten content"
+    },
+    "DETECTS": {
+      "tier": 1,
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "FailureMode"
+      ],
+      "min": 1,
+      "max": "*",
+      "definition": ""
+    },
+    "EXTENDS": {
+      "tier": 1,
+      "from": [
+        "Policy"
+      ],
+      "to": [
+        "Policy"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "acyclic"
+    },
+    "FINDING_ON": {
+      "tier": 1,
+      "from": [
+        "Finding"
+      ],
+      "to": [
+        "Artifact"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "GOVERNED_BY": {
+      "tier": 1,
+      "from": [
+        "Specification"
+      ],
+      "to": [
+        "Policy"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "HAS_FEATURE": {
+      "tier": 1,
+      "from": [
+        "Suite"
+      ],
+      "to": [
+        "Feature"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "HAS_SCENARIO": {
+      "tier": 1,
+      "from": [
+        "Feature"
+      ],
+      "to": [
+        "Scenario"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "HAS_TYPE": {
+      "tier": 1,
+      "from": [
+        "Artifact"
+      ],
+      "to": [
+        "ArtifactType"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
+    "INCLUDES": {
+      "tier": 1,
+      "from": [
+        "Policy"
+      ],
+      "to": [
+        "Sensor"
+      ],
+      "min": 1,
+      "max": "*",
+      "definition": ""
+    },
+    "OWNED_BY": {
+      "tier": 1,
+      "from": [
+        "Artifact",
+        "FailureMode",
+        "Fixture",
+        "Policy",
+        "Sensor",
+        "Specification",
+        "Suite"
+      ],
+      "to": [
+        "Human"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
+    "OWNER": {
+      "tier": 1,
+      "from": [
+        "Artifact",
+        "FailureMode",
+        "Fixture",
+        "Policy",
+        "Sensor",
+        "Specification",
+        "Suite"
+      ],
+      "to": [
+        "Human"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": "Accountable human, never an agent"
+    },
+    "PAIRS_WITH": {
+      "tier": 1,
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "Sensor"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "symmetric; the two sensors pull in opposite directions"
+    },
+    "PRODUCED": {
+      "tier": 1,
+      "from": [
+        "SensorRun"
+      ],
+      "to": [
+        "Finding"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "RAN_ON": {
+      "tier": 1,
+      "from": [
+        "SensorRun"
+      ],
+      "to": [
+        "Artifact"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "RUN_OF": {
+      "tier": 1,
+      "from": [
+        "SensorRun"
+      ],
+      "to": [
+        "Sensor"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "SUPERSEDES": {
+      "tier": 1,
+      "from": [
+        "Actor",
+        "Artifact",
+        "ArtifactType",
+        "FailureMode",
+        "Feature",
+        "Finding",
+        "Fixture",
+        "Policy",
+        "Scenario",
+        "Sensor",
+        "SensorRun",
+        "Specification",
+        "Suite",
+        "Verdict"
+      ],
+      "to": [
+        "Actor",
+        "Artifact",
+        "ArtifactType",
+        "FailureMode",
+        "Feature",
+        "Finding",
+        "Fixture",
+        "Policy",
+        "Scenario",
+        "Sensor",
+        "SensorRun",
+        "Specification",
+        "Suite",
+        "Verdict"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "materialised from facets.common.supersedes"
+    },
+    "VALIDATED_BY": {
+      "tier": 1,
+      "from": [
+        "Sensor"
+      ],
+      "to": [
+        "Fixture"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "VERDICT_CITES": {
+      "tier": 1,
+      "from": [
+        "Verdict"
+      ],
+      "to": [
+        "Policy"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    },
+    "VERDICT_FOR": {
+      "tier": 1,
+      "from": [
+        "Verdict"
+      ],
+      "to": [
+        "Scenario"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": ""
+    }
+  },
   "invariants": {}
 }
