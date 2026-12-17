@@ -22,8 +22,6 @@
 .kgv-stage { position: relative; border: 1px solid var(--kgv-line); border-radius: 6px; background: #fff; }
 .kgv-svg { display: block; width: 100%; cursor: grab; user-select: none; }
 .kgv-svg.drag { cursor: grabbing; }
-/* the chrome's figure rules (width, min-width, max-width, height: auto, all !important) do not apply to the viewer */
-.kgv-stage.fa-figure-scope .kgv-svg { width: 100% !important; min-width: 0 !important; max-width: 100% !important; }
 .kgv-empty { padding: 3rem 1rem; text-align: center; color: var(--kgv-muted); }
 .kgv-zoom { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
 .kgv-zoom button { border: 1px solid var(--kgv-line); background: #fff; border-radius: 4px; padding: 1px 8px; cursor: pointer; font-size: 13px; }
