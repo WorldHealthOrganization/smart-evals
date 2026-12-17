@@ -2,4 +2,3 @@ site/
 _site/
 review.html
 node_modules/
-.cache/
