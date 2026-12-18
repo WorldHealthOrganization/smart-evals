@@ -41,6 +41,10 @@ v0.8.0 also has 133 associations and 44 invariants; each comes with the classes 
 
 ## Later, as changes of their own
 
+- Opening the black box: the process that produces an artifact, as nodes (steps or components), each with
+  its own schema, tests and artifacts in and out; this also documents how the evaluation applies to an
+  existing process ([proposal 0001](proposals/0001-evaluation-framework.md), section 1).
+
 - The glossary: SKOS terms, each mapped to the schema elements it names; definitions stay in the schema.
 - Adoption tiers, and how a pipeline declares the tier it meets.
 - Alignment with folio-assistant's evaluation model.

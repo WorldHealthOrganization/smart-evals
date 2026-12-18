@@ -29,6 +29,17 @@ Starting from an empty schema puts every element to it. v0.8.0 and the smart-kg 
 **backlog of candidate changes**: a candidate enters the schema only when calibration content needs it.
 What never enters is a finding too.
 
+### What is evaluated: artifacts first, then the process that makes them
+
+The schema starts with the process essentials, the things evaluation acts on: a specification, its
+artifacts and their types, and the humans and agents who act. Evaluation then builds on them. At first an
+artifact is evaluated as a black box: its content and its origin are seen, but not how it was made.
+
+As the work goes on, the box is opened. The process that produces an artifact is described as nodes (steps
+or components). Each node has its own schema, its own tests and the artifacts it takes in and puts out. The
+same schema then documents how the evaluation applies to an existing process, such as the SMART guidelines'
+L1 to L3 pipeline: which nodes are tested, by what, and which are still black boxes.
+
 ## 2. The cycle
 
 Each change is one pull request, on top of the previous one.
