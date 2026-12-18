@@ -1,0 +1,1489 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="/smart-evals/branches/eval-kg/tier-0/assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="/smart-evals/branches/eval-kg/tier-0/assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+    .site-nav > ul.nav-list:first-child > li > a,
+    
+    .site-nav > ul.nav-list:first-child > li > ul > li:not(:nth-child(2)) > a,
+    .site-nav > ul.nav-list:first-child > li > ul > li > ul > li a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:not(:first-child) a,
+    .site-nav li.external a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:first-child > li:nth-child(2) > ul > li:nth-child(2) > a {
+      font-weight: 600;
+      text-decoration: none;
+    }.site-nav > ul.nav-list:first-child > li:nth-child(2) > button svg,
+    .site-nav > ul.nav-list:first-child > li:nth-child(2) > ul > li:nth-child(2) > button svg {
+      transform: rotate(-90deg);
+    }.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(2) > ul.nav-list,
+    .site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(2) > ul.nav-list > li.nav-list-item:nth-child(2) > ul.nav-list {
+      display: block;
+    }
+  </style>
+
+  
+
+  
+    <script src="/smart-evals/branches/eval-kg/tier-0/assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="/smart-evals/branches/eval-kg/tier-0/assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Review the changes | SMART evals</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Review the changes" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed." />
+<meta property="og:description" content="The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed." />
+<meta property="og:site_name" content="SMART evals" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Review the changes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"The evaluation framework for WHO SMART Guidelines work - the eval KG, its glossary, and how changes to it and to the smart-kg layers are reviewed.","headline":"Review the changes","url":"/smart-evals/branches/eval-kg/tier-0/eval-kg/review/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="stylesheet" href="/smart-evals/branches/eval-kg/tier-0/assets/css/kg-view.css">
+<script defer src="/smart-evals/branches/eval-kg/tier-0/assets/js/kg-view.js"></script>
+<script defer src="/smart-evals/branches/eval-kg/tier-0/assets/js/rail.js"></script>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    <header class="side-bar">
+  <div class="site-header">
+    <a href="/smart-evals/branches/eval-kg/tier-0/" class="site-title lh-tight">
+  SMART evals
+
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div>
+
+  <nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-0/" class="nav-list-link">Home</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Eval KG submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/smart-evals/branches/eval-kg/tier-0/eval-kg/" class="nav-list-link">Eval KG</a><ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-0/eval-kg/glossary.html" class="nav-list-link">Glossary</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-0/eval-kg/review/" class="nav-list-link">Review the changes</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Content KG (smart-kg) submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/smart-evals/branches/eval-kg/tier-0/content-kg/" class="nav-list-link">Content KG (smart-kg)</a><ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-0/content-kg/l1.html" class="nav-list-link">L1</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-0/content-kg/l2.html" class="nav-list-link">L2</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-0/content-kg/l2-bpmn.html" class="nav-list-link">L2 BPMN</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-0/content-kg/l2-dmn.html" class="nav-list-link">L2 DMN</a></li><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-0/content-kg/l3.html" class="nav-list-link">L3</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Proposals submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/smart-evals/branches/eval-kg/tier-0/proposals/" class="nav-list-link">Proposals</a><ul class="nav-list"><li class="nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-0/proposals/0001-evaluation-framework.html" class="nav-list-link">Proposal 0001: build the eval KG test-first, with a human deciding each change</a></li></ul></li></ul>
+  
+</nav>
+
+
+<div class="d-md-block d-none site-footer">
+  
+  
+    This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+  
+  </div>
+</header>
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search SMART evals" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search SMART evals</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+    <nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    
+      <li class="aux-nav-list-item">
+        <a href="https://github.com/WorldHealthOrganization/smart-evals" class="site-button"
+          
+          target="_blank" rel="noopener noreferrer"
+          
+        >
+          smart-evals on GitHub
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://worldhealthorganization.github.io/smart-kg/" class="site-button"
+          
+          target="_blank" rel="noopener noreferrer"
+          
+        >
+          smart-kg
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-nav-list">
+    <li class="breadcrumb-nav-list-item"><a href="/smart-evals/branches/eval-kg/tier-0/eval-kg/">Eval KG</a></li>
+    <li class="breadcrumb-nav-list-item"><span>Review the changes</span></li>
+  </ol>
+</nav>
+
+
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <style>
+/* The graph viewer (assets/js/kg-view.js). New is dashed and green, changed amber, removed red. */
+.kg-view {
+  --kgv-ink: #1f2328; --kgv-muted: #59636e; --kgv-line: #d1d9e0; --kgv-soft: #f6f8fa;
+  --kgv-added: #15803d; --kgv-added-bg: #dcfce7; --kgv-changed: #b45309; --kgv-changed-bg: #fef3c7;
+  --kgv-removed: #b91c1c; --kgv-removed-bg: #fee2e2; --kgv-sel: #0969da;
+  margin: 1rem 0 1.5rem; font-size: 14px;
+}
+.kgv-controls { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+.kgv-controls > div { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.kgv-controls label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; white-space: nowrap; }
+.kgv-groups { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding-right: 8px; border-right: 1px solid var(--kgv-line); }
+.kgv-controls input[type=search] { min-width: 18rem; padding: 3px 6px; border: 1px solid var(--kgv-line); border-radius: 4px; }
+.kgv-link { background: none; border: none; color: var(--kgv-sel); cursor: pointer; padding: 0; text-decoration: underline; font-size: 13px; }
+.kgv-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 12px; color: var(--kgv-muted); margin: 6px 0; }
+.kgv-legend i { display: inline-block; width: 22px; height: 12px; border: 1.5px solid var(--kgv-ink); border-radius: 2px; margin-right: 5px; vertical-align: -2px; background: #fff; }
+.kgv-legend i.added { border: 2px dashed var(--kgv-added); background: var(--kgv-added-bg); }
+.kgv-legend i.changed { border-color: var(--kgv-changed); background: var(--kgv-changed-bg); }
+.kgv-legend i.removed { border-color: var(--kgv-removed); background: var(--kgv-removed-bg); }
+.kgv-legend i.ghost { border: 1px dotted var(--kgv-muted); opacity: .6; }
+.kgv-count { margin-left: auto; }
+.kgv-hubs { flex-basis: 100%; font-size: 12px; color: var(--kgv-muted); }
+.kgv-stage { position: relative; border: 1px solid var(--kgv-line); border-radius: 6px; background: #fff; }
+.kgv-svg { display: block; width: 100%; cursor: grab; user-select: none; }
+.kgv-svg.drag { cursor: grabbing; }
+.kgv-empty { padding: 3rem 1rem; text-align: center; color: var(--kgv-muted); }
+.kgv-zoom { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+.kgv-zoom button { border: 1px solid var(--kgv-line); background: #fff; border-radius: 4px; padding: 1px 8px; cursor: pointer; font-size: 13px; }
+.kgv-hint { font-size: 11px; color: var(--kgv-muted); padding: 2px 8px 4px; border-top: 1px solid var(--kgv-line); }
+
+.kgv-box { cursor: pointer; }
+.kgv-box .frame { fill: #fff; stroke: var(--kgv-ink); stroke-width: 1.3; }
+.kgv-box text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--kgv-ink); }
+.kgv-box text.name { font-size: 13px; font-weight: 600; }
+.kgv-box text.sub { font-size: 11px; fill: var(--kgv-muted); }
+.kgv-box line { stroke: var(--kgv-line); }
+.kgv-box.added .frame { stroke: var(--kgv-added); stroke-dasharray: 6 4; stroke-width: 2; fill: var(--kgv-added-bg); }
+.kgv-box.changed .frame, .kgv-box.touched .frame { stroke: var(--kgv-changed); stroke-width: 2; fill: var(--kgv-changed-bg); }
+.kgv-box.removed .frame { stroke: var(--kgv-removed); stroke-width: 2; fill: var(--kgv-removed-bg); }
+.kgv-box.removed text.name { text-decoration: line-through; }
+.kgv-box.ghost { opacity: .55; }
+.kgv-box.ghost .frame { stroke: var(--kgv-muted); stroke-dasharray: 2 3; fill: var(--kgv-soft); }
+.kgv-box.sel .frame { stroke: var(--kgv-sel); stroke-width: 3; }
+.kgv-box tspan.added { fill: var(--kgv-added); font-weight: 600; }
+.kgv-box tspan.changed { fill: var(--kgv-changed); font-weight: 600; }
+.kgv-box tspan.removed { fill: var(--kgv-removed); text-decoration: line-through; }
+
+.kgv-edge { cursor: pointer; }
+.kgv-edge path { fill: none; stroke: #6b7280; stroke-width: 1.3; }
+.kgv-edge text { font: 11px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--kgv-muted); }
+.kgv-edge .lbl { fill: #fff; opacity: .9; }
+.kgv-edge.added path { stroke: var(--kgv-added); stroke-dasharray: 6 4; stroke-width: 2; }
+.kgv-edge.added text { fill: var(--kgv-added); font-weight: 600; }
+.kgv-edge.changed path { stroke: var(--kgv-changed); stroke-width: 2; }
+.kgv-edge.changed text { fill: var(--kgv-changed); }
+.kgv-edge.removed path { stroke: var(--kgv-removed); stroke-width: 2; }
+.kgv-edge.removed text { fill: var(--kgv-removed); text-decoration: line-through; }
+.kgv-edge.ghost path { stroke-dasharray: 2 3; opacity: .6; }
+.kgv-edge:hover path { stroke-width: 2.5; }
+
+.kgv-details { margin-top: 10px; }
+.kgv-details:empty { display: none; }
+.kgv-details { border: 1px solid var(--kgv-line); border-radius: 6px; padding: 10px 14px; background: var(--kgv-soft); }
+.kgv-details h4 { margin: 0 0 2px; }
+.kgv-meta { font-size: 12px; color: var(--kgv-muted); margin-bottom: 6px; }
+.kgv-was { color: var(--kgv-removed); font-size: 13px; }
+.kgv-note { color: var(--kgv-muted); font-size: 13px; }
+.kgv-details table { font-size: 13px; margin: 6px 0; background: #fff; }
+.kgv-badge { font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 3px; white-space: nowrap; }
+.kgv-badge.added { background: var(--kgv-added-bg); color: var(--kgv-added); }
+.kgv-badge.changed, .kgv-badge.touched { background: var(--kgv-changed-bg); color: var(--kgv-changed); }
+.kgv-badge.removed { background: var(--kgv-removed-bg); color: var(--kgv-removed); }
+.kgv-t.added { color: var(--kgv-added); font-weight: 600; }
+.kgv-t.removed { color: var(--kgv-removed); text-decoration: line-through; }
+
+/* the attribute tree inside a box */
+.kgv-row text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--kgv-ink); }
+.kgv-row text.guide { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; fill: #9aa4af; }
+.kgv-row .tog { fill: var(--kgv-muted); }
+.kgv-row .hit { fill: transparent; }
+.kgv-row.toggle { cursor: pointer; }
+.kgv-row.toggle:hover .hit, .kgv-row.toggle:hover .hl { stroke: var(--kgv-sel); stroke-width: 1; }
+.kgv-row .hl { stroke: none; }
+.kgv-row.added .hl { fill: var(--kgv-added-bg); }
+.kgv-row.added text.item { fill: var(--kgv-added); font-weight: 600; }
+.kgv-row.changed .hl { fill: var(--kgv-changed-bg); }
+.kgv-row.changed text.item { fill: var(--kgv-changed); font-weight: 600; }
+.kgv-row.removed .hl { fill: var(--kgv-removed-bg); }
+.kgv-row.removed text.item { fill: var(--kgv-removed); text-decoration: line-through; }
+.kgv-row.tint .hl { fill: var(--kgv-changed-bg); opacity: .6; }
+.kgv-box.added .kgv-row .hit, .kgv-box.removed .kgv-row .hit { fill: transparent; }
+
+/* The review page's styles, all under .review-page, so the page can sit inside the site's layout (just-the-docs,
+   with folio-assistant's look) without touching it. The colours are the theme's: text #5c5962, headings #27262b,
+   links #7253ed, lines #eeebee, soft #f5f6fa; the status colours are the graph viewer's. Typography, tables and the
+   page bar come from the theme in the site; .review-standalone gives a page written on its own (evals.mjs page) the same. */
+.review-page {
+  --ink: #27262b; --text: #5c5962; --muted: #5c5962; --line: #eeebee; --paper: #ffffff; --soft: #f5f6fa; --link: #7253ed;
+  --added: #1a7f37; --added-bg: #dafbe1; --changed: #9a6700; --changed-bg: #fff8c5;
+  --removed: #cf222e; --removed-bg: #ffebe9; --checked: #0969da; --checked-bg: #ddf4ff;
+}
+.review-page #review-top { padding: 0 0 8px; }
+.review-page #review-top h1 { margin: 0 0 4px; }
+.review-page #review-top .sub { color: var(--muted); font-size: 14px; }
+.review-page .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-left: 8px; }
+.review-page .badge.ok { background: var(--added-bg); color: var(--added); }
+.review-page .badge.fail { background: var(--removed-bg); color: var(--removed); }
+.review-page .badge.open { background: var(--changed-bg); color: var(--changed); }
+.review-page #review-tabs { display: flex; gap: 4px; padding: 0 8px; margin: 8px 0 0; border-bottom: 1px solid var(--line); background: var(--soft); border-radius: 4px 4px 0 0; flex-wrap: wrap; }
+.review-page #review-tabs a { padding: 8px 12px; text-decoration: none; color: var(--text); border-bottom: 2px solid transparent; font-size: 14px; }
+.review-page #review-tabs a.on { color: var(--link); border-bottom-color: var(--link); font-weight: 500; }
+.review-page #review-view { padding: 8px 0 48px; }
+.review-page h2 { margin: 20px 0 8px; }
+.review-page p.rv-note { color: var(--muted); font-size: 14px; margin: 4px 0 12px; max-width: 80ch; }
+.review-page table { width: 100%; table-layout: fixed; }
+.review-page th, .review-page td { min-width: 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.review-page td ul { margin: 0; padding-left: 16px; }
+.review-page .op { font-size: 11px; font-weight: 600; padding: 0 5px; border-radius: 3px; margin-right: 4px; }
+.review-page .op.added { background: var(--added-bg); color: var(--added); }
+.review-page .op.changed, .review-page .op.touched { background: var(--changed-bg); color: var(--changed); }
+.review-page .op.removed { background: var(--removed-bg); color: var(--removed); }
+.review-page .controls { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin: 8px 0; font-size: 14px; }
+.review-page .controls label { display: inline-flex; gap: 4px; align-items: center; }
+.review-page .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 6px 0 10px; }
+.review-page .legend span { display: inline-flex; align-items: center; gap: 5px; }
+.review-page .legend i { display: inline-block; width: 22px; height: 12px; border: 2px solid var(--ink); background: var(--paper); }
+.review-page .legend i.added { border: 2px dashed var(--added); background: var(--added-bg); }
+.review-page .legend i.changed { border-color: var(--changed); background: var(--changed-bg); }
+.review-page .legend i.removed { border-color: var(--removed); background: var(--removed-bg); opacity: .7; }
+.review-page .legend i.lost { border: 2px dashed var(--removed); background: var(--removed-bg); }
+.review-page .legend i.checked { border-color: var(--checked); background: var(--checked-bg); }
+.review-page .canvas { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); position: relative; overflow: hidden; }
+.review-page .canvas svg { display: block; width: 100%; height: 70vh; cursor: grab; touch-action: none; }
+.review-page .canvas svg.drag { cursor: grabbing; }
+.review-page .canvas .zoom { position: absolute; right: 8px; top: 8px; display: flex; gap: 4px; }
+.review-page .canvas .zoom button { font-size: 13px; padding: 2px 8px; border: 1px solid var(--line); background: var(--paper); border-radius: 4px; cursor: pointer; }
+.review-page .empty { padding: 32px; text-align: center; color: var(--muted); }
+.review-page .banner { padding: 8px 12px; border-radius: 6px; margin: 8px 0; font-size: 14px; }
+.review-page .banner.lost { background: var(--removed-bg); color: var(--removed); }
+.review-page .banner.info { background: var(--soft); color: var(--muted); }
+.review-page .def-old { color: var(--removed); text-decoration: line-through; }
+.review-page .def-new { color: var(--added); }
+.review-page details summary { cursor: pointer; font-weight: 600; margin: 12px 0 6px; }
+/* diagram */
+.review-page svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: var(--ink); }
+.review-page svg .box rect.frame { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.review-page svg .box rect.head { fill: var(--soft); stroke: none; }
+.review-page svg .box text.name { font-weight: 600; font-size: 13px; }
+.review-page svg .box text.type { fill: var(--muted); }
+.review-page svg .box.added rect.frame { stroke: var(--added); stroke-dasharray: 6 3; stroke-width: 2; fill: var(--added-bg); }
+.review-page svg .box.changed rect.frame, .review-page svg .box.touched rect.frame { stroke: var(--changed); stroke-width: 2; }
+.review-page svg .box.changed rect.head { fill: var(--changed-bg); }
+.review-page svg .box.removed rect.frame { stroke: var(--removed); fill: var(--removed-bg); opacity: .8; }
+.review-page svg .box.removed text { fill: var(--removed); text-decoration: line-through; }
+.review-page svg .box.lost rect.frame { stroke: var(--removed); stroke-dasharray: 6 3; stroke-width: 2; fill: var(--removed-bg); }
+.review-page svg .box.checked rect.frame { stroke: var(--checked); stroke-width: 2.5; }
+.review-page svg .box.checked rect.head { fill: var(--checked-bg); }
+.review-page svg tspan.added, .review-page svg text.added { fill: var(--added); font-weight: 600; }
+.review-page svg tspan.removed, .review-page svg text.removed { fill: var(--removed); text-decoration: line-through; }
+.review-page svg tspan.changed, .review-page svg text.changed { fill: var(--changed); font-weight: 600; }
+.review-page svg tspan.lost, .review-page svg text.lost { fill: var(--removed); text-decoration: line-through; }
+.review-page svg .edge path { fill: none; stroke: var(--muted); stroke-width: 1.3; }
+.review-page svg .edge.added path { stroke: var(--added); stroke-dasharray: 6 3; stroke-width: 2; }
+.review-page svg .edge.removed path, .review-page svg .edge.lost path { stroke: var(--removed); stroke-dasharray: 6 3; stroke-width: 2; }
+.review-page svg .edge.changed path, .review-page svg .edge.touched path { stroke: var(--changed); stroke-width: 2; }
+.review-page svg .edge rect.lbl { fill: var(--paper); opacity: .9; }
+.review-page svg .edge text { font-size: 11px; fill: var(--muted); }
+.review-page svg .edge.added text { fill: var(--added); font-weight: 600; }
+.review-page svg .edge.removed text, .review-page svg .edge.lost text { fill: var(--removed); }
+.review-page svg .edge.changed text, .review-page svg .edge.touched text { fill: var(--changed); font-weight: 600; }
+/* review cards */
+.review-page .card { border: 1px solid var(--line); border-radius: 8px; margin: 18px 0; background: var(--paper); }
+.review-page .card-head { display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+.review-page .card-head .rid { font-weight: 700; }
+.review-page .card-head .rtitle { font-weight: 600; flex: 1; }
+.review-page .card .row { display: grid; grid-template-columns: 130px 1fr; border-top: 1px solid var(--line); }
+.review-page .card .row:first-of-type { border-top: none; }
+.review-page .card .rv-label { padding: 10px 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.review-page .card .body { padding: 10px 14px 10px 0; font-size: 14px; line-height: 1.5; max-width: 110ch; }
+.review-page .card .body ul { margin: 0; padding-left: 18px; }
+.review-page .card ul.items { list-style: none; padding-left: 0; }
+.review-page .card ul.items li { margin: 3px 0; }
+.review-page .card ul.items li.child { margin-left: 22px; }
+.review-page .card .def.missing { color: var(--removed); font-style: italic; }
+.review-page .card .redef { margin: 2px 0 0 0; }
+.review-page .card .rule { color: var(--muted); font-size: 13px; }
+.review-page .card code.el { color: var(--muted); font-size: 11px; margin-left: 4px; }
+.review-page .card .example { margin: 4px 0 12px; }
+.review-page .card .example .ex-title { font-weight: 600; margin-bottom: 4px; }
+.review-page .card .example .canvas svg { height: auto; }
+.review-page .card .example .more { font-size: 13px; margin-top: 2px; }
+.review-page .card .ok { color: var(--added); font-weight: 600; }
+.review-page .card ul.fails li { color: var(--removed); }
+.review-page .card .muted, .review-page .muted { color: var(--muted); }
+.review-page .cards-toc { display: flex; flex-direction: column; gap: 2px; font-size: 14px; margin: 4px 0 8px; background: none; border: none; padding: 0; }
+.review-page .cards-toc a { color: var(--link); text-decoration: none; padding: 0; border: none; }
+
+</style>
+<div class="review-page">
+<div id="review-top"></div>
+<div id="review-tabs"></div>
+<div id="review-view"></div>
+</div>
+<script type="application/json" id="model">{"labels":{"base":"main","head":"eval-kg/tier-0","built":"2026-12-18 07:27 UTC"},"schemaName":"SMART eval KG","version":{"base":"","head":"0.0.1"},"schema":{"classes":[{"name":"Actor","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"Abstract: anyone who can act in the harness, either a Human or an Agent.","attrs":[{"name":"id","type":"string","required":true,"definition":"\"\u003cprefix>:\u003cslug>\", e.g. sensor:definition-quality","status":"added","fields":[],"values":[]},{"name":"status","type":"enum","required":true,"definition":"","status":"added","fields":[],"values":[{"value":"draft","status":"same"},{"value":"proposed","status":"same"},{"value":"accepted","status":"same"},{"value":"deprecated","status":"same"},{"value":"retired","status":"same"}]},{"name":"created_at","type":"date","required":true,"definition":"","status":"added","fields":[],"values":[]},{"name":"name","type":"string","required":true,"definition":"","status":"added","fields":[],"values":[]}]},{"name":"Agent","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"An AI actor with a model lineage, a purpose and an autonomy level.","attrs":[{"name":"model_lineage","type":"string","required":true,"definition":"","status":"added","fields":[],"values":[]},{"name":"model_version","type":"string","required":false,"definition":"","status":"added","fields":[],"values":[]},{"name":"purpose","type":"enum","required":true,"definition":"","status":"added","fields":[],"values":[{"value":"author","status":"same"},{"value":"reviewer","status":"same"}]},{"name":"autonomy","type":"enum","required":true,"definition":"","status":"added","fields":[],"values":[{"value":"suggest","status":"same"},{"value":"act-with-approval","status":"same"},{"value":"act-in-scope","status":"same"}]}]},{"name":"Artifact","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported).","attrs":[{"name":"id","type":"string","required":true,"definition":"\"\u003cprefix>:\u003cslug>\", e.g. sensor:definition-quality","status":"added","fields":[],"values":[]},{"name":"status","type":"enum","required":true,"definition":"","status":"added","fields":[],"values":[{"value":"draft","status":"same"},{"value":"proposed","status":"same"},{"value":"accepted","status":"same"},{"value":"deprecated","status":"same"},{"value":"retired","status":"same"}]},{"name":"created_at","type":"date","required":true,"definition":"","status":"added","fields":[],"values":[]},{"name":"path","type":"string","required":true,"definition":"","status":"added","fields":[],"values":[]},{"name":"content_hash","type":"string","required":true,"definition":"","status":"added","fields":[],"values":[]},{"name":"origin","type":"enum","required":true,"definition":"","status":"added","fields":[],"values":[{"value":"human-authored","status":"same"},{"value":"agent-authored","status":"same"},{"value":"generated","status":"same"},{"value":"imported","status":"same"}]}]},{"name":"ArtifactType","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to.","attrs":[{"name":"id","type":"string","required":true,"definition":"\"\u003cprefix>:\u003cslug>\", e.g. sensor:definition-quality","status":"added","fields":[],"values":[]},{"name":"status","type":"enum","required":true,"definition":"","status":"added","fields":[],"values":[{"value":"draft","status":"same"},{"value":"proposed","status":"same"},{"value":"accepted","status":"same"},{"value":"deprecated","status":"same"},{"value":"retired","status":"same"}]},{"name":"created_at","type":"date","required":true,"definition":"","status":"added","fields":[],"values":[]},{"name":"version","type":"string","required":true,"definition":"","status":"added","fields":[],"values":[]},{"name":"released_at","type":"date","required":false,"definition":"","status":"added","fields":[],"values":[]},{"name":"name","type":"string","required":true,"definition":"StructureDefinition, ValueSet, Example, NarrativePage, ...","status":"added","fields":[],"values":[]},{"name":"format","type":"string","required":false,"definition":"","status":"added","fields":[],"values":[]},{"name":"schema_ref","type":"uri","required":false,"definition":"","status":"added","fields":[],"values":[]}]},{"name":"Human","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"A person with accountability. Owners, approvers and custodians are always humans.","attrs":[{"name":"org","type":"string","required":false,"definition":"","status":"added","fields":[],"values":[]}]},{"name":"Specification","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to.","attrs":[{"name":"id","type":"string","required":true,"definition":"\"\u003cprefix>:\u003cslug>\", e.g. sensor:definition-quality","status":"added","fields":[],"values":[]},{"name":"status","type":"enum","required":true,"definition":"","status":"added","fields":[],"values":[{"value":"draft","status":"same"},{"value":"proposed","status":"same"},{"value":"accepted","status":"same"},{"value":"deprecated","status":"same"},{"value":"retired","status":"same"}]},{"name":"created_at","type":"date","required":true,"definition":"","status":"added","fields":[],"values":[]},{"name":"title","type":"string","required":true,"definition":"","status":"added","fields":[],"values":[]},{"name":"kind","type":"enum","required":true,"definition":"","status":"added","fields":[],"values":[{"value":"fhir-ig","status":"same"},{"value":"smart-guideline","status":"same"},{"value":"architecture-model","status":"same"},{"value":"other","status":"same"}]},{"name":"repository","type":"uri","required":false,"definition":"","status":"added","fields":[],"values":[]},{"name":"release_stream","type":"string","required":false,"definition":"","status":"added","fields":[],"values":[]}]}],"links":[{"name":"CONTAINS","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"","min":1,"max":"*","from":[{"cls":"Specification","status":"same"}],"to":[{"cls":"Artifact","status":"same"}]},{"name":"CREATED_BY","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"materialised from facets.common.created_by","min":0,"max":"*","from":[{"cls":"Actor","status":"same"},{"cls":"Artifact","status":"same"},{"cls":"ArtifactType","status":"same"},{"cls":"Specification","status":"same"}],"to":[{"cls":"Actor","status":"same"}]},{"name":"DERIVED_FROM","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"provenance of generated or rewritten content","min":0,"max":"*","from":[{"cls":"Artifact","status":"same"}],"to":[{"cls":"Artifact","status":"same"}]},{"name":"HAS_TYPE","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"","min":1,"max":1,"from":[{"cls":"Artifact","status":"same"}],"to":[{"cls":"ArtifactType","status":"same"}]},{"name":"OWNED_BY","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"","min":1,"max":1,"from":[{"cls":"Artifact","status":"same"},{"cls":"Specification","status":"same"}],"to":[{"cls":"Human","status":"same"}]},{"name":"OWNER","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"Accountable human, never an agent","min":1,"max":1,"from":[{"cls":"Artifact","status":"same"},{"cls":"Specification","status":"same"}],"to":[{"cls":"Human","status":"same"}]},{"name":"SUPERSEDES","inBase":false,"inHead":true,"status":"added","fields":[],"definition":"materialised from facets.common.supersedes","min":0,"max":"*","from":[{"cls":"Actor","status":"same"},{"cls":"Artifact","status":"same"},{"cls":"ArtifactType","status":"same"},{"cls":"Specification","status":"same"}],"to":[{"cls":"Actor","status":"same"},{"cls":"Artifact","status":"same"},{"cls":"ArtifactType","status":"same"},{"cls":"Specification","status":"same"}]}],"invariants":[]},"graph":{"title":"SMART eval KG","labels":{"base":"main","head":"eval-kg/tier-0"},"version":{"base":"","head":"0.0.1"},"groupNoun":"tier","groups":[{"id":"tier-0","label":"Tier 0","definition":""}],"nodes":[{"id":"Actor","label":"Actor","group":"tier-0","kind":"","status":"added","definition":"Abstract: anyone who can act in the harness, either a Human or an Agent.","note":"","attrs":[{"name":"id","type":"string","required":true,"definition":"\"\u003cprefix>:\u003cslug>\", e.g. sensor:definition-quality","status":"added","values":[]},{"name":"status","type":"enum","required":true,"definition":"","status":"added","values":[{"value":"draft","status":"same"},{"value":"proposed","status":"same"},{"value":"accepted","status":"same"},{"value":"deprecated","status":"same"},{"value":"retired","status":"same"}]},{"name":"created_at","type":"date","required":true,"definition":"","status":"added","values":[]},{"name":"name","type":"string","required":true,"definition":"","status":"added","values":[]}]},{"id":"Agent","label":"Agent","group":"tier-0","kind":"","status":"added","definition":"An AI actor with a model lineage, a purpose and an autonomy level.","note":"","attrs":[{"name":"model_lineage","type":"string","required":true,"definition":"","status":"added","values":[]},{"name":"model_version","type":"string","required":false,"definition":"","status":"added","values":[]},{"name":"purpose","type":"enum","required":true,"definition":"","status":"added","values":[{"value":"author","status":"same"},{"value":"reviewer","status":"same"}]},{"name":"autonomy","type":"enum","required":true,"definition":"","status":"added","values":[{"value":"suggest","status":"same"},{"value":"act-with-approval","status":"same"},{"value":"act-in-scope","status":"same"}]}]},{"id":"Artifact","label":"Artifact","group":"tier-0","kind":"","status":"added","definition":"One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported).","note":"","attrs":[{"name":"id","type":"string","required":true,"definition":"\"\u003cprefix>:\u003cslug>\", e.g. sensor:definition-quality","status":"added","values":[]},{"name":"status","type":"enum","required":true,"definition":"","status":"added","values":[{"value":"draft","status":"same"},{"value":"proposed","status":"same"},{"value":"accepted","status":"same"},{"value":"deprecated","status":"same"},{"value":"retired","status":"same"}]},{"name":"created_at","type":"date","required":true,"definition":"","status":"added","values":[]},{"name":"path","type":"string","required":true,"definition":"","status":"added","values":[]},{"name":"content_hash","type":"string","required":true,"definition":"","status":"added","values":[]},{"name":"origin","type":"enum","required":true,"definition":"","status":"added","values":[{"value":"human-authored","status":"same"},{"value":"agent-authored","status":"same"},{"value":"generated","status":"same"},{"value":"imported","status":"same"}]}]},{"id":"ArtifactType","label":"ArtifactType","group":"tier-0","kind":"","status":"added","definition":"A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to.","note":"","attrs":[{"name":"id","type":"string","required":true,"definition":"\"\u003cprefix>:\u003cslug>\", e.g. sensor:definition-quality","status":"added","values":[]},{"name":"status","type":"enum","required":true,"definition":"","status":"added","values":[{"value":"draft","status":"same"},{"value":"proposed","status":"same"},{"value":"accepted","status":"same"},{"value":"deprecated","status":"same"},{"value":"retired","status":"same"}]},{"name":"created_at","type":"date","required":true,"definition":"","status":"added","values":[]},{"name":"version","type":"string","required":true,"definition":"","status":"added","values":[]},{"name":"released_at","type":"date","required":false,"definition":"","status":"added","values":[]},{"name":"name","type":"string","required":true,"definition":"StructureDefinition, ValueSet, Example, NarrativePage, ...","status":"added","values":[]},{"name":"format","type":"string","required":false,"definition":"","status":"added","values":[]},{"name":"schema_ref","type":"uri","required":false,"definition":"","status":"added","values":[]}]},{"id":"Human","label":"Human","group":"tier-0","kind":"","status":"added","definition":"A person with accountability. Owners, approvers and custodians are always humans.","note":"","attrs":[{"name":"org","type":"string","required":false,"definition":"","status":"added","values":[]}]},{"id":"Specification","label":"Specification","group":"tier-0","kind":"","status":"added","definition":"A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to.","note":"","attrs":[{"name":"id","type":"string","required":true,"definition":"\"\u003cprefix>:\u003cslug>\", e.g. sensor:definition-quality","status":"added","values":[]},{"name":"status","type":"enum","required":true,"definition":"","status":"added","values":[{"value":"draft","status":"same"},{"value":"proposed","status":"same"},{"value":"accepted","status":"same"},{"value":"deprecated","status":"same"},{"value":"retired","status":"same"}]},{"name":"created_at","type":"date","required":true,"definition":"","status":"added","values":[]},{"name":"title","type":"string","required":true,"definition":"","status":"added","values":[]},{"name":"kind","type":"enum","required":true,"definition":"","status":"added","values":[{"value":"fhir-ig","status":"same"},{"value":"smart-guideline","status":"same"},{"value":"architecture-model","status":"same"},{"value":"other","status":"same"}]},{"name":"repository","type":"uri","required":false,"definition":"","status":"added","values":[]},{"name":"release_stream","type":"string","required":false,"definition":"","status":"added","values":[]}]}],"edges":[{"link":"CONTAINS","from":"Specification","to":"Artifact","label":"CONTAINS","group":"tier-0","status":"added","linkStatus":"added","fan":1,"definition":"","min":1,"max":"*"},{"link":"CREATED_BY","from":"Actor","to":"Actor","label":"CREATED_BY","group":"tier-0","status":"added","linkStatus":"added","fan":4,"definition":"materialised from facets.common.created_by","min":0,"max":"*"},{"link":"CREATED_BY","from":"Artifact","to":"Actor","label":"CREATED_BY","group":"tier-0","status":"added","linkStatus":"added","fan":4,"definition":"materialised from facets.common.created_by","min":0,"max":"*"},{"link":"CREATED_BY","from":"ArtifactType","to":"Actor","label":"CREATED_BY","group":"tier-0","status":"added","linkStatus":"added","fan":4,"definition":"materialised from facets.common.created_by","min":0,"max":"*"},{"link":"CREATED_BY","from":"Specification","to":"Actor","label":"CREATED_BY","group":"tier-0","status":"added","linkStatus":"added","fan":4,"definition":"materialised from facets.common.created_by","min":0,"max":"*"},{"link":"DERIVED_FROM","from":"Artifact","to":"Artifact","label":"DERIVED_FROM","group":"tier-0","status":"added","linkStatus":"added","fan":1,"definition":"provenance of generated or rewritten content","min":0,"max":"*"},{"link":"HAS_TYPE","from":"Artifact","to":"ArtifactType","label":"HAS_TYPE","group":"tier-0","status":"added","linkStatus":"added","fan":1,"definition":"","min":1,"max":1},{"link":"OWNED_BY","from":"Artifact","to":"Human","label":"OWNED_BY","group":"tier-0","status":"added","linkStatus":"added","fan":2,"definition":"","min":1,"max":1},{"link":"OWNED_BY","from":"Specification","to":"Human","label":"OWNED_BY","group":"tier-0","status":"added","linkStatus":"added","fan":2,"definition":"","min":1,"max":1},{"link":"OWNER","from":"Artifact","to":"Human","label":"OWNER","group":"tier-0","status":"added","linkStatus":"added","fan":2,"definition":"Accountable human, never an agent","min":1,"max":1},{"link":"OWNER","from":"Specification","to":"Human","label":"OWNER","group":"tier-0","status":"added","linkStatus":"added","fan":2,"definition":"Accountable human, never an agent","min":1,"max":1},{"link":"SUPERSEDES","from":"Actor","to":"Actor","label":"SUPERSEDES","group":"tier-0","status":"added","linkStatus":"added","fan":4,"definition":"materialised from facets.common.supersedes","min":0,"max":"*"},{"link":"SUPERSEDES","from":"Artifact","to":"Artifact","label":"SUPERSEDES","group":"tier-0","status":"added","linkStatus":"added","fan":4,"definition":"materialised from facets.common.supersedes","min":0,"max":"*"},{"link":"SUPERSEDES","from":"ArtifactType","to":"ArtifactType","label":"SUPERSEDES","group":"tier-0","status":"added","linkStatus":"added","fan":4,"definition":"materialised from facets.common.supersedes","min":0,"max":"*"},{"link":"SUPERSEDES","from":"Specification","to":"Specification","label":"SUPERSEDES","group":"tier-0","status":"added","linkStatus":"added","fan":4,"definition":"materialised from facets.common.supersedes","min":0,"max":"*"}],"summary":{"classes":6,"links":7,"added":13,"changed":0,"removed":0}},"changes":[{"element":"class:Actor","op":"added","record":"E-0001"},{"element":"attr:Actor.created_at","op":"added","parent":"class:Actor","record":"E-0001"},{"element":"attr:Actor.id","op":"added","parent":"class:Actor","record":"E-0001"},{"element":"attr:Actor.name","op":"added","parent":"class:Actor","record":"E-0001"},{"element":"attr:Actor.status","op":"added","parent":"class:Actor","record":"E-0001"},{"element":"class:Agent","op":"added","record":"E-0001"},{"element":"attr:Agent.autonomy","op":"added","parent":"class:Agent","record":"E-0001"},{"element":"attr:Agent.model_lineage","op":"added","parent":"class:Agent","record":"E-0001"},{"element":"attr:Agent.model_version","op":"added","parent":"class:Agent","record":"E-0001"},{"element":"attr:Agent.purpose","op":"added","parent":"class:Agent","record":"E-0001"},{"element":"class:Artifact","op":"added","record":"E-0001"},{"element":"attr:Artifact.content_hash","op":"added","parent":"class:Artifact","record":"E-0001"},{"element":"attr:Artifact.created_at","op":"added","parent":"class:Artifact","record":"E-0001"},{"element":"attr:Artifact.id","op":"added","parent":"class:Artifact","record":"E-0001"},{"element":"attr:Artifact.origin","op":"added","parent":"class:Artifact","record":"E-0001"},{"element":"attr:Artifact.path","op":"added","parent":"class:Artifact","record":"E-0001"},{"element":"attr:Artifact.status","op":"added","parent":"class:Artifact","record":"E-0001"},{"element":"class:ArtifactType","op":"added","record":"E-0001"},{"element":"attr:ArtifactType.created_at","op":"added","parent":"class:ArtifactType","record":"E-0001"},{"element":"attr:ArtifactType.format","op":"added","parent":"class:ArtifactType","record":"E-0001"},{"element":"attr:ArtifactType.id","op":"added","parent":"class:ArtifactType","record":"E-0001"},{"element":"attr:ArtifactType.name","op":"added","parent":"class:ArtifactType","record":"E-0001"},{"element":"attr:ArtifactType.released_at","op":"added","parent":"class:ArtifactType","record":"E-0001"},{"element":"attr:ArtifactType.schema_ref","op":"added","parent":"class:ArtifactType","record":"E-0001"},{"element":"attr:ArtifactType.status","op":"added","parent":"class:ArtifactType","record":"E-0001"},{"element":"attr:ArtifactType.version","op":"added","parent":"class:ArtifactType","record":"E-0001"},{"element":"class:Human","op":"added","record":"E-0001"},{"element":"attr:Human.org","op":"added","parent":"class:Human","record":"E-0001"},{"element":"class:Specification","op":"added","record":"E-0001"},{"element":"attr:Specification.created_at","op":"added","parent":"class:Specification","record":"E-0001"},{"element":"attr:Specification.id","op":"added","parent":"class:Specification","record":"E-0001"},{"element":"attr:Specification.kind","op":"added","parent":"class:Specification","record":"E-0001"},{"element":"attr:Specification.release_stream","op":"added","parent":"class:Specification","record":"E-0001"},{"element":"attr:Specification.repository","op":"added","parent":"class:Specification","record":"E-0001"},{"element":"attr:Specification.status","op":"added","parent":"class:Specification","record":"E-0001"},{"element":"attr:Specification.title","op":"added","parent":"class:Specification","record":"E-0001"},{"element":"link:CONTAINS","op":"added","record":"E-0001"},{"element":"link:CREATED_BY","op":"added","record":"E-0001"},{"element":"link:DERIVED_FROM","op":"added","record":"E-0001"},{"element":"link:HAS_TYPE","op":"added","record":"E-0001"},{"element":"link:OWNED_BY","op":"added","record":"E-0001"},{"element":"link:OWNER","op":"added","record":"E-0001"},{"element":"link:SUPERSEDES","op":"added","record":"E-0001"}],"records":[{"id":"E-0001","title":"Tier 0: Process essentials","elements":["class:Actor","class:Agent","class:Artifact","class:ArtifactType","class:Human","class:Specification","link:CONTAINS","link:CREATED_BY","link:DERIVED_FROM","link:HAS_TYPE","link:OWNED_BY","link:OWNER","link:SUPERSEDES"],"why":"Evaluation acts on the artifacts of a specification and records who acted: a specification, its artifacts and their types, and the humans and agents who author, review and own them. These are what evaluation is applied to, not evaluation itself, so they come first and on their own: what evaluation adds (tier 1, E-0002) is then seen apart from the process it is applied to. An artifact is a black box here: its type, content hash, origin and who created and owns it are known, not how it was made. Opening it into the process that makes it, as nodes with their own schema, tests and artifacts, is a later change (backlog). Taken from the process classes of tier 1 of the harness KG schema v0.8.0 (smart-kg, harness-extract/sources/harness-kg-schema.yml), with only what the process needs: the agents' budgets of gate attempts and tokens, the protection, exposure and review date of artifacts and specifications, and the agent purposes test-proposer, judge and triage come with evaluation, in tier 1. Carried over with these limits: the rules (invariants) of v0.8.0 are not carried: they are Cypher-like statements, and the format has one kind of rule so far (44 rules in all, to be brought in as rule kinds are added and tested); SUPERSEDES may join any two of its classes, not only two of the same type; datetime is a date, semver a string, json a text; 25 attributes and 3 links have no definition in v0.8.0; the checks list each one.","without":{},"alternatives":["Keep the process classes in tier 1 with the evaluation classes, as v0.8.0 does.","Define the process concepts outside the eval KG (in smart-kg's process layer, or folio-assistant's model) and only point to them from it.","Keep bare stand-ins only (an artifact and an actor with an id) and add detail when a gold record needs it."],"source":"harness-kg-schema.yml v0.8.0, tier 1, split by script into the process essentials (this record) and the eval core (E-0002); drafted by Claude, not reviewed","decision":null,"without_text":"Evaluation has nothing to point at: no specification or artifact for a sensor to run on or a finding to be on, and no human or agent to create, own or answer for anything.","open":true,"earlier":false,"items":[{"element":"class:Actor","op":"added","kind":"class","fields":[],"definition":"Abstract: anyone who can act in the harness, either a Human or an Agent.","name":"Actor"},{"element":"attr:Actor.created_at","op":"added","kind":"attr","fields":[],"parent":"class:Actor","definition":"","cls":"Actor","name":"created_at","type":"date","required":true,"values":[]},{"element":"attr:Actor.id","op":"added","kind":"attr","fields":[],"parent":"class:Actor","definition":"\"\u003cprefix>:\u003cslug>\", e.g. sensor:definition-quality","cls":"Actor","name":"id","type":"string","required":true,"values":[]},{"element":"attr:Actor.name","op":"added","kind":"attr","fields":[],"parent":"class:Actor","definition":"","cls":"Actor","name":"name","type":"string","required":true,"values":[]},{"element":"attr:Actor.status","op":"added","kind":"attr","fields":[],"parent":"class:Actor","definition":"","cls":"Actor","name":"status","type":"enum","required":true,"values":["draft","proposed","accepted","deprecated","retired"]},{"element":"class:Agent","op":"added","kind":"class","fields":[],"definition":"An AI actor with a model lineage, a purpose and an autonomy level.","name":"Agent"},{"element":"attr:Agent.autonomy","op":"added","kind":"attr","fields":[],"parent":"class:Agent","definition":"","cls":"Agent","name":"autonomy","type":"enum","required":true,"values":["suggest","act-with-approval","act-in-scope"]},{"element":"attr:Agent.model_lineage","op":"added","kind":"attr","fields":[],"parent":"class:Agent","definition":"","cls":"Agent","name":"model_lineage","type":"string","required":true,"values":[]},{"element":"attr:Agent.model_version","op":"added","kind":"attr","fields":[],"parent":"class:Agent","definition":"","cls":"Agent","name":"model_version","type":"string","required":false,"values":[]},{"element":"attr:Agent.purpose","op":"added","kind":"attr","fields":[],"parent":"class:Agent","definition":"","cls":"Agent","name":"purpose","type":"enum","required":true,"values":["author","reviewer"]},{"element":"class:Artifact","op":"added","kind":"class","fields":[],"definition":"One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported).","name":"Artifact"},{"element":"attr:Artifact.content_hash","op":"added","kind":"attr","fields":[],"parent":"class:Artifact","definition":"","cls":"Artifact","name":"content_hash","type":"string","required":true,"values":[]},{"element":"attr:Artifact.created_at","op":"added","kind":"attr","fields":[],"parent":"class:Artifact","definition":"","cls":"Artifact","name":"created_at","type":"date","required":true,"values":[]},{"element":"attr:Artifact.id","op":"added","kind":"attr","fields":[],"parent":"class:Artifact","definition":"\"\u003cprefix>:\u003cslug>\", e.g. sensor:definition-quality","cls":"Artifact","name":"id","type":"string","required":true,"values":[]},{"element":"attr:Artifact.origin","op":"added","kind":"attr","fields":[],"parent":"class:Artifact","definition":"","cls":"Artifact","name":"origin","type":"enum","required":true,"values":["human-authored","agent-authored","generated","imported"]},{"element":"attr:Artifact.path","op":"added","kind":"attr","fields":[],"parent":"class:Artifact","definition":"","cls":"Artifact","name":"path","type":"string","required":true,"values":[]},{"element":"attr:Artifact.status","op":"added","kind":"attr","fields":[],"parent":"class:Artifact","definition":"","cls":"Artifact","name":"status","type":"enum","required":true,"values":["draft","proposed","accepted","deprecated","retired"]},{"element":"class:ArtifactType","op":"added","kind":"class","fields":[],"definition":"A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to.","name":"ArtifactType"},{"element":"attr:ArtifactType.created_at","op":"added","kind":"attr","fields":[],"parent":"class:ArtifactType","definition":"","cls":"ArtifactType","name":"created_at","type":"date","required":true,"values":[]},{"element":"attr:ArtifactType.format","op":"added","kind":"attr","fields":[],"parent":"class:ArtifactType","definition":"","cls":"ArtifactType","name":"format","type":"string","required":false,"values":[]},{"element":"attr:ArtifactType.id","op":"added","kind":"attr","fields":[],"parent":"class:ArtifactType","definition":"\"\u003cprefix>:\u003cslug>\", e.g. sensor:definition-quality","cls":"ArtifactType","name":"id","type":"string","required":true,"values":[]},{"element":"attr:ArtifactType.name","op":"added","kind":"attr","fields":[],"parent":"class:ArtifactType","definition":"StructureDefinition, ValueSet, Example, NarrativePage, ...","cls":"ArtifactType","name":"name","type":"string","required":true,"values":[]},{"element":"attr:ArtifactType.released_at","op":"added","kind":"attr","fields":[],"parent":"class:ArtifactType","definition":"","cls":"ArtifactType","name":"released_at","type":"date","required":false,"values":[]},{"element":"attr:ArtifactType.schema_ref","op":"added","kind":"attr","fields":[],"parent":"class:ArtifactType","definition":"","cls":"ArtifactType","name":"schema_ref","type":"uri","required":false,"values":[]},{"element":"attr:ArtifactType.status","op":"added","kind":"attr","fields":[],"parent":"class:ArtifactType","definition":"","cls":"ArtifactType","name":"status","type":"enum","required":true,"values":["draft","proposed","accepted","deprecated","retired"]},{"element":"attr:ArtifactType.version","op":"added","kind":"attr","fields":[],"parent":"class:ArtifactType","definition":"","cls":"ArtifactType","name":"version","type":"string","required":true,"values":[]},{"element":"class:Human","op":"added","kind":"class","fields":[],"definition":"A person with accountability. Owners, approvers and custodians are always humans.","name":"Human"},{"element":"attr:Human.org","op":"added","kind":"attr","fields":[],"parent":"class:Human","definition":"","cls":"Human","name":"org","type":"string","required":false,"values":[]},{"element":"class:Specification","op":"added","kind":"class","fields":[],"definition":"A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to.","name":"Specification"},{"element":"attr:Specification.created_at","op":"added","kind":"attr","fields":[],"parent":"class:Specification","definition":"","cls":"Specification","name":"created_at","type":"date","required":true,"values":[]},{"element":"attr:Specification.id","op":"added","kind":"attr","fields":[],"parent":"class:Specification","definition":"\"\u003cprefix>:\u003cslug>\", e.g. sensor:definition-quality","cls":"Specification","name":"id","type":"string","required":true,"values":[]},{"element":"attr:Specification.kind","op":"added","kind":"attr","fields":[],"parent":"class:Specification","definition":"","cls":"Specification","name":"kind","type":"enum","required":true,"values":["fhir-ig","smart-guideline","architecture-model","other"]},{"element":"attr:Specification.release_stream","op":"added","kind":"attr","fields":[],"parent":"class:Specification","definition":"","cls":"Specification","name":"release_stream","type":"string","required":false,"values":[]},{"element":"attr:Specification.repository","op":"added","kind":"attr","fields":[],"parent":"class:Specification","definition":"","cls":"Specification","name":"repository","type":"uri","required":false,"values":[]},{"element":"attr:Specification.status","op":"added","kind":"attr","fields":[],"parent":"class:Specification","definition":"","cls":"Specification","name":"status","type":"enum","required":true,"values":["draft","proposed","accepted","deprecated","retired"]},{"element":"attr:Specification.title","op":"added","kind":"attr","fields":[],"parent":"class:Specification","definition":"","cls":"Specification","name":"title","type":"string","required":true,"values":[]},{"element":"link:CONTAINS","op":"added","kind":"link","fields":[],"definition":"","name":"CONTAINS","from":["Specification"],"to":["Artifact"],"min":1,"max":"*"},{"element":"link:CREATED_BY","op":"added","kind":"link","fields":[],"definition":"materialised from facets.common.created_by","name":"CREATED_BY","from":["Actor","Artifact","ArtifactType","Specification"],"to":["Actor"],"min":0,"max":"*"},{"element":"link:DERIVED_FROM","op":"added","kind":"link","fields":[],"definition":"provenance of generated or rewritten content","name":"DERIVED_FROM","from":["Artifact"],"to":["Artifact"],"min":0,"max":"*"},{"element":"link:HAS_TYPE","op":"added","kind":"link","fields":[],"definition":"","name":"HAS_TYPE","from":["Artifact"],"to":["ArtifactType"],"min":1,"max":1},{"element":"link:OWNED_BY","op":"added","kind":"link","fields":[],"definition":"","name":"OWNED_BY","from":["Artifact","Specification"],"to":["Human"],"min":1,"max":1},{"element":"link:OWNER","op":"added","kind":"link","fields":[],"definition":"Accountable human, never an agent","name":"OWNER","from":["Artifact","Specification"],"to":["Human"],"min":1,"max":1},{"element":"link:SUPERSEDES","op":"added","kind":"link","fields":[],"definition":"materialised from facets.common.supersedes","name":"SUPERSEDES","from":["Actor","Artifact","ArtifactType","Specification"],"to":["Actor","Artifact","ArtifactType","Specification"],"min":0,"max":"*"}],"examples":{},"failures":[{"rule":"schema:definition:attr:Actor.status","at":"attr:Actor.status","message":"attr:Actor.status has no definition","where":"schema"},{"rule":"schema:definition:attr:Actor.created_at","at":"attr:Actor.created_at","message":"attr:Actor.created_at has no definition","where":"schema"},{"rule":"schema:definition:attr:Actor.name","at":"attr:Actor.name","message":"attr:Actor.name has no definition","where":"schema"},{"rule":"schema:definition:attr:Human.org","at":"attr:Human.org","message":"attr:Human.org has no definition","where":"schema"},{"rule":"schema:definition:attr:Agent.model_lineage","at":"attr:Agent.model_lineage","message":"attr:Agent.model_lineage has no definition","where":"schema"},{"rule":"schema:definition:attr:Agent.model_version","at":"attr:Agent.model_version","message":"attr:Agent.model_version has no definition","where":"schema"},{"rule":"schema:definition:attr:Agent.purpose","at":"attr:Agent.purpose","message":"attr:Agent.purpose has no definition","where":"schema"},{"rule":"schema:definition:attr:Agent.autonomy","at":"attr:Agent.autonomy","message":"attr:Agent.autonomy has no definition","where":"schema"},{"rule":"schema:definition:attr:Specification.status","at":"attr:Specification.status","message":"attr:Specification.status has no definition","where":"schema"},{"rule":"schema:definition:attr:Specification.created_at","at":"attr:Specification.created_at","message":"attr:Specification.created_at has no definition","where":"schema"},{"rule":"schema:definition:attr:Specification.title","at":"attr:Specification.title","message":"attr:Specification.title has no definition","where":"schema"},{"rule":"schema:definition:attr:Specification.kind","at":"attr:Specification.kind","message":"attr:Specification.kind has no definition","where":"schema"},{"rule":"schema:definition:attr:Specification.repository","at":"attr:Specification.repository","message":"attr:Specification.repository has no definition","where":"schema"},{"rule":"schema:definition:attr:Specification.release_stream","at":"attr:Specification.release_stream","message":"attr:Specification.release_stream has no definition","where":"schema"},{"rule":"schema:definition:attr:Artifact.status","at":"attr:Artifact.status","message":"attr:Artifact.status has no definition","where":"schema"},{"rule":"schema:definition:attr:Artifact.created_at","at":"attr:Artifact.created_at","message":"attr:Artifact.created_at has no definition","where":"schema"},{"rule":"schema:definition:attr:Artifact.path","at":"attr:Artifact.path","message":"attr:Artifact.path has no definition","where":"schema"},{"rule":"schema:definition:attr:Artifact.content_hash","at":"attr:Artifact.content_hash","message":"attr:Artifact.content_hash has no definition","where":"schema"},{"rule":"schema:definition:attr:Artifact.origin","at":"attr:Artifact.origin","message":"attr:Artifact.origin has no definition","where":"schema"},{"rule":"schema:definition:attr:ArtifactType.status","at":"attr:ArtifactType.status","message":"attr:ArtifactType.status has no definition","where":"schema"},{"rule":"schema:definition:attr:ArtifactType.created_at","at":"attr:ArtifactType.created_at","message":"attr:ArtifactType.created_at has no definition","where":"schema"},{"rule":"schema:definition:attr:ArtifactType.version","at":"attr:ArtifactType.version","message":"attr:ArtifactType.version has no definition","where":"schema"},{"rule":"schema:definition:attr:ArtifactType.released_at","at":"attr:ArtifactType.released_at","message":"attr:ArtifactType.released_at has no definition","where":"schema"},{"rule":"schema:definition:attr:ArtifactType.format","at":"attr:ArtifactType.format","message":"attr:ArtifactType.format has no definition","where":"schema"},{"rule":"schema:definition:attr:ArtifactType.schema_ref","at":"attr:ArtifactType.schema_ref","message":"attr:ArtifactType.schema_ref has no definition","where":"schema"},{"rule":"schema:definition:link:CONTAINS","at":"link:CONTAINS","message":"link:CONTAINS has no definition","where":"schema"},{"rule":"schema:definition:link:HAS_TYPE","at":"link:HAS_TYPE","message":"link:HAS_TYPE has no definition","where":"schema"},{"rule":"schema:definition:link:OWNED_BY","at":"link:OWNED_BY","message":"link:OWNED_BY has no definition","where":"schema"},{"rule":"unshown:class:Actor","at":"class:Actor","message":"no gold record uses class:Actor","where":"changes"},{"rule":"unshown:attr:Actor.created_at","at":"attr:Actor.created_at","message":"no gold record uses attr:Actor.created_at","where":"changes"},{"rule":"unshown:attr:Actor.id","at":"attr:Actor.id","message":"no gold record uses attr:Actor.id","where":"changes"},{"rule":"unshown:attr:Actor.name","at":"attr:Actor.name","message":"no gold record uses attr:Actor.name","where":"changes"},{"rule":"unshown:attr:Actor.status","at":"attr:Actor.status","message":"no gold record uses attr:Actor.status","where":"changes"},{"rule":"unshown:class:Agent","at":"class:Agent","message":"no gold record uses class:Agent","where":"changes"},{"rule":"unshown:attr:Agent.autonomy","at":"attr:Agent.autonomy","message":"no gold record uses attr:Agent.autonomy","where":"changes"},{"rule":"unshown:attr:Agent.model_lineage","at":"attr:Agent.model_lineage","message":"no gold record uses attr:Agent.model_lineage","where":"changes"},{"rule":"unshown:attr:Agent.model_version","at":"attr:Agent.model_version","message":"no gold record uses attr:Agent.model_version","where":"changes"},{"rule":"unshown:attr:Agent.purpose","at":"attr:Agent.purpose","message":"no gold record uses attr:Agent.purpose","where":"changes"},{"rule":"unshown:class:Artifact","at":"class:Artifact","message":"no gold record uses class:Artifact","where":"changes"},{"rule":"unshown:attr:Artifact.content_hash","at":"attr:Artifact.content_hash","message":"no gold record uses attr:Artifact.content_hash","where":"changes"},{"rule":"unshown:attr:Artifact.created_at","at":"attr:Artifact.created_at","message":"no gold record uses attr:Artifact.created_at","where":"changes"},{"rule":"unshown:attr:Artifact.id","at":"attr:Artifact.id","message":"no gold record uses attr:Artifact.id","where":"changes"},{"rule":"unshown:attr:Artifact.origin","at":"attr:Artifact.origin","message":"no gold record uses attr:Artifact.origin","where":"changes"},{"rule":"unshown:attr:Artifact.path","at":"attr:Artifact.path","message":"no gold record uses attr:Artifact.path","where":"changes"},{"rule":"unshown:attr:Artifact.status","at":"attr:Artifact.status","message":"no gold record uses attr:Artifact.status","where":"changes"},{"rule":"unshown:class:ArtifactType","at":"class:ArtifactType","message":"no gold record uses class:ArtifactType","where":"changes"},{"rule":"unshown:attr:ArtifactType.created_at","at":"attr:ArtifactType.created_at","message":"no gold record uses attr:ArtifactType.created_at","where":"changes"},{"rule":"unshown:attr:ArtifactType.format","at":"attr:ArtifactType.format","message":"no gold record uses attr:ArtifactType.format","where":"changes"},{"rule":"unshown:attr:ArtifactType.id","at":"attr:ArtifactType.id","message":"no gold record uses attr:ArtifactType.id","where":"changes"},{"rule":"unshown:attr:ArtifactType.name","at":"attr:ArtifactType.name","message":"no gold record uses attr:ArtifactType.name","where":"changes"},{"rule":"unshown:attr:ArtifactType.released_at","at":"attr:ArtifactType.released_at","message":"no gold record uses attr:ArtifactType.released_at","where":"changes"},{"rule":"unshown:attr:ArtifactType.schema_ref","at":"attr:ArtifactType.schema_ref","message":"no gold record uses attr:ArtifactType.schema_ref","where":"changes"},{"rule":"unshown:attr:ArtifactType.status","at":"attr:ArtifactType.status","message":"no gold record uses attr:ArtifactType.status","where":"changes"},{"rule":"unshown:attr:ArtifactType.version","at":"attr:ArtifactType.version","message":"no gold record uses attr:ArtifactType.version","where":"changes"},{"rule":"unshown:class:Human","at":"class:Human","message":"no gold record uses class:Human","where":"changes"},{"rule":"unshown:attr:Human.org","at":"attr:Human.org","message":"no gold record uses attr:Human.org","where":"changes"},{"rule":"unshown:class:Specification","at":"class:Specification","message":"no gold record uses class:Specification","where":"changes"},{"rule":"unshown:attr:Specification.created_at","at":"attr:Specification.created_at","message":"no gold record uses attr:Specification.created_at","where":"changes"},{"rule":"unshown:attr:Specification.id","at":"attr:Specification.id","message":"no gold record uses attr:Specification.id","where":"changes"},{"rule":"unshown:attr:Specification.kind","at":"attr:Specification.kind","message":"no gold record uses attr:Specification.kind","where":"changes"},{"rule":"unshown:attr:Specification.release_stream","at":"attr:Specification.release_stream","message":"no gold record uses attr:Specification.release_stream","where":"changes"},{"rule":"unshown:attr:Specification.repository","at":"attr:Specification.repository","message":"no gold record uses attr:Specification.repository","where":"changes"},{"rule":"unshown:attr:Specification.status","at":"attr:Specification.status","message":"no gold record uses attr:Specification.status","where":"changes"},{"rule":"unshown:attr:Specification.title","at":"attr:Specification.title","message":"no gold record uses attr:Specification.title","where":"changes"},{"rule":"unshown:link:CONTAINS","at":"link:CONTAINS","message":"no gold record uses link:CONTAINS","where":"changes"},{"rule":"unshown:link:CREATED_BY","at":"link:CREATED_BY","message":"no gold record uses link:CREATED_BY","where":"changes"},{"rule":"unshown:link:DERIVED_FROM","at":"link:DERIVED_FROM","message":"no gold record uses link:DERIVED_FROM","where":"changes"},{"rule":"unshown:link:HAS_TYPE","at":"link:HAS_TYPE","message":"no gold record uses link:HAS_TYPE","where":"changes"},{"rule":"unshown:link:OWNED_BY","at":"link:OWNED_BY","message":"no gold record uses link:OWNED_BY","where":"changes"},{"rule":"unshown:link:OWNER","at":"link:OWNER","message":"no gold record uses link:OWNER","where":"changes"},{"rule":"unshown:link:SUPERSEDES","at":"link:SUPERSEDES","message":"no gold record uses link:SUPERSEDES","where":"changes"}]}],"graphs":[],"failures":[{"rule":"schema:definition:attr:Actor.status","at":"attr:Actor.status","message":"attr:Actor.status has no definition","where":"schema"},{"rule":"schema:definition:attr:Actor.created_at","at":"attr:Actor.created_at","message":"attr:Actor.created_at has no definition","where":"schema"},{"rule":"schema:definition:attr:Actor.name","at":"attr:Actor.name","message":"attr:Actor.name has no definition","where":"schema"},{"rule":"schema:definition:attr:Human.org","at":"attr:Human.org","message":"attr:Human.org has no definition","where":"schema"},{"rule":"schema:definition:attr:Agent.model_lineage","at":"attr:Agent.model_lineage","message":"attr:Agent.model_lineage has no definition","where":"schema"},{"rule":"schema:definition:attr:Agent.model_version","at":"attr:Agent.model_version","message":"attr:Agent.model_version has no definition","where":"schema"},{"rule":"schema:definition:attr:Agent.purpose","at":"attr:Agent.purpose","message":"attr:Agent.purpose has no definition","where":"schema"},{"rule":"schema:definition:attr:Agent.autonomy","at":"attr:Agent.autonomy","message":"attr:Agent.autonomy has no definition","where":"schema"},{"rule":"schema:definition:attr:Specification.status","at":"attr:Specification.status","message":"attr:Specification.status has no definition","where":"schema"},{"rule":"schema:definition:attr:Specification.created_at","at":"attr:Specification.created_at","message":"attr:Specification.created_at has no definition","where":"schema"},{"rule":"schema:definition:attr:Specification.title","at":"attr:Specification.title","message":"attr:Specification.title has no definition","where":"schema"},{"rule":"schema:definition:attr:Specification.kind","at":"attr:Specification.kind","message":"attr:Specification.kind has no definition","where":"schema"},{"rule":"schema:definition:attr:Specification.repository","at":"attr:Specification.repository","message":"attr:Specification.repository has no definition","where":"schema"},{"rule":"schema:definition:attr:Specification.release_stream","at":"attr:Specification.release_stream","message":"attr:Specification.release_stream has no definition","where":"schema"},{"rule":"schema:definition:attr:Artifact.status","at":"attr:Artifact.status","message":"attr:Artifact.status has no definition","where":"schema"},{"rule":"schema:definition:attr:Artifact.created_at","at":"attr:Artifact.created_at","message":"attr:Artifact.created_at has no definition","where":"schema"},{"rule":"schema:definition:attr:Artifact.path","at":"attr:Artifact.path","message":"attr:Artifact.path has no definition","where":"schema"},{"rule":"schema:definition:attr:Artifact.content_hash","at":"attr:Artifact.content_hash","message":"attr:Artifact.content_hash has no definition","where":"schema"},{"rule":"schema:definition:attr:Artifact.origin","at":"attr:Artifact.origin","message":"attr:Artifact.origin has no definition","where":"schema"},{"rule":"schema:definition:attr:ArtifactType.status","at":"attr:ArtifactType.status","message":"attr:ArtifactType.status has no definition","where":"schema"},{"rule":"schema:definition:attr:ArtifactType.created_at","at":"attr:ArtifactType.created_at","message":"attr:ArtifactType.created_at has no definition","where":"schema"},{"rule":"schema:definition:attr:ArtifactType.version","at":"attr:ArtifactType.version","message":"attr:ArtifactType.version has no definition","where":"schema"},{"rule":"schema:definition:attr:ArtifactType.released_at","at":"attr:ArtifactType.released_at","message":"attr:ArtifactType.released_at has no definition","where":"schema"},{"rule":"schema:definition:attr:ArtifactType.format","at":"attr:ArtifactType.format","message":"attr:ArtifactType.format has no definition","where":"schema"},{"rule":"schema:definition:attr:ArtifactType.schema_ref","at":"attr:ArtifactType.schema_ref","message":"attr:ArtifactType.schema_ref has no definition","where":"schema"},{"rule":"schema:definition:link:CONTAINS","at":"link:CONTAINS","message":"link:CONTAINS has no definition","where":"schema"},{"rule":"schema:definition:link:HAS_TYPE","at":"link:HAS_TYPE","message":"link:HAS_TYPE has no definition","where":"schema"},{"rule":"schema:definition:link:OWNED_BY","at":"link:OWNED_BY","message":"link:OWNED_BY has no definition","where":"schema"},{"rule":"unshown:class:Actor","at":"class:Actor","message":"no gold record uses class:Actor","where":"changes"},{"rule":"unshown:attr:Actor.created_at","at":"attr:Actor.created_at","message":"no gold record uses attr:Actor.created_at","where":"changes"},{"rule":"unshown:attr:Actor.id","at":"attr:Actor.id","message":"no gold record uses attr:Actor.id","where":"changes"},{"rule":"unshown:attr:Actor.name","at":"attr:Actor.name","message":"no gold record uses attr:Actor.name","where":"changes"},{"rule":"unshown:attr:Actor.status","at":"attr:Actor.status","message":"no gold record uses attr:Actor.status","where":"changes"},{"rule":"unshown:class:Agent","at":"class:Agent","message":"no gold record uses class:Agent","where":"changes"},{"rule":"unshown:attr:Agent.autonomy","at":"attr:Agent.autonomy","message":"no gold record uses attr:Agent.autonomy","where":"changes"},{"rule":"unshown:attr:Agent.model_lineage","at":"attr:Agent.model_lineage","message":"no gold record uses attr:Agent.model_lineage","where":"changes"},{"rule":"unshown:attr:Agent.model_version","at":"attr:Agent.model_version","message":"no gold record uses attr:Agent.model_version","where":"changes"},{"rule":"unshown:attr:Agent.purpose","at":"attr:Agent.purpose","message":"no gold record uses attr:Agent.purpose","where":"changes"},{"rule":"unshown:class:Artifact","at":"class:Artifact","message":"no gold record uses class:Artifact","where":"changes"},{"rule":"unshown:attr:Artifact.content_hash","at":"attr:Artifact.content_hash","message":"no gold record uses attr:Artifact.content_hash","where":"changes"},{"rule":"unshown:attr:Artifact.created_at","at":"attr:Artifact.created_at","message":"no gold record uses attr:Artifact.created_at","where":"changes"},{"rule":"unshown:attr:Artifact.id","at":"attr:Artifact.id","message":"no gold record uses attr:Artifact.id","where":"changes"},{"rule":"unshown:attr:Artifact.origin","at":"attr:Artifact.origin","message":"no gold record uses attr:Artifact.origin","where":"changes"},{"rule":"unshown:attr:Artifact.path","at":"attr:Artifact.path","message":"no gold record uses attr:Artifact.path","where":"changes"},{"rule":"unshown:attr:Artifact.status","at":"attr:Artifact.status","message":"no gold record uses attr:Artifact.status","where":"changes"},{"rule":"unshown:class:ArtifactType","at":"class:ArtifactType","message":"no gold record uses class:ArtifactType","where":"changes"},{"rule":"unshown:attr:ArtifactType.created_at","at":"attr:ArtifactType.created_at","message":"no gold record uses attr:ArtifactType.created_at","where":"changes"},{"rule":"unshown:attr:ArtifactType.format","at":"attr:ArtifactType.format","message":"no gold record uses attr:ArtifactType.format","where":"changes"},{"rule":"unshown:attr:ArtifactType.id","at":"attr:ArtifactType.id","message":"no gold record uses attr:ArtifactType.id","where":"changes"},{"rule":"unshown:attr:ArtifactType.name","at":"attr:ArtifactType.name","message":"no gold record uses attr:ArtifactType.name","where":"changes"},{"rule":"unshown:attr:ArtifactType.released_at","at":"attr:ArtifactType.released_at","message":"no gold record uses attr:ArtifactType.released_at","where":"changes"},{"rule":"unshown:attr:ArtifactType.schema_ref","at":"attr:ArtifactType.schema_ref","message":"no gold record uses attr:ArtifactType.schema_ref","where":"changes"},{"rule":"unshown:attr:ArtifactType.status","at":"attr:ArtifactType.status","message":"no gold record uses attr:ArtifactType.status","where":"changes"},{"rule":"unshown:attr:ArtifactType.version","at":"attr:ArtifactType.version","message":"no gold record uses attr:ArtifactType.version","where":"changes"},{"rule":"unshown:class:Human","at":"class:Human","message":"no gold record uses class:Human","where":"changes"},{"rule":"unshown:attr:Human.org","at":"attr:Human.org","message":"no gold record uses attr:Human.org","where":"changes"},{"rule":"unshown:class:Specification","at":"class:Specification","message":"no gold record uses class:Specification","where":"changes"},{"rule":"unshown:attr:Specification.created_at","at":"attr:Specification.created_at","message":"no gold record uses attr:Specification.created_at","where":"changes"},{"rule":"unshown:attr:Specification.id","at":"attr:Specification.id","message":"no gold record uses attr:Specification.id","where":"changes"},{"rule":"unshown:attr:Specification.kind","at":"attr:Specification.kind","message":"no gold record uses attr:Specification.kind","where":"changes"},{"rule":"unshown:attr:Specification.release_stream","at":"attr:Specification.release_stream","message":"no gold record uses attr:Specification.release_stream","where":"changes"},{"rule":"unshown:attr:Specification.repository","at":"attr:Specification.repository","message":"no gold record uses attr:Specification.repository","where":"changes"},{"rule":"unshown:attr:Specification.status","at":"attr:Specification.status","message":"no gold record uses attr:Specification.status","where":"changes"},{"rule":"unshown:attr:Specification.title","at":"attr:Specification.title","message":"no gold record uses attr:Specification.title","where":"changes"},{"rule":"unshown:link:CONTAINS","at":"link:CONTAINS","message":"no gold record uses link:CONTAINS","where":"changes"},{"rule":"unshown:link:CREATED_BY","at":"link:CREATED_BY","message":"no gold record uses link:CREATED_BY","where":"changes"},{"rule":"unshown:link:DERIVED_FROM","at":"link:DERIVED_FROM","message":"no gold record uses link:DERIVED_FROM","where":"changes"},{"rule":"unshown:link:HAS_TYPE","at":"link:HAS_TYPE","message":"no gold record uses link:HAS_TYPE","where":"changes"},{"rule":"unshown:link:OWNED_BY","at":"link:OWNED_BY","message":"no gold record uses link:OWNED_BY","where":"changes"},{"rule":"unshown:link:OWNER","at":"link:OWNER","message":"no gold record uses link:OWNER","where":"changes"},{"rule":"unshown:link:SUPERSEDES","at":"link:SUPERSEDES","message":"no gold record uses link:SUPERSEDES","where":"changes"}]}</script>
+<script>
+// Draws a schema graph from a model built by tools/lib/graph-model.mjs. One viewer for every graph of the
+// site: the eval KG and the smart-kg layers. No dependencies.
+//
+//   <div class="kg-view" data-src="assets/kg/content-kg.json" data-groups="l1" data-attrs="off"></div>
+//
+// Controls: overlay / before / after; which groups (layers, tiers) to show; only what changed; focus on one
+// class and its neighbours; attributes on or off. Click a class or a link for its definition.
+// Added things are dashed and green, changed amber, removed red. Classes of a group that is not shown, but
+// linked from one that is, are drawn faint so a cross-layer link still has an end.
+(() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (tag, attrs = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') e.className = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : v);
+    }
+    for (const k of kids.flat(Infinity)) if (k != null && k !== false) e.append(k.nodeType ? k : String(k));
+    return e;
+  };
+  const S = (tag, attrs = {}, ...kids) => {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) e.setAttribute(k, v);
+    for (const k of kids.flat(Infinity)) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+    return e;
+  };
+  const ctx = document.createElement('canvas').getContext('2d');
+  const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+  const textW = (s, size = 12, bold = false) => { ctx.font = `${bold ? '600 ' : ''}${size}px ${FONT}`; return ctx.measureText(s).width; };
+  const MONO = 'ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace';
+  const monoW = s => { ctx.font = `12px ${MONO}`; return ctx.measureText(s).width; };
+  const WORD = { added: 'new', removed: 'removed', changed: 'changed', touched: 'changed inside', same: '' };
+
+  // ---------- layout: force-directed, deterministic ----------
+  // Linked classes pull together, all classes push apart, then overlapping boxes are separated. The start is
+  // a circle in a fixed order, so the same graph always gets the same picture.
+  function layout(nodes, edges, prev) {
+    const n = nodes.length;
+    const P = nodes.map((v, i) => {
+      const was = prev?.get(v.id);
+      if (was) return { id: v.id, w: v.w, h: v.h, ghost: !!v.ghost, x: was.x + was.w / 2, y: was.y + was.h / 2, dx: 0, dy: 0 };
+      const a = (2 * Math.PI * i) / Math.max(1, n);
+      const r = 120 * Math.sqrt(n);
+      return { id: v.id, w: v.w, h: v.h, ghost: !!v.ghost, x: r * Math.cos(a), y: r * Math.sin(a), dx: 0, dy: 0 };
+    });
+    const idx = new Map(P.map((p, i) => [p.id, i]));
+    const pairs = new Map();
+    for (const e of edges) {
+      if (e.from === e.to || !idx.has(e.from) || !idx.has(e.to)) continue;
+      const k = [idx.get(e.from), idx.get(e.to)].sort((a, b) => a - b).join(',');
+      pairs.set(k, (pairs.get(k) || 0) + 1);
+    }
+    const springs = [...pairs.entries()].map(([k, c]) => { const [a, b] = k.split(',').map(Number); return { a, b, c }; });
+    const avg = P.reduce((s, p) => s + p.w + p.h, 0) / Math.max(1, n) / 2;
+    const density = springs.length / Math.max(1, n);
+    const L = (90 + avg * 1.3) * (1 + Math.min(1, 0.18 * density));
+    let temp = L * 1.5;
+    // a box that only grew or shrank keeps its place: skip the forces, only separate overlaps
+    const iters = prev && nodes.every(v => prev.has(v.id)) ? 0 : n > 60 ? 250 : 400;
+    for (let it = 0; it < iters; it++) {
+      for (const p of P) { p.dx = 0; p.dy = 0; }
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        const a = P[i], b = P[j];
+        let dx = a.x - b.x, dy = a.y - b.y;
+        let d = Math.hypot(dx, dy);
+        if (d < 1) { dx = (i - j) * 0.1 + 0.1; dy = 0.1; d = Math.hypot(dx, dy); }
+        if (d > 3 * L) continue;
+        const f = (L * L) / d * (a.ghost || b.ghost ? 0.35 : 1);
+        a.dx += (dx / d) * f; a.dy += (dy / d) * f; b.dx -= (dx / d) * f; b.dy -= (dy / d) * f;
+      }
+      for (const s of springs) {
+        const a = P[s.a], b = P[s.b];
+        const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy) || 1;
+        const f = (d * d) / L * Math.min(2, 1 + 0.25 * (s.c - 1));
+        a.dx -= (dx / d) * f; a.dy -= (dy / d) * f; b.dx += (dx / d) * f; b.dy += (dy / d) * f;
+      }
+      for (const p of P) { p.dx -= p.x * 0.12; p.dy -= p.y * 0.18; }
+      for (const p of P) {
+        const d = Math.hypot(p.dx, p.dy) || 1, m = Math.min(d, temp);
+        p.x += (p.dx / d) * m; p.y += (p.dy / d) * m;
+      }
+      temp = Math.max(2, temp * 0.985);
+    }
+    // separate overlapping boxes, keeping room for link labels
+    const GX = 46, GY = 34;
+    for (let pass = 0; pass < 200; pass++) {
+      let moved = false;
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        const a = P[i], b = P[j];
+        const ox = (a.w + b.w) / 2 + GX - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + GY - Math.abs(a.y - b.y);
+        if (ox <= 0 || oy <= 0) continue;
+        moved = true;
+        if (ox < oy) { const s = (a.x < b.x || (a.x === b.x && i < j) ? -1 : 1) * ox / 2; a.x += s; b.x -= s; }
+        else { const s = (a.y < b.y || (a.y === b.y && i < j) ? -1 : 1) * oy / 2; a.y += s; b.y -= s; }
+      }
+      if (!moved) break;
+    }
+    return new Map(P.map(p => [p.id, { x: p.x - p.w / 2, y: p.y - p.h / 2, w: p.w, h: p.h }]));
+  }
+
+  // ---------- drawing ----------
+  const LINE = 16, PAD = 9, HEAD = 34;
+  function clip(p, tx, ty) {
+    const cx = p.x + p.w / 2, cy = p.y + p.h / 2, dx = tx - cx, dy = ty - cy;
+    if (!dx && !dy) return [cx, cy];
+    const s = Math.min(Math.abs((p.w / 2) / (dx || 1e-9)), Math.abs((p.h / 2) / (dy || 1e-9)));
+    return [cx + dx * s, cy + dy * s];
+  }
+
+  function mount(el, M) {
+    const allGroups = M.groups.map(g => g.id);
+    const want = (el.dataset.groups || '').split(',').map(s => s.trim()).filter(Boolean);
+    const st = {
+      mode: ['before', 'after'].includes(el.dataset.mode) ? el.dataset.mode : 'overlay',
+      groups: new Set(want.length ? want.filter(g => allGroups.includes(g)) : allGroups),
+      onlyChanges: false,
+      attrs: el.dataset.attrs !== 'off',
+      neighbours: true,
+      hubs: false,
+      open: new Map(),
+      focus: '',
+      selected: null,
+    };
+    const byId = new Map(M.nodes.map(n => [n.id, n]));
+    // links that join many classes (created by, owned by, ...) hide the rest; they are listed, and drawn on request
+    const HUB = 8;
+    const hubNames = [...new Set(M.edges.filter(e => (e.fan || 1) > HUB).map(e => e.label))].sort();
+    const controls = $('div', { class: 'kgv-controls' });
+    const legend = $('div', { class: 'kgv-legend' });
+    const stage = $('div', { class: 'kgv-stage' });
+    const details = $('div', { class: 'kgv-details' });
+    el.replaceChildren(controls, legend, stage, details);
+    const uid = Math.random().toString(36).slice(2, 8);
+    let layoutCache = {};
+
+    const changed = s => s !== 'same';
+    const inModeOf = mode => s => mode === 'overlay' || (mode === 'before' ? s !== 'added' : s !== 'removed');
+    const mark = s => (st.mode === 'overlay' && s !== 'same' ? s : null);
+
+    function visible(mode = st.mode) {
+      const inMode = inModeOf(mode);
+      let nodes = M.nodes.filter(n => (st.groups.has(n.group) || !n.group) && inMode(n.status));
+      let ids = new Set(nodes.map(n => n.id));
+      let edges = M.edges.filter(e => inMode(e.status) && (ids.has(e.from) || ids.has(e.to)) && (st.groups.has(e.group) || ids.has(e.from))
+        && (st.hubs || st.focus || (e.fan || 1) <= HUB));
+      if (st.onlyChanges) {
+        const keep = new Set(nodes.filter(n => changed(n.status)).map(n => n.id));
+        edges = edges.filter(e => changed(e.status));
+        for (const e of edges) { keep.add(e.from); keep.add(e.to); }
+        nodes = nodes.filter(n => keep.has(n.id));
+        ids = new Set(nodes.map(n => n.id));
+      }
+      if (st.focus && byId.has(st.focus)) {
+        const keep = new Set([st.focus]);
+        for (const e of M.edges) if (inMode(e.status)) { if (e.from === st.focus) keep.add(e.to); if (e.to === st.focus) keep.add(e.from); }
+        nodes = M.nodes.filter(n => keep.has(n.id) && inMode(n.status));
+        ids = new Set(nodes.map(n => n.id));
+        edges = M.edges.filter(e => inMode(e.status) && (e.from === st.focus || e.to === st.focus));
+      }
+      // ends of links into groups that are not shown: faint
+      const ghosts = new Set();
+      if (st.neighbours) for (const e of edges) for (const end of [e.from, e.to]) if (!ids.has(end) && byId.has(end)) ghosts.add(end);
+      if (!st.neighbours) edges = edges.filter(e => ids.has(e.from) && ids.has(e.to));
+      return { nodes: [...nodes, ...[...ghosts].map(id => byId.get(id))], ghosts, edges };
+    }
+
+    // The attributes of a class as a tree: attributes, with attributes sharing a prefix (exposure_*) under
+    // it, and the values of an enum under the attribute. A row that changes is highlighted; a collapsed row
+    // hiding a change is tinted. A class without changes starts collapsed to one row.
+    function treeRows(n, ghost, mode = st.mode) {
+      if (ghost || !st.attrs) return [];
+      const inMode = inModeOf(mode);
+      const attrs = n.attrs.filter(a => inMode(a.status));
+      if (!attrs.length) return [];
+      const whole = n.status === 'added' || n.status === 'removed'; // the box already says it
+      const hl = s => (mode === 'overlay' && !whole && s && s !== 'same' ? s : null);
+      const prefix = a => (a.name.includes('_') ? a.name.split('_')[0] : null);
+      const shared = {};
+      for (const a of attrs) { const x = prefix(a); if (x) shared[x] = (shared[x] || 0) + 1; }
+      const attrNode = (a, label) => {
+        const vals = a.values.filter(v => inMode(v.status));
+        const inner = a.status === 'same' && vals.some(v => v.status !== 'same');
+        return { key: `a:${a.name}`, text: `${label}: ${a.type}${a.required ? ' [1]' : ''}`, status: hl(a.status), hides: inner,
+          open: !whole && (a.status !== 'same' || inner),
+          kids: vals.map(v => ({ key: `v:${a.name}=${v.value}`, text: v.value, status: a.status === 'same' ? hl(v.status) : null, kids: [] })) };
+      };
+      const top = [], groups = new Map();
+      for (const a of attrs) {
+        const x = prefix(a);
+        if (x && shared[x] > 1) {
+          if (!groups.has(x)) { const g = { key: `g:${x}`, text: x, status: null, kids: [], open: true }; groups.set(x, g); top.push(g); }
+          groups.get(x).kids.push(attrNode(a, a.name.slice(x.length + 1)));
+        } else top.push(attrNode(a, a.name));
+      }
+      const changedIn = k => !!(k.status || k.hides || k.kids.some(changedIn));
+      for (const g of groups.values()) g.hides = g.kids.some(changedIn);
+      const anyChange = top.some(changedIn);
+      const root = { key: 'root', text: `${attrs.length} attribute${attrs.length === 1 ? '' : 's'}`, status: null, kids: top, root: true,
+        open: n.status !== 'same' || anyChange, hides: anyChange && !whole };
+      const rows = [];
+      const walk = (k, guide, last) => {
+        const has = k.kids.length > 0;
+        const open = has && (st.open.has(`${n.id}|${k.key}`) ? st.open.get(`${n.id}|${k.key}`) : k.open);
+        rows.push({ key: k.key, guide: k.root ? '' : guide + (last ? '└─ ' : '├─ '), toggle: has ? (open ? '▾ ' : '▸ ') : '',
+          text: k.text + (has && !open && !k.root ? ` (${k.kids.length})` : ''),
+          status: k.status, tint: !k.status && !open && mode === 'overlay' && (k.root ? k.hides : changedIn(k)), has, open });
+        if (open) k.kids.forEach((c, i) => walk(c, k.root ? '' : guide + (last ? '   ' : '│  '), i === k.kids.length - 1));
+      };
+      walk(root, '', true);
+      return rows;
+    }
+    const groupLabel = new Map(M.groups.map(g => [g.id, g.label]));
+    function size(n, ghost, mode) {
+      const rows = treeRows(n, ghost, mode);
+      const sub = [groupLabel.get(n.group), n.kind].filter(Boolean).join(' · ');
+      const w = Math.max(textW(n.label, 13, true), textW(sub, 11), ...rows.map(r => monoW(r.guide) + textW(r.toggle + r.text, 12))) + 2 * PAD + 4;
+      return { id: n.id, ghost, w: Math.max(110, Math.ceil(w)), h: HEAD + (rows.length ? rows.length * LINE + 8 : 0), rows, sub };
+    }
+
+    function draw() {
+      const V = visible();
+      if (!V.nodes.length) {
+        stage.replaceChildren($('div', { class: 'kgv-empty' }, M.nodes.length ? 'Nothing to show with these settings.' : 'The schema is empty: no classes yet.'));
+        return;
+      }
+      // one layout for overlay, before and after, so nothing moves between them
+      const key = JSON.stringify([[...st.groups].sort(), st.onlyChanges, st.attrs, st.neighbours, st.hubs, st.focus, [...st.open]]);
+      if (layoutCache.key !== key) {
+        const U = visible('overlay');
+        const prev = layoutCache.keep ? layoutCache.pos : null;
+        layoutCache = { key, pos: layout(U.nodes.map(n => size(n, U.ghosts.has(n.id), 'overlay')), U.edges, prev) };
+      }
+      const pos = layoutCache.pos;
+      const sz = new Map(V.nodes.map(n => [n.id, size(n, V.ghosts.has(n.id))]));
+      // merge links between the same two classes into one drawn link
+      const pairs = new Map();
+      for (const e of V.edges) {
+        const k = `${e.from}\u0000${e.to}`;
+        if (!pairs.has(k)) pairs.set(k, []);
+        pairs.get(k).push(e);
+      }
+      const svg = S('svg', { xmlns: NS, class: 'kgv-svg' });
+      const defs = S('defs');
+      for (const [k, c] of [['same', '#6b7280'], ['added', '#15803d'], ['removed', '#b91c1c'], ['changed', '#b45309']])
+        defs.append(S('marker', { id: `kgv-arr-${uid}-${k}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 9, markerHeight: 9, markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse' },
+          S('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: c })));
+      svg.append(defs);
+      const layer = S('g');
+      svg.append(layer);
+      const shown = new Set(V.nodes.map(n => n.id));
+
+      // links
+      const seen = new Map();
+      for (const es of pairs.values()) {
+        const e0 = es[0], a = pos.get(e0.from), b = pos.get(e0.to);
+        if (!a || !b || !shown.has(e0.from) || !shown.has(e0.to)) continue;
+        const stAll = es.map(e => e.status);
+        const s = stAll.every(x => x === 'added') ? 'added' : stAll.every(x => x === 'removed') ? 'removed'
+          : stAll.some(x => x !== 'same') ? 'changed' : 'same';
+        const cls = mark(s);
+        const k2 = [e0.from, e0.to].sort().join('\u0000');
+        const k = seen.get(k2) || 0; seen.set(k2, k + 1);
+        const label = es.length <= 2 ? es.map(e => e.label).join(', ') : `${es.length} links`;
+        const g = S('g', { class: `kgv-edge ${cls || ''} ${es.some(e => V.ghosts.has(e.from) || V.ghosts.has(e.to)) ? 'ghost' : ''}` });
+        let d, lx, ly;
+        if (e0.from === e0.to) {
+          const x = a.x + a.w, y = a.y, r = 26 + 14 * k;
+          d = `M ${x - 24} ${y} C ${x - 24} ${y - r * 1.4}, ${x + r * 1.4} ${y + 22}, ${x} ${y + 22}`;
+          lx = x + r * 0.5; ly = y - r * 0.6;
+        } else {
+          const [ax, ay] = [a.x + a.w / 2, a.y + a.h / 2], [bx, by] = [b.x + b.w / 2, b.y + b.h / 2];
+          const base = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 34 * (e0.from < e0.to ? 1 : -1);
+          const len = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / len, ny = (bx - ax) / len;
+          const others = [...pos.entries()].filter(([id]) => id !== e0.from && id !== e0.to && shown.has(id)).map(([, p]) => p);
+          const hits = (mx, my) => {
+            const [sx, sy] = clip(a, mx, my), [tx, ty] = clip(b, mx, my);
+            for (let i = 1; i < 20; i++) {
+              const t = i / 20, x = (1 - t) ** 2 * sx + 2 * (1 - t) * t * mx + t * t * tx, y = (1 - t) ** 2 * sy + 2 * (1 - t) * t * my + t * t * ty;
+              if (others.some(p => x > p.x - 6 && x < p.x + p.w + 6 && y > p.y - 6 && y < p.y + p.h + 6)) return true;
+            }
+            return false;
+          };
+          let off = base;
+          for (const step of [0, 1, -1, 2, -2, 3, -3, 4, -4]) { off = base + step * 45; if (!hits((ax + bx) / 2 + nx * off, (ay + by) / 2 + ny * off)) break; }
+          const mx = (ax + bx) / 2 + nx * off, my = (ay + by) / 2 + ny * off;
+          const [sx, sy] = clip(a, mx, my), [tx, ty] = clip(b, mx, my);
+          d = `M ${sx} ${sy} Q ${mx} ${my} ${tx} ${ty}`;
+          lx = 0.25 * sx + 0.5 * mx + 0.25 * tx; ly = 0.25 * sy + 0.5 * my + 0.25 * ty;
+        }
+        g.append(S('path', { d, 'marker-end': `url(#kgv-arr-${uid}-${cls || 'same'})` }));
+        const tw = textW(label, 11) + 8;
+        g.append(S('rect', { class: 'lbl', x: lx - tw / 2, y: ly - 9, width: tw, height: 15, rx: 3 }));
+        g.append(S('text', { x: lx, y: ly + 3, 'text-anchor': 'middle' }, label));
+        g.append(S('title', {}, es.map(e => `${e.label}${WORD[e.status] ? ` (${WORD[e.status]})` : ''}: ${e.definition || ''}`).join('\n')));
+        g.addEventListener('click', ev => { ev.stopPropagation(); select({ edges: es }); });
+        layer.append(g);
+      }
+      // classes, drawn over the links; the frame keeps the overlay size so nothing moves
+      for (const n of V.nodes) {
+        const p = pos.get(n.id), s = sz.get(n.id), ghost = V.ghosts.has(n.id);
+        if (!p) continue;
+        const g = S('g', { class: `kgv-box ${ghost ? 'ghost' : mark(n.status) || ''} ${st.selected?.node === n.id ? 'sel' : ''}`, transform: `translate(${p.x},${p.y})`, 'data-id': n.id });
+        g.append(S('title', {}, `${n.label}${WORD[n.status] ? ` (${WORD[n.status]})` : ''}: ${n.definition || 'no definition yet'}`));
+        g.append(S('rect', { class: 'frame', width: p.w, height: p.h, rx: 4 }));
+        g.append(S('text', { class: 'name', x: PAD, y: 16 }, n.label));
+        if (s.sub) g.append(S('text', { class: 'sub', x: PAD, y: 29 }, s.sub));
+        if (s.rows.length) {
+          g.append(S('line', { x1: 0, x2: p.w, y1: HEAD, y2: HEAD }));
+          let y = HEAD + 4;
+          for (const r of s.rows) {
+            const cls = r.status || (r.tint ? 'tint' : '');
+            const row = S('g', { class: `kgv-row ${cls} ${r.has ? 'toggle' : ''}` });
+            if (cls) row.append(S('rect', { class: 'hl', x: 2, y, width: p.w - 4, height: LINE, rx: 2 }));
+            else if (r.has) row.append(S('rect', { class: 'hit', x: 2, y, width: p.w - 4, height: LINE }));
+            const gw = monoW(r.guide);
+            if (r.guide) row.append(S('text', { class: 'guide', x: PAD, y: y + 12 }, r.guide));
+            row.append(S('text', { class: 'item', x: PAD + gw, y: y + 12 }, r.toggle ? S('tspan', { class: 'tog' }, r.toggle) : null, r.text));
+            if (r.has) row.addEventListener('click', ev => {
+              ev.stopPropagation();
+              st.open.set(`${n.id}|${r.key}`, !r.open);
+              layoutCache.keep = true;
+              refresh();
+            });
+            g.append(row);
+            y += LINE;
+          }
+        }
+        g.addEventListener('click', ev => { ev.stopPropagation(); select({ node: n.id }); });
+        g.addEventListener('dblclick', ev => { ev.stopPropagation(); st.focus = n.id; refresh(); });
+        layer.append(g);
+      }
+      // fit to every box of the layout, drawn or not
+      for (const p of pos.values()) layer.append(S('rect', { x: p.x, y: p.y, width: p.w, height: p.h, fill: 'none', stroke: 'none' }));
+      stage.replaceChildren(svg);
+      panZoom(svg, layer);
+    }
+
+    function panZoom(svg, layer) {
+      let vb;
+      const fit = () => {
+        const bb = layer.getBBox();
+        const r0 = svg.getBoundingClientRect();
+        const wantH = (r0.width || 900) * (bb.height + 60) / (bb.width + 60);
+        svg.style.height = `${Math.round(Math.min(window.innerHeight * 0.8, Math.max(280, wantH)))}px`;
+        const r = svg.getBoundingClientRect();
+        const w = Math.max(bb.width + 60, r.width || 0), h = Math.max(bb.height + 60, r.height || 0);
+        const sc = Math.max(w / (r.width || w), h / (r.height || h));
+        const vw = (r.width || w) * sc, vh = (r.height || h) * sc;
+        vb = { x: bb.x + bb.width / 2 - vw / 2, y: bb.y + bb.height / 2 - vh / 2, w: vw, h: vh };
+        set();
+      };
+      const set = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+      const zoom = (f, cx, cy) => {
+        cx ??= vb.x + vb.w / 2; cy ??= vb.y + vb.h / 2;
+        vb = { x: cx - (cx - vb.x) * f, y: cy - (cy - vb.y) * f, w: vb.w * f, h: vb.h * f }; set();
+      };
+      const toSvg = ev => { const r = svg.getBoundingClientRect(); return [vb.x + (ev.clientX - r.left) / r.width * vb.w, vb.y + (ev.clientY - r.top) / r.height * vb.h]; };
+      // the page scrolls over the drawing until it is clicked, or Ctrl is held
+      svg.addEventListener('wheel', ev => { if (!ev.ctrlKey && !ev.metaKey && !svg.classList.contains('active')) return; ev.preventDefault(); const [x, y] = toSvg(ev); zoom(ev.deltaY > 0 ? 1.12 : 1 / 1.12, x, y); }, { passive: false });
+      document.addEventListener('pointerdown', ev => { if (!svg.contains(ev.target)) svg.classList.remove('active'); });
+      let drag = null, moved = false;
+      svg.addEventListener('pointerdown', ev => { svg.classList.add('active'); drag = { x: ev.clientX, y: ev.clientY, vb: { ...vb } }; moved = false; });
+      svg.addEventListener('pointermove', ev => {
+        if (!drag) return;
+        if (!moved && Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) > 3) { moved = true; svg.setPointerCapture(ev.pointerId); svg.classList.add('drag'); }
+        if (!moved) return;
+        const r = svg.getBoundingClientRect();
+        vb.x = drag.vb.x - (ev.clientX - drag.x) / r.width * vb.w; vb.y = drag.vb.y - (ev.clientY - drag.y) / r.height * vb.h; set();
+      });
+      svg.addEventListener('pointerup', () => { drag = null; svg.classList.remove('drag'); });
+      svg.addEventListener('click', () => { if (!moved) select(null); });
+      stage.append($('div', { class: 'kgv-zoom' },
+        $('button', { type: 'button', onclick: () => zoom(1 / 1.25), title: 'Zoom in' }, '+'),
+        $('button', { type: 'button', onclick: () => zoom(1.25), title: 'Zoom out' }, '−'),
+        $('button', { type: 'button', onclick: fit, title: 'Fit to the window' }, 'Fit')));
+      stage.append($('div', { class: 'kgv-hint' }, 'Drag to pan. To zoom, use + and −, Ctrl + scroll, or click the drawing and scroll. Click a class or a link for its definition; double-click a class to focus on it.'));
+      requestAnimationFrame(fit);
+      fit();
+    }
+
+    function select(sel) {
+      st.selected = sel;
+      details.replaceChildren();
+      stage.querySelectorAll('.kgv-box.sel').forEach(b => b.classList.remove('sel'));
+      if (!sel) return;
+      const badge = s => (WORD[s] ? $('span', { class: `kgv-badge ${s}` }, WORD[s]) : null);
+      const nm = id => byId.get(id)?.label || id;
+      if (sel.node) {
+        const n = byId.get(sel.node);
+        const outs = M.edges.filter(e => e.from === n.id), ins = M.edges.filter(e => e.to === n.id && e.from !== n.id);
+        details.append(...[
+          $('h4', {}, n.label, ' ', badge(n.status)),
+          $('div', { class: 'kgv-meta' }, [`id ${n.id}`, groupLabel.get(n.group), n.kind].filter(Boolean).join(' · ')),
+          $('p', {}, n.definition || $('em', {}, 'No definition yet.')),
+          n.status === 'changed' && n.baseDefinition != null && n.baseDefinition !== n.definition ? $('p', { class: 'kgv-was' }, 'Was: ', n.baseDefinition) : null,
+          n.note ? $('p', { class: 'kgv-note' }, n.note) : null,
+          n.attrs.length ? $('table', {}, $('thead', {}, $('tr', {}, ['Attribute', 'Type', '', 'Definition'].map(h => $('th', {}, h)))),
+            $('tbody', {}, n.attrs.map(a => $('tr', {}, $('td', {}, $('code', {}, a.name)),
+              $('td', {}, a.type, a.required ? ' (required)' : '', a.values.length ? [': ', a.values.map((v, i) => [i ? ', ' : '', $('span', { class: v.status !== 'same' ? `kgv-t ${v.status}` : null }, v.value)])] : ''),
+              $('td', {}, badge(a.status)), $('td', {}, a.definition || ''))))) : null,
+          outs.length || ins.length ? $('table', {}, $('thead', {}, $('tr', {}, ['Link', '', 'Definition'].map(h => $('th', {}, h)))),
+            $('tbody', {}, [...outs.map(e => [e, `→ ${e.label} → ${nm(e.to)}`]), ...ins.map(e => [e, `← ${e.label} ← ${nm(e.from)}`])].map(([e, t]) =>
+              $('tr', {}, $('td', {}, t), $('td', {}, badge(e.status)), $('td', {}, e.definition || ''))))) : null,
+          $('button', { type: 'button', onclick: () => { st.focus = n.id; refresh(); } }, 'Focus on this class')].filter(Boolean));
+        const box = stage.querySelector(`.kgv-box[data-id="${CSS.escape(n.id)}"]`);
+        if (box) box.classList.add('sel');
+      } else if (sel.edges) {
+        details.append($('h4', {}, `${nm(sel.edges[0].from)} → ${nm(sel.edges[0].to)}`),
+          $('table', {}, $('tbody', {}, sel.edges.map(e => $('tr', {}, $('td', {}, $('code', {}, e.label)), $('td', {}, `${e.min}..${e.max}`), $('td', {}, badge(e.status)), $('td', {}, e.definition || ''))))));
+      }
+    }
+
+    function controlsView() {
+      const radio = (v, t) => $('label', {}, $('input', { type: 'radio', name: `mode-${uid}`, checked: st.mode === v, onchange: () => { st.mode = v; refresh(); } }), t);
+      const noun = M.groupNoun[0].toUpperCase() + M.groupNoun.slice(1);
+      const groupBoxes = M.groups.length > 1 ? $('span', { class: 'kgv-groups' }, `${noun}s: `,
+        M.groups.map(g => $('label', { title: g.definition || null }, $('input', { type: 'checkbox', checked: st.groups.has(g.id),
+          onchange: ev => { ev.target.checked ? st.groups.add(g.id) : st.groups.delete(g.id); refresh(); } }), g.label)),
+        $('button', { type: 'button', class: 'kgv-link', onclick: () => { st.groups = new Set(allGroups); refresh(); } }, 'all')) : null;
+      const list = `kgv-list-${uid}`;
+      const focus = $('input', { type: 'search', list, placeholder: 'focus on a class…', value: st.focus ? byId.get(st.focus)?.label || st.focus : '' });
+      focus.addEventListener('change', () => {
+        const v = focus.value.trim();
+        const n = M.nodes.find(x => x.label === v || x.id === v);
+        st.focus = n ? n.id : ''; refresh();
+      });
+      controls.replaceChildren(...[
+        $('div', {}, radio('overlay', 'Overlay'), radio('before', `Before${M.labels.base ? ` (${M.labels.base})` : ''}`), radio('after', `After${M.labels.head ? ` (${M.labels.head})` : ''}`)),
+        $('div', {}, groupBoxes,
+          $('label', {}, $('input', { type: 'checkbox', checked: st.onlyChanges, onchange: ev => { st.onlyChanges = ev.target.checked; refresh(); } }), 'only what changed'),
+          $('label', {}, $('input', { type: 'checkbox', checked: st.attrs, onchange: ev => { st.attrs = ev.target.checked; refresh(); } }), 'attributes'),
+          hubNames.length ? $('label', { title: `Links that join more than ${HUB} classes: ${hubNames.join(', ')}` }, $('input', { type: 'checkbox', checked: st.hubs, onchange: ev => { st.hubs = ev.target.checked; refresh(); } }), `links shared by many classes (${hubNames.length})`) : null,
+          $('label', { title: `Show, faint, the classes of other ${M.groupNoun}s that a shown class links to` }, $('input', { type: 'checkbox', checked: st.neighbours, onchange: ev => { st.neighbours = ev.target.checked; refresh(); } }), `linked classes of other ${M.groupNoun}s`)),
+        $('div', {}, focus, $('datalist', { id: list }, M.nodes.map(n => $('option', { value: n.label }))),
+          st.focus ? $('button', { type: 'button', class: 'kgv-link', onclick: () => { st.focus = ''; refresh(); } }, 'show all again') : null)].filter(Boolean));
+      const s = M.summary;
+      legend.replaceChildren(...[
+        $('span', {}, $('i', { class: 'same' }), 'unchanged'), $('span', {}, $('i', { class: 'added' }), 'new'),
+        $('span', {}, $('i', { class: 'changed' }), 'changed'), $('span', {}, $('i', { class: 'removed' }), 'removed'),
+        st.neighbours ? $('span', {}, $('i', { class: 'ghost' }), `in a ${M.groupNoun} not shown`) : null,
+        $('span', { class: 'kgv-count' }, `${s.classes} classes, ${s.links} links in all; ${s.added} new, ${s.changed} changed, ${s.removed} removed`),
+        hubNames.length && !st.hubs && !st.focus ? $('div', { class: 'kgv-hubs' }, `Not drawn, because they join most classes: ${hubNames.join(', ')}. Click a class to see them, or tick "links shared by many classes".`) : null].filter(Boolean));
+    }
+    function refresh() { controlsView(); draw(); if (st.selected) select(st.selected); }
+    refresh();
+  }
+
+  // for pages that draw their views later (the review page): KgView.mount(element, model)
+  window.KgView = { mount: (el, M) => mount(el, M) };
+
+  document.querySelectorAll('.kg-view').forEach(el => {
+    if (el.dataset.manual != null) return;
+    el.textContent = 'Loading the graph…';
+    const embedded = el.dataset.model && document.getElementById(el.dataset.model);
+    const load = embedded ? Promise.resolve(JSON.parse(embedded.textContent)) : fetch(el.dataset.src).then(r => { if (!r.ok) throw new Error(`${el.dataset.src}: ${r.status}`); return r.json(); });
+    load.then(M => mount(el, M)).catch(e => { el.textContent = `Could not load the graph: ${e.message}`; });
+  });
+})();
+
+// Draws the review page from the model embedded in it. No dependencies, no network.
+(() => {
+  'use strict';
+  const M = JSON.parse(document.getElementById('model').textContent);
+
+  // ---------- small DOM helpers ----------
+  const $ = (tag, attrs = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') e.className = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    }
+    for (const k of kids.flat(Infinity)) if (k != null && k !== false) e.append(k.nodeType ? k : String(k));
+    return e;
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  const S = (tag, attrs = {}, ...kids) => {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) e.setAttribute(k, v);
+    for (const k of kids.flat(Infinity)) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+    return e;
+  };
+  const ctx = document.createElement('canvas').getContext('2d');
+  const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+  const width = (s, size = 12, bold = false) => { ctx.font = `${bold ? '600 ' : ''}${size}px ${FONT}`; return ctx.measureText(s).width; };
+  const opBadge = op => $('span', { class: `op ${op}` }, op);
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+  // ---------- routing ----------
+  const graphs = M.graphs.filter(g => g.head || g.base);
+  const tabs = [['changes', 'Changes'], ['schema', 'Schema'],
+    ...graphs.map(g => [`cal/${g.slice}`, `Gold record: ${g.title}`]), ['checks', 'Checks']];
+  const route = () => {
+    const h = decodeURIComponent(location.hash.slice(1)) || 'changes';
+    const [path, q] = h.split('?');
+    return { path, params: new URLSearchParams(q || '') };
+  };
+  const go = (path, params = {}) => {
+    const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v != null && v !== '')).toString();
+    location.hash = path + (q ? `?${q}` : '');
+  };
+  const link = (text, path, params) => {
+    const q = new URLSearchParams(Object.entries(params || {})).toString();
+    return $('a', { href: `#${path}${q ? `?${q}` : ''}` }, text);
+  };
+
+  function header() {
+    const top = document.getElementById('review-top');
+    const fails = M.failures.length, open = M.records.filter(r => r.open).length;
+    const v = x => (x ? ` (v${x})` : '');
+    top.append(
+      $('h1', {}, 'Schema change review', M.schemaName ? `: ${M.schemaName}` : ''),
+      $('div', { class: 'sub' }, `${M.labels.base}${v(M.version.base)} → ${M.labels.head}${v(M.version.head)}`,
+        $('span', { class: `badge ${fails ? 'fail' : 'ok'}` }, fails ? `${plural(fails, 'check')} failing` : 'all checks pass'),
+        open ? $('span', { class: 'badge open' }, `${plural(open, 'change')} awaiting a human decision`) : null,
+        M.labels.built ? ` · built ${M.labels.built}` : ''));
+  }
+
+  function render() {
+    const { path, params } = route();
+    const nav = document.getElementById('review-tabs');
+    nav.replaceChildren(...tabs.map(([p, t]) => $('a', { href: `#${p}`, class: path === p ? 'on' : null }, t)));
+    const main = document.getElementById('review-view');
+    main.replaceChildren();
+    if (path === 'schema') viewSchema(main, params);
+    else if (path.startsWith('cal/')) viewGraph(main, graphs.find(g => `cal/${g.slice}` === path), params);
+    else if (path === 'checks') viewChecks(main);
+    else viewChanges(main);
+  }
+
+  // ---------- Changes: one review card per open record ----------
+  function withoutSummary(r) {
+    if (!r.without) return null;
+    return $('ul', {}, Object.entries(r.without).map(([slice, w]) => {
+      const bits = [];
+      if (w.nodes.length) bits.push(plural(w.nodes.length, 'node'));
+      if (w.links.length) bits.push(plural(w.links.length, 'link'));
+      if (w.attrs.length) bits.push(plural(w.attrs.length, 'value'));
+      const lost = bits.length ? `loses ${bits.join(', ')}` : 'loses nothing';
+      const unc = w.uncaught.length ? `; the seeded defect ${w.uncaught.join(', ')} goes uncaught` : '';
+      const title = graphs.find(g => g.slice === slice)?.title || slice;
+      return $('li', {}, link(`${title}: ${lost}${unc}`, `cal/${slice}`, { view: 'without', record: r.id }));
+    }));
+  }
+
+  const el = e => $('code', { class: 'el' }, e);
+  const valuesText = vs => (vs && vs.length ? ` (one of ${vs.join(' | ')})` : '');
+  function itemView(i) {
+    const def = i.definition ? $('span', { class: 'def' }, i.definition) : $('span', { class: 'def missing' }, 'no definition');
+    const redef = i.fields.includes('definition')
+      ? $('div', { class: 'redef' }, $('span', { class: 'def-old' }, i.baseDefinition || ''), ' → ', $('span', { class: 'def-new' }, i.definition || ''))
+      : null;
+    let head;
+    if (i.kind === 'class') {
+      head = i.op === 'added' ? [$('strong', {}, i.name), ' (new class): ']
+        : i.op === 'removed' ? [$('strong', {}, i.name), ' (class removed): ']
+          : [$('strong', {}, i.name), ` (class; ${i.fields.join(', ')} changes)`];
+    } else if (i.kind === 'attr') {
+      const sig = `${i.name}: ${i.type}${i.required ? ', required' : ''}${valuesText(i.values)}`;
+      head = i.op === 'added' ? [i.parent ? '' : [$('strong', {}, i.cls), ' gains '], $('strong', {}, sig), ': ']
+        : i.op === 'removed' ? [$('strong', {}, i.cls), ' loses ', $('strong', { class: 'def-old' }, i.name), ': ']
+          : [$('strong', {}, `${i.cls}.${i.name}`), ` (${i.fields.join(', ')} changes)`];
+    } else if (i.kind === 'value') {
+      head = [$('strong', {}, `${i.cls}.${i.name}`), i.op === 'added' ? ' gains the value ' : ' loses the value ',
+        $('strong', {}, `"${i.value}"`), `. ${i.name}: `];
+    } else if (i.kind === 'link') {
+      const sig = `${i.name}: from ${i.from.join(' or ')} to ${i.to.join(' or ')} (${i.min}..${i.max} per ${i.from.join('/')})`;
+      head = i.op === 'added' ? [$('strong', {}, sig), ' (new link): ']
+        : i.op === 'removed' ? [$('strong', {}, i.name), ' (link removed): '] : [$('strong', {}, i.name), ` (${i.fields.join(', ')} changes)`];
+    } else if (i.kind === 'end') {
+      head = [$('strong', {}, i.name), i.op === 'added' ? ' may now ' : ' may no longer ', i.side === 'from' ? 'start at ' : 'end at ', $('strong', {}, i.cls), '. ', i.name, ': '];
+    } else if (i.kind === 'inv') {
+      head = [$('strong', {}, `Rule ${i.name}`), i.op === 'added' ? ' (new rule): ' : i.op === 'removed' ? ' (rule removed): ' : ` (${i.fields.join(', ')} changes)`];
+    }
+    const showDef = !(i.op === 'changed' && i.fields.includes('definition'));
+    return $('li', { class: i.parent ? 'child' : null }, opBadge(i.op), head, showDef ? def : null, redef,
+      i.kind === 'inv' && i.rule ? $('div', { class: 'rule' }, 'Checks: ', ruleText(i.rule)) : null, ' ', el(i.element));
+  }
+
+  function exampleView(r, slice, ex) {
+    const wrap = $('div', { class: 'example' });
+    wrap.append($('div', { class: 'ex-title' }, `In the gold record “${ex.title}”`));
+    if (ex.nodes.length) {
+      const attrsLost = new Set(ex.attrs.map(([id, a]) => `${id}\u0000${a}`));
+      const lines = n => Object.entries(n.attrs || {}).map(([k, v]) => [{ text: `${k} = ${v}`, cls: attrsLost.has(`${n.id}\u0000${k}`) ? 'added' : null }]);
+      const sizes = ex.nodes.map(n => ({ id: n.id, ...boxSize(n.id, `«${n.type}»`, lines(n)) }));
+      const pos = layout(sizes, ex.links);
+      canvas(wrap, layer => {
+        for (const n of ex.nodes)
+          layer.append(drawBox(pos.get(n.id), n.id, `«${n.type}»`, lines(n), ex.uses.includes(n.id) ? 'added' : ex.checked.includes(n.id) ? 'checked' : null));
+        drawEdges(layer, pos, ex.links.map(l => ({ from: l.from, to: l.to, label: l.type, cls: l.uses ? 'added' : null, marker: l.uses ? 'added' : 'same' })));
+      }, pos, true);
+      const leg = [['added', 'uses this change']];
+      if (ex.checked.length) leg.push(['checked', 'checked by the rule']);
+      leg.push(['', 'what it joins']);
+      legend(wrap, leg);
+    }
+    if (ex.catches.length) wrap.append($('div', {}, 'Catches the seeded defect ',
+      ex.catches.map((c, k) => [k ? ', ' : '', $('strong', {}, c.title), ` (${c.name})`]), '.'));
+    wrap.append($('div', { class: 'more' }, link('See the whole gold record without this change', `cal/${slice}`, { view: 'without', record: r.id })));
+    return wrap;
+  }
+
+  function cardView(r) {
+    const row = (label, ...body) => $('div', { class: 'row' }, $('div', { class: 'rv-label' }, label), $('div', { class: 'body' }, ...body));
+    const examples = Object.entries(r.examples || {});
+    return $('section', { class: 'card', id: r.id },
+      $('div', { class: 'card-head' }, $('span', { class: 'rid' }, r.id), $('span', { class: 'rtitle' }, r.title || ''), $('span', { class: 'badge open' }, 'open')),
+      row('What it is', $('ul', { class: 'items' }, r.items.map(itemView))),
+      row('Why', r.why || $('em', {}, 'missing')),
+      row('The example', examples.length ? examples.map(([s, ex]) => exampleView(r, s, ex))
+        : r.without ? $('em', {}, 'No gold record uses it.')
+          : $('span', { class: 'muted' }, 'Removals and changes need no example. Compare ', link('before and after', 'schema', { mode: 'before' }), '.')),
+      row('Without it', $('div', {}, r.without_text || $('em', {}, 'missing')), withoutSummary(r)),
+      row('Alternatives', (r.alternatives || []).length ? $('ul', {}, r.alternatives.map(a => $('li', {}, a))) : $('em', {}, 'missing')),
+      row('Checks', r.failures.length
+        ? $('ul', { class: 'fails' }, r.failures.map(f => $('li', {}, $('code', {}, f.rule), ': ', f.message)))
+        : $('span', { class: 'ok' }, '✓ All checks pass for this change.')),
+      row('Your decision', $('div', {}, 'Open. Decide on the pull request: ', $('strong', {}, 'accept'), ', ', $('strong', {}, 'reject'), ' or ',
+        $('strong', {}, 'amend'), ', with your reasons. Your words are copied into this record with a link, and you approve that commit.')));
+  }
+
+  function viewChanges(main) {
+    const open = M.records.filter(r => r.open), done = M.records.filter(r => !r.open && !r.earlier);
+    const earlier = M.records.filter(r => r.earlier);
+    main.append($('h2', {}, plural(open.length, 'change') + ' awaiting a decision'));
+    main.append($('p', { class: 'rv-note' }, 'One card per change. For each, ask: is the definition clear, and is it one thing? Is the need real? Is the example real content, recorded correctly? Does what is lost without it matter? Would an alternative be simpler? The decision is yours; this page only shows it.'));
+    if (!M.changes.length) main.append($('p', { class: 'rv-note' }, 'No schema change between base and head.'));
+    const claimedParent = c => c.parent && M.changes.find(p => p.element === c.parent)?.record;
+    const unclaimed = M.changes.filter(c => !c.record && !claimedParent(c));
+    if (unclaimed.length) main.append($('div', { class: 'banner lost' }, 'Changed, but claimed by no open record: ',
+      unclaimed.map((c, i) => [i ? ', ' : '', $('code', {}, c.element)])));
+    if (open.length) main.append($('nav', { class: 'cards-toc' }, open.map(r => $('a', { href: `#changes`, onclick: ev => { ev.preventDefault(); document.getElementById(r.id).scrollIntoView(); } }, `${r.id} ${r.title || ''}`))));
+    for (const r of open) main.append(cardView(r));
+    if (earlier.length) main.append($('p', { class: 'rv-note' }, 'Still awaiting a decision in an earlier change, not reviewed here: ',
+      earlier.map((r, i) => [i ? ', ' : '', $('strong', {}, r.id), ` ${r.title || ''}`]), '.'));
+    if (done.length) {
+      main.append($('details', {}, $('summary', {}, `Decided records (${done.length})`),
+        $('table', {}, $('thead', {}, $('tr', {}, ['Record', 'Elements', 'Outcome', 'By', 'Date'].map(h => $('th', {}, h)))),
+          $('tbody', {}, done.map(r => $('tr', {},
+            $('td', {}, $('strong', {}, r.id), $('br'), r.title || ''),
+            $('td', {}, (r.elements || []).map((e, i) => [i ? ', ' : '', $('code', {}, e)])),
+            $('td', {}, r.decision.outcome || ''),
+            $('td', {}, r.decision.by || ''),
+            $('td', {}, r.decision.link ? $('a', { href: r.decision.link }, r.decision.date || 'link') : (r.decision.date || ''))))))));
+    }
+  }
+
+  // ---------- layout: layered, left to right, stable across modes ----------
+  function layout(nodes, edges) {
+    const ids = nodes.map(n => n.id);
+    const out = new Map(ids.map(i => [i, []])), inc = new Map(ids.map(i => [i, []]));
+    for (const e of edges) if (e.from !== e.to && out.has(e.from) && out.has(e.to)) { out.get(e.from).push(e.to); inc.get(e.to).push(e.from); }
+    // drop back edges (DFS) so ranks are defined
+    const state = new Map(), fwd = new Map(ids.map(i => [i, []]));
+    const visit = v => {
+      state.set(v, 1);
+      for (const w of out.get(v)) {
+        if (state.get(w) === 1) continue;
+        fwd.get(v).push(w);
+        if (!state.get(w)) visit(w);
+      }
+      state.set(v, 2);
+    };
+    const starts = [...ids].sort((a, b) => inc.get(a).length - inc.get(b).length || a.localeCompare(b));
+    for (const v of starts) if (!state.get(v)) visit(v);
+    const rank = new Map(ids.map(i => [i, 0]));
+    for (let pass = 0; pass < ids.length; pass++) {
+      let moved = false;
+      for (const v of ids) for (const w of fwd.get(v)) if (rank.get(w) < rank.get(v) + 1) { rank.set(w, rank.get(v) + 1); moved = true; }
+      if (!moved) break;
+    }
+    const cols = [];
+    for (const n of nodes) (cols[rank.get(n.id)] ||= []).push(n);
+    for (const c of cols) if (c) c.sort((a, b) => a.id.localeCompare(b.id));
+    const pos = new Map();
+    for (let k = 1; k < cols.length; k++) {
+      if (!cols[k]) continue;
+      const idx = new Map((cols[k - 1] || []).map((n, i) => [n.id, i]));
+      const bary = n => { const ps = inc.get(n.id).filter(p => idx.has(p)).map(p => idx.get(p)); return ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : Infinity; };
+      cols[k].sort((a, b) => bary(a) - bary(b) || a.id.localeCompare(b.id));
+    }
+    let x = 0;
+    for (const c of cols) {
+      if (!c) continue;
+      const w = Math.max(...c.map(n => n.w));
+      const total = c.reduce((s, n) => s + n.h, 0) + 40 * (c.length - 1);
+      let y = -total / 2;
+      for (const n of c) { pos.set(n.id, { x: x + (w - n.w) / 2, y, w: n.w, h: n.h }); y += n.h + 40; }
+      x += w + 140;
+    }
+    return pos;
+  }
+
+  // ---------- drawing ----------
+  const LINE = 17, PAD = 10, HEAD = 26;
+  function boxSize(title, sub, lines) {
+    const w = Math.max(width(title, 13, true), sub ? width(sub) : 0, ...lines.map(l => width(l.map(p => p.text).join('')))) + 2 * PAD;
+    return { w: Math.max(120, Math.ceil(w)), h: HEAD + (sub ? LINE : 0) + Math.max(1, lines.length) * LINE + 6 };
+  }
+  function drawBox(p, title, sub, lines, cls, tip) {
+    const g = S('g', { class: `box ${cls || ''}`, transform: `translate(${p.x},${p.y})` });
+    if (tip) g.append(S('title', {}, tip));
+    g.append(S('rect', { class: 'frame', width: p.w, height: p.h, rx: 4 }));
+    g.append(S('rect', { class: 'head', x: 1, y: 1, width: p.w - 2, height: HEAD - 2, rx: 3 }));
+    g.append(S('text', { class: 'name', x: PAD, y: 18 }, title));
+    let y = HEAD + 13;
+    if (sub) { g.append(S('text', { class: 'type', x: PAD, y }, sub)); y += LINE; }
+    g.append(S('line', { x1: 0, x2: p.w, y1: HEAD, y2: HEAD, stroke: 'var(--line)' }));
+    for (const l of lines) {
+      g.append(S('text', { x: PAD, y }, l.map(part => S('tspan', { class: part.cls || null }, part.text))));
+      y += LINE;
+    }
+    return g;
+  }
+  function clip(p, tx, ty) {
+    const cx = p.x + p.w / 2, cy = p.y + p.h / 2, dx = tx - cx, dy = ty - cy;
+    if (!dx && !dy) return [cx, cy];
+    const s = Math.min(Math.abs((p.w / 2) / (dx || 1e-9)), Math.abs((p.h / 2) / (dy || 1e-9)));
+    return [cx + dx * s, cy + dy * s];
+  }
+  function drawEdges(svg, pos, edges) {
+    const pairCount = new Map();
+    for (const e of edges) {
+      const a = pos.get(e.from), b = pos.get(e.to);
+      if (!a || !b) continue;
+      const key = [e.from, e.to].sort().join('\u0000');
+      const k = pairCount.get(key) || 0; pairCount.set(key, k + 1);
+      const g = S('g', { class: `edge ${e.cls || ''}` });
+      let lx, ly, d;
+      if (e.from === e.to) {
+        const x = a.x + a.w, y = a.y, r = 26 + 14 * k;
+        d = `M ${x - 24} ${y} C ${x - 24} ${y - r * 1.4}, ${x + r * 1.4} ${y + 22}, ${x} ${y + 22}`;
+        lx = x + r * 0.5; ly = y - r * 0.6;
+      } else {
+        const [ax, ay] = [a.x + a.w / 2, a.y + a.h / 2], [bx, by] = [b.x + b.w / 2, b.y + b.h / 2];
+        const base = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 34 * (e.from < e.to ? 1 : -1);
+        const len = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / len, ny = (bx - ax) / len;
+        // bend the link until it clears every other box
+        const others = [...pos.entries()].filter(([id]) => id !== e.from && id !== e.to).map(([, p]) => p);
+        const hits = (mx, my) => {
+          const [sx, sy] = clip(a, mx, my), [tx, ty] = clip(b, mx, my);
+          for (let i = 1; i < 20; i++) {
+            const t = i / 20, x = (1 - t) ** 2 * sx + 2 * (1 - t) * t * mx + t * t * tx, y = (1 - t) ** 2 * sy + 2 * (1 - t) * t * my + t * t * ty;
+            if (others.some(p => x > p.x - 6 && x < p.x + p.w + 6 && y > p.y - 6 && y < p.y + p.h + 6)) return true;
+          }
+          return false;
+        };
+        let off = base;
+        for (const step of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6]) {
+          off = base + step * 50;
+          if (!hits((ax + bx) / 2 + nx * off, (ay + by) / 2 + ny * off)) break;
+        }
+        const mx = (ax + bx) / 2 + nx * off, my = (ay + by) / 2 + ny * off;
+        const [sx, sy] = clip(a, mx, my), [tx, ty] = clip(b, mx, my);
+        d = `M ${sx} ${sy} Q ${mx} ${my} ${tx} ${ty}`;
+        lx = 0.25 * sx + 0.5 * mx + 0.25 * tx; ly = 0.25 * sy + 0.5 * my + 0.25 * ty;
+      }
+      g.append(S('path', { d, 'marker-end': `url(#arr-${e.marker || 'same'})` }));
+      const tw = width(e.label, 11) + 8;
+      g.append(S('rect', { class: 'lbl', x: lx - tw / 2, y: ly - 9, width: tw, height: 15, rx: 3 }));
+      g.append(S('text', { x: lx, y: ly + 3, 'text-anchor': 'middle' }, e.label));
+      if (e.tip) g.append(S('title', {}, e.tip));
+      svg.append(g);
+    }
+  }
+  function canvas(main, build, pos, small) {
+    const svg = S('svg', { xmlns: NS });
+    const defs = S('defs');
+    for (const [k, c] of [['same', 'var(--muted)'], ['added', 'var(--added)'], ['removed', 'var(--removed)'], ['changed', 'var(--changed)']])
+      defs.append(S('marker', { id: `arr-${k}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 9, markerHeight: 9, markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse' },
+        S('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: c })));
+    svg.append(defs);
+    const layer = S('g');
+    svg.append(layer);
+    const box = $('div', { class: 'canvas' }, svg);
+    main.append(box);
+    build(layer);
+    // fit to every box of the layout, drawn or not, so switching modes moves nothing
+    for (const p of (pos ? pos.values() : [])) layer.append(S('rect', { x: p.x, y: p.y, width: p.w, height: p.h, fill: 'none', stroke: 'none' }));
+    let vb;
+    const fit = () => {
+      const bb = layer.getBBox();
+      // fit, but never enlarge past 1:1; a small diagram gets a smaller canvas
+      svg.style.height = `${Math.round(Math.min(window.innerHeight * (small ? 0.45 : 0.7), Math.max(small ? 140 : 220, bb.height + 60)))}px`;
+      const r = svg.getBoundingClientRect();
+      const w = Math.max(bb.width + 60, r.width || 0), h = Math.max(bb.height + 60, r.height || 0);
+      const sc = Math.max(w / (r.width || w), h / (r.height || h));
+      const vw = (r.width || w) * sc, vh = (r.height || h) * sc;
+      vb = { x: bb.x + bb.width / 2 - vw / 2, y: bb.y + bb.height / 2 - vh / 2, w: vw, h: vh };
+      svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+    };
+    const set = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+    const zoom = (f, cx, cy) => {
+      cx ??= vb.x + vb.w / 2; cy ??= vb.y + vb.h / 2;
+      vb = { x: cx - (cx - vb.x) * f, y: cy - (cy - vb.y) * f, w: vb.w * f, h: vb.h * f }; set();
+    };
+    const toSvg = ev => { const r = svg.getBoundingClientRect(); return [vb.x + (ev.clientX - r.left) / r.width * vb.w, vb.y + (ev.clientY - r.top) / r.height * vb.h]; };
+    svg.addEventListener('wheel', ev => { ev.preventDefault(); const [x, y] = toSvg(ev); zoom(ev.deltaY > 0 ? 1.12 : 1 / 1.12, x, y); }, { passive: false });
+    let drag = null;
+    svg.addEventListener('pointerdown', ev => { drag = { x: ev.clientX, y: ev.clientY, vb: { ...vb } }; svg.classList.add('drag'); svg.setPointerCapture(ev.pointerId); });
+    svg.addEventListener('pointermove', ev => {
+      if (!drag) return;
+      const r = svg.getBoundingClientRect();
+      vb.x = drag.vb.x - (ev.clientX - drag.x) / r.width * vb.w; vb.y = drag.vb.y - (ev.clientY - drag.y) / r.height * vb.h; set();
+    });
+    svg.addEventListener('pointerup', () => { drag = null; svg.classList.remove('drag'); });
+    box.append($('div', { class: 'zoom' },
+      $('button', { onclick: () => zoom(1 / 1.25), title: 'Zoom in' }, '+'),
+      $('button', { onclick: () => zoom(1.25), title: 'Zoom out' }, '−'),
+      $('button', { onclick: fit, title: 'Fit' }, 'Fit')));
+    requestAnimationFrame(fit);
+    fit();
+  }
+  function legend(main, items) {
+    main.append($('div', { class: 'legend' }, items.map(([cls, text]) => $('span', {}, $('i', { class: cls }), text))));
+  }
+  function radios(main, name, options, current, onpick) {
+    main.append($('div', { class: 'controls' }, options.map(([v, t]) => $('label', {},
+      $('input', { type: 'radio', name, value: v, checked: v === current ? 'checked' : null, onchange: () => onpick(v) }), t))));
+  }
+
+  // ---------- Schema ----------
+  function viewSchema(main, params) {
+    const mode = ['overlay', 'before', 'after'].includes(params.get('mode')) ? params.get('mode') : 'overlay';
+    main.append($('h2', {}, 'The schema'));
+    main.append($('p', { class: 'rv-note' }, 'Overlay marks what the change adds, changes and removes; before and after use the same layout, so nothing moves between them. Each class shows its attributes as a tree, with what changes highlighted. Click a class or a link for its definition.'));
+    const C = M.schema.classes;
+    if (!C.length) { main.append($('div', { class: 'empty' }, 'The schema is empty. The first change adds its first class.')); return; }
+    // the same viewer as the site: overlay, before and after; tiers; only what changed; attribute trees
+    const box = $('div', { class: 'kg-view', 'data-manual': '', 'data-mode': mode });
+    main.append(box);
+    window.KgView.mount(box, M.graph);
+    const visible = x => mode === 'overlay' || (mode === 'before' ? x.inBase !== false && x.status !== 'added' : x.inHead !== false && x.status !== 'removed');
+    const mark = st => (mode === 'overlay' && st !== 'same' ? st : null);
+
+    const inv = M.schema.invariants.filter(visible);
+    if (inv.length) {
+      main.append($('h2', {}, 'Rules'));
+      main.append($('table', {}, $('thead', {}, $('tr', {}, ['Rule', 'Definition', 'Checks'].map(h => $('th', {}, h)))),
+        $('tbody', {}, inv.map(i => $('tr', {},
+          $('td', {}, mark(i.status) ? opBadge(i.status) : null, $('code', {}, i.id)),
+          $('td', {}, i.definition || ''),
+          $('td', {}, $('code', {}, ruleText(i.rule))))))));
+    }
+    const redefined = [...C.filter(c => c.fields.includes('definition')).map(c => [`class:${c.name}`, c]),
+      ...C.flatMap(c => c.attrs.filter(a => a.fields.includes('definition')).map(a => [`attr:${c.name}.${a.name}`, a])),
+      ...M.schema.links.filter(l => l.fields.includes('definition')).map(l => [`link:${l.name}`, l]),
+      ...M.schema.invariants.filter(i => i.fields.includes('definition')).map(i => [`inv:${i.id}`, i])];
+    if (redefined.length) {
+      main.append($('h2', {}, 'Changed definitions'));
+      main.append($('table', {}, $('thead', {}, $('tr', {}, ['Element', 'Before', 'After'].map(h => $('th', {}, h)))),
+        $('tbody', {}, redefined.map(([el, x]) => $('tr', {}, $('td', {}, $('code', {}, el)),
+          $('td', { class: 'def-old' }, x.baseDefinition || ''), $('td', { class: 'def-new' }, x.definition || ''))))));
+    }
+    main.append($('details', {}, $('summary', {}, 'All definitions'),
+      $('table', {}, $('thead', {}, $('tr', {}, ['Element', 'Definition'].map(h => $('th', {}, h)))),
+        $('tbody', {}, [
+          ...C.filter(c => c.status !== 'removed').flatMap(c => [
+            $('tr', {}, $('td', {}, $('code', {}, `class:${c.name}`)), $('td', {}, c.definition || '')),
+            ...c.attrs.filter(a => a.status !== 'removed').map(a => $('tr', {}, $('td', {}, $('code', {}, `attr:${c.name}.${a.name}`)), $('td', {}, a.definition || '')))]),
+          ...M.schema.links.filter(l => l.status !== 'removed').map(l => $('tr', {}, $('td', {}, $('code', {}, `link:${l.name}`)), $('td', {}, l.definition || '')))]))));
+  }
+  function ruleText(r) {
+    if (!r) return '';
+    if (r.kind === 'requires-link') {
+      const when = Object.entries(r.when || {}).map(([k, v]) => `${k} = ${v}`).join(', ');
+      return `every ${r.class}${when ? ` with ${when}` : ''} has at least ${r.min ?? 1} ${r.direction === 'in' ? 'incoming' : 'outgoing'} ${r.link}`;
+    }
+    return JSON.stringify(r);
+  }
+
+  // ---------- Gold records ----------
+  function viewGraph(main, g, params) {
+    if (!g) { main.append($('div', { class: 'empty' }, 'No such gold record.')); return; }
+    const recs = M.records.filter(r => r.open && r.without && r.without[g.slice]);
+    let view = params.get('view') || 'head';
+    const rec = recs.find(r => r.id === params.get('record'));
+    if (view === 'without' && !rec) view = 'head';
+    main.append($('h2', {}, `Gold record: ${g.title}`));
+    main.append($('p', { class: 'rv-note' }, 'Calibration content: a hand-checked graph typed by the schema. It is public and never used as hold-out.'));
+    const opts = [['head', 'As recorded'], ['diff', 'Changes to this gold record'], ...recs.map(r => [`without:${r.id}`, `Without ${r.id}`])];
+    const cur = view === 'without' ? `without:${rec.id}` : view;
+    main.append($('div', { class: 'controls' }, $('label', {}, 'Show ', $('select', {
+      onchange: ev => { const v = ev.target.value; if (v.startsWith('without:')) go(`cal/${g.slice}`, { view: 'without', record: v.slice(8) }); else go(`cal/${g.slice}`, { view: v }); },
+    }, opts.map(([v, t]) => $('option', { value: v, selected: v === cur ? 'selected' : null }, t))))));
+
+    const headNodes = g.head?.nodes || [], baseNodes = g.base?.nodes || [];
+    const headIds = new Set(headNodes.map(n => n.id));
+    const all = [...headNodes, ...baseNodes.filter(n => !headIds.has(n.id))];
+    const baseById = new Map(baseNodes.map(n => [n.id, n]));
+    const keyOf = l => `${l.from} ${l.type} ${l.to}`;
+    const headKeys = new Set((g.head?.links || []).map(keyOf));
+    const allLinks = [...(g.head?.links || []), ...(g.base?.links || []).filter(l => !headKeys.has(keyOf(l)))];
+    const nd = new Map(g.diff.nodes.map(n => [n.id, n])), ld = new Map(g.diff.links.map(l => [l.key, l.op]));
+    const w = view === 'without' ? rec.without[g.slice] : null;
+
+    if (view === 'diff') {
+      legend(main, [['', 'unchanged'], ['added', 'added'], ['changed', 'changed'], ['removed', 'removed']]);
+      if (!g.diff.nodes.length && !g.diff.links.length) main.append($('div', { class: 'banner info' }, 'This gold record did not change.'));
+    } else if (view === 'without') {
+      legend(main, [['lost', 'lost without the change'], ['checked', 'checked by the rule']]);
+      main.append($('div', { class: 'banner lost' }, `Without ${rec.id} (${rec.title || ''}): `, rec.without_text || rec.without_note || '',
+        w.uncaught.length ? ` Seeded defects no longer caught: ${w.uncaught.join(', ')}.` : '',
+        !w.nodes.length && !w.links.length && !w.attrs.length && !w.uncaught.length ? ' This gold record loses nothing.' : ''));
+    }
+
+    const lostLinks = new Set((w?.links || []).map(i => keyOf(g.head.links[i])));
+    const lostAttrs = new Set((w?.attrs || []).map(([id, a]) => `${id}\u0000${a}`));
+    const nodeLines = (n, forSize) => {
+      const b = baseById.get(n.id);
+      const keys = [...new Set([...Object.keys(n.attrs || {}), ...(forSize && b ? Object.keys(b.attrs || {}) : [])])];
+      if (view === 'diff' && b && headIds.has(n.id)) for (const k of Object.keys(b.attrs || {})) if (!keys.includes(k)) keys.push(k);
+      return keys.map(k => {
+        const v = n.attrs?.[k];
+        if (view === 'diff' && nd.get(n.id)?.op === 'changed' && nd.get(n.id).attrs.includes(k)) {
+          const old = b?.attrs?.[k];
+          return [{ text: `${k} = ` }, ...(old !== undefined ? [{ text: String(old), cls: 'removed' }] : []),
+            ...(old !== undefined && v !== undefined ? [{ text: ' → ' }] : []),
+            ...(v !== undefined ? [{ text: String(v), cls: 'added' }] : [])];
+        }
+        const val = v !== undefined ? v : b?.attrs?.[k];
+        return [{ text: `${k} = ${val}`, cls: lostAttrs.has(`${n.id}\u0000${k}`) ? 'lost' : null }];
+      });
+    };
+    const sizes = all.map(n => ({ id: n.id, ...boxSize(n.id, `«${n.type}»`, nodeLines(n, true)) }));
+    const pos = layout(sizes, allLinks);
+    canvas(main, layer => {
+      const shown = new Set();
+      for (const n of all) {
+        const inHead = headIds.has(n.id);
+        let cls = null;
+        if (view === 'diff') cls = nd.get(n.id)?.op || null;
+        else if (!inHead) continue;
+        if (w) cls = w.nodes.includes(n.id) ? 'lost' : w.checked.includes(n.id) ? 'checked' : null;
+        shown.add(n.id);
+        layer.append(drawBox(pos.get(n.id), n.id, `«${n.type}»`, nodeLines(n, false), cls));
+      }
+      const edges = [];
+      for (const l of allLinks) {
+        const k = keyOf(l);
+        let cls = null;
+        if (view === 'diff') cls = ld.get(k) || null;
+        else if (!headKeys.has(k)) continue;
+        if (w && lostLinks.has(k)) cls = 'lost';
+        edges.push({ from: l.from, to: l.to, label: cls === 'lost' ? `✕ ${l.type}` : l.type, cls,
+          marker: cls === 'lost' ? 'removed' : cls === 'changed' ? 'changed' : cls || 'same' });
+      }
+      drawEdges(layer, pos, edges.filter(e => shown.has(e.from) && shown.has(e.to)));
+    }, pos);
+
+    main.append($('h2', {}, 'Findings on this gold record'));
+    if (!g.findings.length) main.append($('p', { class: 'rv-note' }, 'None: the schema licenses everything in it.'));
+    else main.append(findingTable(g.findings));
+    main.append($('h2', {}, 'Seeded defects'));
+    if (!g.defects.length) main.append($('p', { class: 'rv-note' }, 'None yet.'));
+    else main.append($('table', {}, $('thead', {}, $('tr', {}, ['Defect', 'Expects', 'Result'].map(h => $('th', {}, h)))),
+      $('tbody', {}, g.defects.map(d => $('tr', {},
+        $('td', {}, $('strong', {}, d.name), $('br'), d.title),
+        $('td', {}, d.expect.map((e, i) => [i ? ', ' : '', $('code', {}, e)])),
+        $('td', {}, d.caught ? $('span', { class: 'op added' }, 'caught')
+          : [$('span', { class: 'op removed' }, 'not caught'), ' missing ', d.missing.map((e, i) => [i ? ', ' : '', $('code', {}, e)])]))))));
+  }
+
+  // ---------- Checks ----------
+  function findingTable(fs) {
+    return $('table', {}, $('thead', {}, $('tr', {}, ['Where', 'Rule', 'At', 'Message'].map(h => $('th', {}, h)))),
+      $('tbody', {}, fs.map(f => $('tr', {}, $('td', {}, f.where || ''), $('td', {}, $('code', {}, f.rule)), $('td', {}, f.at || ''), $('td', {}, f.message || '')))));
+  }
+  function viewChecks(main) {
+    main.append($('h2', {}, 'Checks'));
+    main.append($('p', { class: 'rv-note' }, 'The schema is well formed; every gold record is licensed by it; every seeded defect is caught; every change is claimed by a complete record and shown by a gold record or a caught seeded defect.'));
+    if (!M.failures.length) main.append($('div', { class: 'banner info' }, 'All checks pass.'));
+    else main.append(findingTable(M.failures));
+  }
+
+  header();
+  window.addEventListener('hashchange', render);
+  render();
+})();
+
+</script>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+    <p><a href="#top" id="back-to-top"></a></p>
+  
+
+  
+
+  <div class="d-md-none mt-4 fs-2">
+    
+    
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    
+  </div>
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+    
+
+
+
+
+
+<script type="module">
+  
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.esm.min.mjs';
+  
+
+  var config = {}
+;
+  mermaid.initialize(config);
+  mermaid.run({
+    querySelector: '.language-mermaid',
+  });
+</script>
+
+
+
+  
+</body>
+</html>
+
