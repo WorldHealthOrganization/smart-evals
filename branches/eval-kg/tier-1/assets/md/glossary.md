@@ -1,6 +1,6 @@
 # Glossary
 
-Generated 2026-12-17 13:55 UTC.
+Generated 2026-12-18 07:27 UTC.
 
 ## Terms of the framework
 
@@ -22,17 +22,17 @@ Generated 2026-12-17 13:55 UTC.
 
 | Concept | Kind | Tier | Status | Definition |
 | --- | --- | --- | --- | --- |
-| **Actor** | class | Tier 1 | **new** | Abstract: anyone who can act in the harness, either a Human or an Agent. |
+| **Actor** | class | Tier 0 | **new** | Abstract: anyone who can act in the harness, either a Human or an Agent. |
 | **AFFECTS** | link | Tier 1 | **new** | _no definition yet_ |
-| **Agent** | class | Tier 1 | **new** | An AI actor with a model lineage, a purpose, an autonomy level and a budget of gate attempts. It runs in a specific environment. |
+| **Agent** | class | Tier 0 | **new** | An AI actor with a model lineage, a purpose, an autonomy level and a budget of gate attempts. It runs in a specific environment. |
 | **APPLIES_TO** | link | Tier 1 | **new** | _no definition yet_ |
-| **Artifact** | class | Tier 1 | **new** | One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported). |
-| **ArtifactType** | class | Tier 1 | **new** | A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to. |
+| **Artifact** | class | Tier 0 | **new** | One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported). |
+| **ArtifactType** | class | Tier 0 | **new** | A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to. |
 | **CITES** | link | Tier 1 | **new** | _no definition yet_ |
-| **CONTAINS** | link | Tier 1 | **new** | _no definition yet_ |
+| **CONTAINS** | link | Tier 0 | **new** | _no definition yet_ |
 | **COVERS** | link | Tier 1 | **new** | _no definition yet_ |
-| **CREATED_BY** | link | Tier 1 | **new** | materialised from facets.common.created_by |
-| **DERIVED_FROM** | link | Tier 1 | **new** | provenance of generated or rewritten content |
+| **CREATED_BY** | link | Tier 0 | **new** | materialised from facets.common.created_by |
+| **DERIVED_FROM** | link | Tier 0 | **new** | provenance of generated or rewritten content |
 | **DETECTS** | link | Tier 1 | **new** | _no definition yet_ |
 | **EXTENDS** | link | Tier 1 | **new** | acyclic |
 | **FailureMode** | class | Tier 1 | **new** | A named way a specification can go wrong, with where it was discovered. Every sensor exists to detect at least one. |
@@ -43,11 +43,11 @@ Generated 2026-12-17 13:55 UTC.
 | **GOVERNED_BY** | link | Tier 1 | **new** | _no definition yet_ |
 | **HAS_FEATURE** | link | Tier 1 | **new** | _no definition yet_ |
 | **HAS_SCENARIO** | link | Tier 1 | **new** | _no definition yet_ |
-| **HAS_TYPE** | link | Tier 1 | **new** | _no definition yet_ |
-| **Human** | class | Tier 1 | **new** | A person with accountability. Owners, approvers and custodians are always humans. |
+| **HAS_TYPE** | link | Tier 0 | **new** | _no definition yet_ |
+| **Human** | class | Tier 0 | **new** | A person with accountability. Owners, approvers and custodians are always humans. |
 | **INCLUDES** | link | Tier 1 | **new** | _no definition yet_ |
-| **OWNED_BY** | link | Tier 1 | **new** | _no definition yet_ |
-| **OWNER** | link | Tier 1 | **new** | Accountable human, never an agent |
+| **OWNED_BY** | link | Tier 0 | **new** | _no definition yet_ |
+| **OWNER** | link | Tier 0 | **new** | Accountable human, never an agent |
 | **PAIRS_WITH** | link | Tier 1 | **new** | symmetric; the two sensors pull in opposite directions |
 | **Policy** | class | Tier 1 | **new** | A named, versioned, reusable statement of what is acceptable: which sensors apply to what, with which parameters, which findings gate, and the baseline and suppression rules. |
 | **PRODUCED** | link | Tier 1 | **new** | _no definition yet_ |
@@ -56,9 +56,9 @@ Generated 2026-12-17 13:55 UTC.
 | **Scenario** | class | Tier 1 | **new** | One Gherkin scenario. It cites a policy instead of restating thresholds, and can cover model elements or artifact types. |
 | **Sensor** | class | Tier 1 | **new** | A detector for one failure mode: computational, inferential or human. It returns structured findings and never decides pass or fail on its own. |
 | **SensorRun** | class | Tier 1 | **new** | One execution of a sensor on an artifact with its effective parameters. Append-only. |
-| **Specification** | class | Tier 1 | **new** | A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to. |
+| **Specification** | class | Tier 0 | **new** | A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to. |
 | **Suite** | class | Tier 1 | **new** | A group of features of one class: predefined, content, proposed or holdout. The class decides who can change it and who can see it. |
-| **SUPERSEDES** | link | Tier 1 | **new** | materialised from facets.common.supersedes |
+| **SUPERSEDES** | link | Tier 0 | **new** | materialised from facets.common.supersedes |
 | **VALIDATED_BY** | link | Tier 1 | **new** | _no definition yet_ |
 | **Verdict** | class | Tier 1 | **new** | The outcome of a scenario in a test run (SUCCESS, FAILURE or UNDEFINED), citing the policy version applied. Append-only. |
 | **VERDICT_CITES** | link | Tier 1 | **new** | _no definition yet_ |
