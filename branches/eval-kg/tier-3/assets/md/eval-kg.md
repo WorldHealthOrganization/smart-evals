@@ -1,6 +1,6 @@
 # The eval KG: tables
 
-Generated 2026-12-17 13:55 UTC by tools/bin/build-site.mjs from schema/schema.json.
+Generated 2026-12-18 07:27 UTC by tools/bin/build-site.mjs from schema/schema.json.
 
 ## Summary
 
@@ -8,11 +8,12 @@ Compared: main → eval-kg/tier-3.
 
 | Tier | Classes | new | changed | removed | Links | new | changed | removed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tier 1 | 16 | 16 | 0 | 0 | 142 | 142 | 0 | 0 |
+| Tier 0 | 6 | 6 | 0 | 0 | 123 | 123 | 0 | 0 |
+| Tier 1 | 10 | 10 | 0 | 0 | 19 | 19 | 0 | 0 |
 | Tier 2 | 11 | 11 | 0 | 0 | 16 | 16 | 0 | 0 |
 | Tier 3 | 9 | 9 | 0 | 0 | 81 | 81 | 0 | 0 |
 
-## Tier 1
+## Tier 0
 
 ### Classes
 
@@ -22,18 +23,8 @@ Compared: main → eval-kg/tier-3.
 | `Agent` | **new** |  | An AI actor with a model lineage, a purpose, an autonomy level and a budget of gate attempts. It runs in a specific environment. |
 | `Artifact` | **new** |  | One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported). |
 | `ArtifactType` | **new** |  | A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to. |
-| `FailureMode` | **new** |  | A named way a specification can go wrong, with where it was discovered. Every sensor exists to detect at least one. |
-| `Feature` | **new** |  | A Gherkin feature file in a suite, with tags and a content hash. |
-| `Finding` | **new** |  | One structured result of a sensor run: rule, location, severity, evidence and a suggested action. Append-only; corrections add new findings. |
-| `Fixture` | **new** |  | A known-good, known-bad, adversarial or seeded-defect example used to calibrate a sensor, with the findings it should produce. |
 | `Human` | **new** |  | A person with accountability. Owners, approvers and custodians are always humans. |
-| `Policy` | **new** |  | A named, versioned, reusable statement of what is acceptable: which sensors apply to what, with which parameters, which findings gate, and the baseline and suppression rules. |
-| `Scenario` | **new** |  | One Gherkin scenario. It cites a policy instead of restating thresholds, and can cover model elements or artifact types. |
-| `Sensor` | **new** |  | A detector for one failure mode: computational, inferential or human. It returns structured findings and never decides pass or fail on its own. |
-| `SensorRun` | **new** |  | One execution of a sensor on an artifact with its effective parameters. Append-only. |
 | `Specification` | **new** |  | A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to. |
-| `Suite` | **new** |  | A group of features of one class: predefined, content, proposed or holdout. The class decides who can change it and who can see it. |
-| `Verdict` | **new** |  | The outcome of a scenario in a test run (SUCCESS, FAILURE or UNDEFINED), citing the policy version applied. Append-only. |
 
 ### Attributes
 
@@ -68,95 +59,7 @@ Compared: main → eval-kg/tier-3.
 | `ArtifactType` | `name` | string (required) | **new** | StructureDefinition, ValueSet, Example, NarrativePage, ... |
 | `ArtifactType` | `format` | string | **new** |  |
 | `ArtifactType` | `schema_ref` | uri | **new** |  |
-| `FailureMode` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
-| `FailureMode` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
-| `FailureMode` | `created_at` | date (required) | **new** |  |
-| `FailureMode` | `protection` | enum (required): open, guarded, protected | **new** |  |
-| `FailureMode` | `exposure_definition_to_agents` | enum (required): full, none | **new** |  |
-| `FailureMode` | `exposure_results_to_agents` | enum (required): full, coarse, none | **new** |  |
-| `FailureMode` | `exposure_class` | enum: visible, deterrent, blackbox, holdout | **new** | Derived from exposure |
-| `FailureMode` | `review_by` | date | **new** | Past date => node is stale and flagged |
-| `FailureMode` | `description` | string (required) | **new** |  |
-| `FailureMode` | `severity_class` | enum: minor, major, critical | **new** |  |
-| `FailureMode` | `discovered_from` | enum (required): ballot-comment, bug, review-note, incident, red-team, other | **new** |  |
-| `FailureMode` | `source_ref` | string | **new** |  |
-| `Feature` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
-| `Feature` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
-| `Feature` | `created_at` | date (required) | **new** |  |
-| `Feature` | `path` | string (required) | **new** |  |
-| `Feature` | `tags` | string | **new** |  |
-| `Feature` | `content_hash` | string (required) | **new** |  |
-| `Finding` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
-| `Finding` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
-| `Finding` | `created_at` | date (required) | **new** |  |
-| `Finding` | `rule_id` | string (required) | **new** |  |
-| `Finding` | `location` | string (required) | **new** |  |
-| `Finding` | `severity` | enum (required): info, warning, error, critical | **new** |  |
-| `Finding` | `evidence` | string (required) | **new** |  |
-| `Finding` | `suggested_action` | string | **new** |  |
-| `Fixture` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
-| `Fixture` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
-| `Fixture` | `created_at` | date (required) | **new** |  |
-| `Fixture` | `protection` | enum (required): open, guarded, protected | **new** |  |
-| `Fixture` | `exposure_definition_to_agents` | enum (required): full, none | **new** |  |
-| `Fixture` | `exposure_results_to_agents` | enum (required): full, coarse, none | **new** |  |
-| `Fixture` | `exposure_class` | enum: visible, deterrent, blackbox, holdout | **new** | Derived from exposure |
-| `Fixture` | `review_by` | date | **new** | Past date => node is stale and flagged |
-| `Fixture` | `kind` | enum (required): good, bad, adversarial, seeded-defect | **new** |  |
-| `Fixture` | `path` | string (required) | **new** |  |
-| `Fixture` | `content_hash` | string (required) | **new** |  |
-| `Fixture` | `expected_findings` | text (required) | **new** |  |
-| `Fixture` | `target_rule` | string | **new** | The rule this fixture breaks, or must not trigger |
-| `Fixture` | `must_not_fire` | boolean | **new** | A valid input that must produce no finding for target_rule |
 | `Human` | `org` | string | **new** |  |
-| `Policy` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
-| `Policy` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
-| `Policy` | `created_at` | date (required) | **new** |  |
-| `Policy` | `version` | string (required) | **new** |  |
-| `Policy` | `released_at` | date | **new** |  |
-| `Policy` | `protection` | enum (required): open, guarded, protected | **new** |  |
-| `Policy` | `exposure_definition_to_agents` | enum (required): full, none | **new** |  |
-| `Policy` | `exposure_results_to_agents` | enum (required): full, coarse, none | **new** |  |
-| `Policy` | `exposure_class` | enum: visible, deterrent, blackbox, holdout | **new** | Derived from exposure |
-| `Policy` | `review_by` | date | **new** | Past date => node is stale and flagged |
-| `Policy` | `applies_when` | text (required) | **new** |  |
-| `Policy` | `gate_fail_on` | enum (required): info, warning, error, critical | **new** |  |
-| `Policy` | `gate_ratchet` | enum (required): none, baseline | **new** |  |
-| `Policy` | `gate_suppressions` | enum (required): no-increase, allow-with-approval | **new** |  |
-| `Policy` | `default_override_mode` | enum (required): locked, tighten-only, maintainer-only, free | **new** |  |
-| `Scenario` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
-| `Scenario` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
-| `Scenario` | `created_at` | date (required) | **new** |  |
-| `Scenario` | `name` | string (required) | **new** |  |
-| `Scenario` | `tags` | string | **new** |  |
-| `Scenario` | `gherkin_hash` | string (required) | **new** |  |
-| `Scenario` | `assertion_id` | string | **new** | Req:<id>#<statement>/<criterion>; a check result and a test result share it (INV-43) |
-| `Sensor` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
-| `Sensor` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
-| `Sensor` | `created_at` | date (required) | **new** |  |
-| `Sensor` | `version` | string (required) | **new** |  |
-| `Sensor` | `released_at` | date | **new** |  |
-| `Sensor` | `protection` | enum (required): open, guarded, protected | **new** |  |
-| `Sensor` | `exposure_definition_to_agents` | enum (required): full, none | **new** |  |
-| `Sensor` | `exposure_results_to_agents` | enum (required): full, coarse, none | **new** |  |
-| `Sensor` | `exposure_class` | enum: visible, deterrent, blackbox, holdout | **new** | Derived from exposure |
-| `Sensor` | `review_by` | date | **new** | Past date => node is stale and flagged |
-| `Sensor` | `kind` | enum (required): computational, inferential, human | **new** |  |
-| `Sensor` | `description` | string (required) | **new** |  |
-| `Sensor` | `runs` | enum (required): on-edit, on-pr, nightly, periodic | **new** |  |
-| `Sensor` | `output_schema_ref` | uri (required) | **new** | {rule_id, location, severity, evidence, suggested_action} |
-| `Sensor` | `stale` | boolean | **new** | Derived from review_by |
-| `Sensor` | `validation_tier` | enum: shape, conformance, goal, fidelity, none | **new** | Smart-kg tiers: T1 shape, T2 conformance, goal queries, T3 fidelity (human) |
-| `SensorRun` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
-| `SensorRun` | `status` | enum (required): completed, did-not-run, not-applicable | **new** | Did-not-run is a failure of the check, never a pass (INV-33) |
-| `SensorRun` | `created_at` | date (required) | **new** |  |
-| `SensorRun` | `trigger` | enum (required): edit, pr, nightly, gate, holdout, eval | **new** |  |
-| `SensorRun` | `started_at` | date (required) | **new** |  |
-| `SensorRun` | `finished_at` | date | **new** |  |
-| `SensorRun` | `params_effective` | text (required) | **new** |  |
-| `SensorRun` | `input_hash` | string (required) | **new** |  |
-| `SensorRun` | `reason` | string | **new** | Required unless completed |
-| `SensorRun` | `sensor_fingerprint` | string (required) | **new** | Hash of sensor version, plugin version, effective parameters and the fixtures that validate it (INV-34) |
 | `Specification` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
 | `Specification` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
 | `Specification` | `created_at` | date (required) | **new** |  |
@@ -169,35 +72,12 @@ Compared: main → eval-kg/tier-3.
 | `Specification` | `kind` | enum (required): fhir-ig, smart-guideline, architecture-model, other | **new** |  |
 | `Specification` | `repository` | uri | **new** |  |
 | `Specification` | `release_stream` | string | **new** |  |
-| `Suite` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
-| `Suite` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
-| `Suite` | `created_at` | date (required) | **new** |  |
-| `Suite` | `version` | string (required) | **new** |  |
-| `Suite` | `released_at` | date | **new** |  |
-| `Suite` | `protection` | enum (required): open, guarded, protected | **new** |  |
-| `Suite` | `exposure_definition_to_agents` | enum (required): full, none | **new** |  |
-| `Suite` | `exposure_results_to_agents` | enum (required): full, coarse, none | **new** |  |
-| `Suite` | `exposure_class` | enum: visible, deterrent, blackbox, holdout | **new** | Derived from exposure |
-| `Suite` | `review_by` | date | **new** | Past date => node is stale and flagged |
-| `Suite` | `class` | enum (required): predefined, content, proposed, holdout | **new** |  |
-| `Verdict` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
-| `Verdict` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
-| `Verdict` | `created_at` | date (required) | **new** |  |
-| `Verdict` | `value` | enum (required): SUCCESS, FAILURE, UNDEFINED | **new** | The ITB result; for gating UNDEFINED counts as FAILURE (INV-33) |
-| `Verdict` | `at` | date (required) | **new** |  |
-| `Verdict` | `policy_fingerprint` | string (required) | **new** | Hash of the policy version, profile and baseline it was evaluated under (INV-34) |
-| `Verdict` | `sensor_fingerprints` | text (required) | **new** | Sensor run id -> sensor_fingerprint, for every sensor run behind this verdict |
-| `Verdict` | `waived` | boolean | **new** | True only with an Approval of purpose waiver (INV-36) |
 
 ### Links
 
 | From | Link | To | Cardinality | Status | Definition |
 | --- | --- | --- | --- | --- | --- |
-| `FailureMode` | `AFFECTS` | `ArtifactType` | 0..* | **new** |  |
-| `Sensor` | `APPLIES_TO` | `ArtifactType` | 1..* | **new** |  |
-| `Scenario` | `CITES` | `Policy` | 0..* | **new** |  |
 | `Specification` | `CONTAINS` | `Artifact` | 1..* | **new** |  |
-| `Scenario` | `COVERS` | `ArtifactType` | 0..* | **new** |  |
 | `Actor` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
 | `ApplicabilityCondition` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
 | `Artifact` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
@@ -233,15 +113,7 @@ Compared: main → eval-kg/tier-3.
 | `Tripwire` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
 | `Verdict` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
 | `Artifact` | `DERIVED_FROM` | `Artifact` | 0..* | **new** | provenance of generated or rewritten content |
-| `Sensor` | `DETECTS` | `FailureMode` | 1..* | **new** |  |
-| `Policy` | `EXTENDS` | `Policy` | 0..* | **new** | acyclic |
-| `Profile` | `EXTENDS` | `Profile` _(Tier 2)_ | 0..* | **new** | acyclic |
-| `Finding` | `FINDING_ON` | `Artifact` | 0..* | **new** |  |
-| `Specification` | `GOVERNED_BY` | `Policy` | 0..* | **new** |  |
-| `Suite` | `HAS_FEATURE` | `Feature` | 0..* | **new** |  |
-| `Feature` | `HAS_SCENARIO` | `Scenario` | 0..* | **new** |  |
 | `Artifact` | `HAS_TYPE` | `ArtifactType` | 1..1 | **new** |  |
-| `Policy` | `INCLUDES` | `Sensor` | 1..* | **new** |  |
 | `ApplicabilityCondition` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
 | `Artifact` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
 | `Baseline` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
@@ -294,10 +166,6 @@ Compared: main → eval-kg/tier-3.
 | `Suite` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
 | `Suppression` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
 | `Tripwire` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Sensor` | `PAIRS_WITH` | `Sensor` | 0..* | **new** | symmetric; the two sensors pull in opposite directions |
-| `SensorRun` | `PRODUCED` | `Finding` | 0..* | **new** |  |
-| `SensorRun` | `RAN_ON` | `Artifact` | 0..* | **new** |  |
-| `SensorRun` | `RUN_OF` | `Sensor` | 0..* | **new** |  |
 | `Actor` | `SUPERSEDES` | `Actor` | 0..* | **new** | materialised from facets.common.supersedes |
 | `ApplicabilityCondition` | `SUPERSEDES` | `ApplicabilityCondition` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `Artifact` | `SUPERSEDES` | `Artifact` | 0..* | **new** | materialised from facets.common.supersedes |
@@ -307,31 +175,181 @@ Compared: main → eval-kg/tier-3.
 | `Eval` | `SUPERSEDES` | `Eval` _(Tier 3)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `EvalDataset` | `SUPERSEDES` | `EvalDataset` _(Tier 3)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `EvalRun` | `SUPERSEDES` | `EvalRun` _(Tier 3)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `FailureMode` | `SUPERSEDES` | `FailureMode` | 0..* | **new** | materialised from facets.common.supersedes |
-| `Feature` | `SUPERSEDES` | `Feature` | 0..* | **new** | materialised from facets.common.supersedes |
+| `FailureMode` | `SUPERSEDES` | `FailureMode` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Feature` | `SUPERSEDES` | `Feature` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `FeedbackChannel` | `SUPERSEDES` | `FeedbackChannel` _(Tier 3)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Finding` | `SUPERSEDES` | `Finding` | 0..* | **new** | materialised from facets.common.supersedes |
-| `Fixture` | `SUPERSEDES` | `Fixture` | 0..* | **new** | materialised from facets.common.supersedes |
+| `Finding` | `SUPERSEDES` | `Finding` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Fixture` | `SUPERSEDES` | `Fixture` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `GamingMode` | `SUPERSEDES` | `GamingMode` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `Judge` | `SUPERSEDES` | `Judge` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `Outcome` | `SUPERSEDES` | `Outcome` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `OutcomeAnchor` | `SUPERSEDES` | `OutcomeAnchor` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `Parameter` | `SUPERSEDES` | `Parameter` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `PermissionRule` | `SUPERSEDES` | `PermissionRule` _(Tier 3)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Policy` | `SUPERSEDES` | `Policy` | 0..* | **new** | materialised from facets.common.supersedes |
+| `Policy` | `SUPERSEDES` | `Policy` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `Profile` | `SUPERSEDES` | `Profile` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `ResourceClass` | `SUPERSEDES` | `ResourceClass` _(Tier 3)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `Role` | `SUPERSEDES` | `Role` _(Tier 3)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `Rubric` | `SUPERSEDES` | `Rubric` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Scenario` | `SUPERSEDES` | `Scenario` | 0..* | **new** | materialised from facets.common.supersedes |
-| `Sensor` | `SUPERSEDES` | `Sensor` | 0..* | **new** | materialised from facets.common.supersedes |
-| `SensorRun` | `SUPERSEDES` | `SensorRun` | 0..* | **new** | materialised from facets.common.supersedes |
+| `Scenario` | `SUPERSEDES` | `Scenario` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Sensor` | `SUPERSEDES` | `Sensor` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `SensorRun` | `SUPERSEDES` | `SensorRun` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `Specification` | `SUPERSEDES` | `Specification` | 0..* | **new** | materialised from facets.common.supersedes |
 | `Store` | `SUPERSEDES` | `Store` _(Tier 3)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Suite` | `SUPERSEDES` | `Suite` | 0..* | **new** | materialised from facets.common.supersedes |
+| `Suite` | `SUPERSEDES` | `Suite` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `Suppression` | `SUPERSEDES` | `Suppression` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
 | `Tripwire` | `SUPERSEDES` | `Tripwire` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Verdict` | `SUPERSEDES` | `Verdict` | 0..* | **new** | materialised from facets.common.supersedes |
+| `Verdict` | `SUPERSEDES` | `Verdict` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+
+## Tier 1
+
+### Classes
+
+| Class | Status | Kind | Definition |
+| --- | --- | --- | --- |
+| `FailureMode` | **new** |  | A named way a specification can go wrong, with where it was discovered. Every sensor exists to detect at least one. |
+| `Feature` | **new** |  | A Gherkin feature file in a suite, with tags and a content hash. |
+| `Finding` | **new** |  | One structured result of a sensor run: rule, location, severity, evidence and a suggested action. Append-only; corrections add new findings. |
+| `Fixture` | **new** |  | A known-good, known-bad, adversarial or seeded-defect example used to calibrate a sensor, with the findings it should produce. |
+| `Policy` | **new** |  | A named, versioned, reusable statement of what is acceptable: which sensors apply to what, with which parameters, which findings gate, and the baseline and suppression rules. |
+| `Scenario` | **new** |  | One Gherkin scenario. It cites a policy instead of restating thresholds, and can cover model elements or artifact types. |
+| `Sensor` | **new** |  | A detector for one failure mode: computational, inferential or human. It returns structured findings and never decides pass or fail on its own. |
+| `SensorRun` | **new** |  | One execution of a sensor on an artifact with its effective parameters. Append-only. |
+| `Suite` | **new** |  | A group of features of one class: predefined, content, proposed or holdout. The class decides who can change it and who can see it. |
+| `Verdict` | **new** |  | The outcome of a scenario in a test run (SUCCESS, FAILURE or UNDEFINED), citing the policy version applied. Append-only. |
+
+### Attributes
+
+| Class | Attribute | Type | Status | Definition |
+| --- | --- | --- | --- | --- |
+| `FailureMode` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
+| `FailureMode` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
+| `FailureMode` | `created_at` | date (required) | **new** |  |
+| `FailureMode` | `protection` | enum (required): open, guarded, protected | **new** |  |
+| `FailureMode` | `exposure_definition_to_agents` | enum (required): full, none | **new** |  |
+| `FailureMode` | `exposure_results_to_agents` | enum (required): full, coarse, none | **new** |  |
+| `FailureMode` | `exposure_class` | enum: visible, deterrent, blackbox, holdout | **new** | Derived from exposure |
+| `FailureMode` | `review_by` | date | **new** | Past date => node is stale and flagged |
+| `FailureMode` | `description` | string (required) | **new** |  |
+| `FailureMode` | `severity_class` | enum: minor, major, critical | **new** |  |
+| `FailureMode` | `discovered_from` | enum (required): ballot-comment, bug, review-note, incident, red-team, other | **new** |  |
+| `FailureMode` | `source_ref` | string | **new** |  |
+| `Feature` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
+| `Feature` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
+| `Feature` | `created_at` | date (required) | **new** |  |
+| `Feature` | `path` | string (required) | **new** |  |
+| `Feature` | `tags` | string | **new** |  |
+| `Feature` | `content_hash` | string (required) | **new** |  |
+| `Finding` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
+| `Finding` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
+| `Finding` | `created_at` | date (required) | **new** |  |
+| `Finding` | `rule_id` | string (required) | **new** |  |
+| `Finding` | `location` | string (required) | **new** |  |
+| `Finding` | `severity` | enum (required): info, warning, error, critical | **new** |  |
+| `Finding` | `evidence` | string (required) | **new** |  |
+| `Finding` | `suggested_action` | string | **new** |  |
+| `Fixture` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
+| `Fixture` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
+| `Fixture` | `created_at` | date (required) | **new** |  |
+| `Fixture` | `protection` | enum (required): open, guarded, protected | **new** |  |
+| `Fixture` | `exposure_definition_to_agents` | enum (required): full, none | **new** |  |
+| `Fixture` | `exposure_results_to_agents` | enum (required): full, coarse, none | **new** |  |
+| `Fixture` | `exposure_class` | enum: visible, deterrent, blackbox, holdout | **new** | Derived from exposure |
+| `Fixture` | `review_by` | date | **new** | Past date => node is stale and flagged |
+| `Fixture` | `kind` | enum (required): good, bad, adversarial, seeded-defect | **new** |  |
+| `Fixture` | `path` | string (required) | **new** |  |
+| `Fixture` | `content_hash` | string (required) | **new** |  |
+| `Fixture` | `expected_findings` | text (required) | **new** |  |
+| `Fixture` | `target_rule` | string | **new** | The rule this fixture breaks, or must not trigger |
+| `Fixture` | `must_not_fire` | boolean | **new** | A valid input that must produce no finding for target_rule |
+| `Policy` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
+| `Policy` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
+| `Policy` | `created_at` | date (required) | **new** |  |
+| `Policy` | `version` | string (required) | **new** |  |
+| `Policy` | `released_at` | date | **new** |  |
+| `Policy` | `protection` | enum (required): open, guarded, protected | **new** |  |
+| `Policy` | `exposure_definition_to_agents` | enum (required): full, none | **new** |  |
+| `Policy` | `exposure_results_to_agents` | enum (required): full, coarse, none | **new** |  |
+| `Policy` | `exposure_class` | enum: visible, deterrent, blackbox, holdout | **new** | Derived from exposure |
+| `Policy` | `review_by` | date | **new** | Past date => node is stale and flagged |
+| `Policy` | `applies_when` | text (required) | **new** |  |
+| `Policy` | `gate_fail_on` | enum (required): info, warning, error, critical | **new** |  |
+| `Policy` | `gate_ratchet` | enum (required): none, baseline | **new** |  |
+| `Policy` | `gate_suppressions` | enum (required): no-increase, allow-with-approval | **new** |  |
+| `Policy` | `default_override_mode` | enum (required): locked, tighten-only, maintainer-only, free | **new** |  |
+| `Scenario` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
+| `Scenario` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
+| `Scenario` | `created_at` | date (required) | **new** |  |
+| `Scenario` | `name` | string (required) | **new** |  |
+| `Scenario` | `tags` | string | **new** |  |
+| `Scenario` | `gherkin_hash` | string (required) | **new** |  |
+| `Scenario` | `assertion_id` | string | **new** | Req:<id>#<statement>/<criterion>; a check result and a test result share it (INV-43) |
+| `Sensor` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
+| `Sensor` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
+| `Sensor` | `created_at` | date (required) | **new** |  |
+| `Sensor` | `version` | string (required) | **new** |  |
+| `Sensor` | `released_at` | date | **new** |  |
+| `Sensor` | `protection` | enum (required): open, guarded, protected | **new** |  |
+| `Sensor` | `exposure_definition_to_agents` | enum (required): full, none | **new** |  |
+| `Sensor` | `exposure_results_to_agents` | enum (required): full, coarse, none | **new** |  |
+| `Sensor` | `exposure_class` | enum: visible, deterrent, blackbox, holdout | **new** | Derived from exposure |
+| `Sensor` | `review_by` | date | **new** | Past date => node is stale and flagged |
+| `Sensor` | `kind` | enum (required): computational, inferential, human | **new** |  |
+| `Sensor` | `description` | string (required) | **new** |  |
+| `Sensor` | `runs` | enum (required): on-edit, on-pr, nightly, periodic | **new** |  |
+| `Sensor` | `output_schema_ref` | uri (required) | **new** | {rule_id, location, severity, evidence, suggested_action} |
+| `Sensor` | `stale` | boolean | **new** | Derived from review_by |
+| `Sensor` | `validation_tier` | enum: shape, conformance, goal, fidelity, none | **new** | Smart-kg tiers: T1 shape, T2 conformance, goal queries, T3 fidelity (human) |
+| `SensorRun` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
+| `SensorRun` | `status` | enum (required): completed, did-not-run, not-applicable | **new** | Did-not-run is a failure of the check, never a pass (INV-33) |
+| `SensorRun` | `created_at` | date (required) | **new** |  |
+| `SensorRun` | `trigger` | enum (required): edit, pr, nightly, gate, holdout, eval | **new** |  |
+| `SensorRun` | `started_at` | date (required) | **new** |  |
+| `SensorRun` | `finished_at` | date | **new** |  |
+| `SensorRun` | `params_effective` | text (required) | **new** |  |
+| `SensorRun` | `input_hash` | string (required) | **new** |  |
+| `SensorRun` | `reason` | string | **new** | Required unless completed |
+| `SensorRun` | `sensor_fingerprint` | string (required) | **new** | Hash of sensor version, plugin version, effective parameters and the fixtures that validate it (INV-34) |
+| `Suite` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
+| `Suite` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
+| `Suite` | `created_at` | date (required) | **new** |  |
+| `Suite` | `version` | string (required) | **new** |  |
+| `Suite` | `released_at` | date | **new** |  |
+| `Suite` | `protection` | enum (required): open, guarded, protected | **new** |  |
+| `Suite` | `exposure_definition_to_agents` | enum (required): full, none | **new** |  |
+| `Suite` | `exposure_results_to_agents` | enum (required): full, coarse, none | **new** |  |
+| `Suite` | `exposure_class` | enum: visible, deterrent, blackbox, holdout | **new** | Derived from exposure |
+| `Suite` | `review_by` | date | **new** | Past date => node is stale and flagged |
+| `Suite` | `class` | enum (required): predefined, content, proposed, holdout | **new** |  |
+| `Verdict` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
+| `Verdict` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
+| `Verdict` | `created_at` | date (required) | **new** |  |
+| `Verdict` | `value` | enum (required): SUCCESS, FAILURE, UNDEFINED | **new** | The ITB result; for gating UNDEFINED counts as FAILURE (INV-33) |
+| `Verdict` | `at` | date (required) | **new** |  |
+| `Verdict` | `policy_fingerprint` | string (required) | **new** | Hash of the policy version, profile and baseline it was evaluated under (INV-34) |
+| `Verdict` | `sensor_fingerprints` | text (required) | **new** | Sensor run id -> sensor_fingerprint, for every sensor run behind this verdict |
+| `Verdict` | `waived` | boolean | **new** | True only with an Approval of purpose waiver (INV-36) |
+
+### Links
+
+| From | Link | To | Cardinality | Status | Definition |
+| --- | --- | --- | --- | --- | --- |
+| `FailureMode` | `AFFECTS` | `ArtifactType` _(Tier 0)_ | 0..* | **new** |  |
+| `Sensor` | `APPLIES_TO` | `ArtifactType` _(Tier 0)_ | 1..* | **new** |  |
+| `Scenario` | `CITES` | `Policy` | 0..* | **new** |  |
+| `Scenario` | `COVERS` | `ArtifactType` _(Tier 0)_ | 0..* | **new** |  |
+| `Sensor` | `DETECTS` | `FailureMode` | 1..* | **new** |  |
+| `Policy` | `EXTENDS` | `Policy` | 0..* | **new** | acyclic |
+| `Profile` | `EXTENDS` | `Profile` _(Tier 2)_ | 0..* | **new** | acyclic |
+| `Finding` | `FINDING_ON` | `Artifact` _(Tier 0)_ | 0..* | **new** |  |
+| `Specification` | `GOVERNED_BY` | `Policy` | 0..* | **new** |  |
+| `Suite` | `HAS_FEATURE` | `Feature` | 0..* | **new** |  |
+| `Feature` | `HAS_SCENARIO` | `Scenario` | 0..* | **new** |  |
+| `Policy` | `INCLUDES` | `Sensor` | 1..* | **new** |  |
+| `Sensor` | `PAIRS_WITH` | `Sensor` | 0..* | **new** | symmetric; the two sensors pull in opposite directions |
+| `SensorRun` | `PRODUCED` | `Finding` | 0..* | **new** |  |
+| `SensorRun` | `RAN_ON` | `Artifact` _(Tier 0)_ | 0..* | **new** |  |
+| `SensorRun` | `RUN_OF` | `Sensor` | 0..* | **new** |  |
 | `Sensor` | `VALIDATED_BY` | `Fixture` | 0..* | **new** |  |
 | `Verdict` | `VERDICT_CITES` | `Policy` | 0..* | **new** |  |
 | `Verdict` | `VERDICT_FOR` | `Scenario` | 0..* | **new** |  |
@@ -491,7 +509,7 @@ Compared: main → eval-kg/tier-3.
 | From | Link | To | Cardinality | Status | Definition |
 | --- | --- | --- | --- | --- | --- |
 | `Outcome` | `ANCHORED_BY` | `OutcomeAnchor` | 0..* | **new** |  |
-| `Baseline` | `BASELINE_FOR` | `Specification` _(Tier 1)_ | 0..* | **new** |  |
+| `Baseline` | `BASELINE_FOR` | `Specification` _(Tier 0)_ | 0..* | **new** |  |
 | `Baseline` | `BASELINE_OF_POLICY` | `Policy` _(Tier 1)_ | 0..* | **new** |  |
 | `Profile` | `BINDS` | `Parameter` | 0..* | **new** |  |
 | `GamingMode` | `CAUGHT_BY` | `Tripwire` | 0..* | **new** |  |
@@ -502,7 +520,7 @@ Compared: main → eval-kg/tier-3.
 | `Sensor` | `PROXY_FOR` | `Outcome` | 1..* | **new** |  |
 | `Finding` | `SUPPRESSED_BY` | `Suppression` | 0..1 | **new** |  |
 | `Suppression` | `SUPPRESSES` | `Sensor` _(Tier 1)_ | 0..* | **new** |  |
-| `Suppression` | `SUPPRESSION_ON` | `Artifact` _(Tier 1)_ | 0..* | **new** |  |
+| `Suppression` | `SUPPRESSION_ON` | `Artifact` _(Tier 0)_ | 0..* | **new** |  |
 | `Sensor` | `USES_JUDGE` | `Judge` | 0..1 | **new** |  |
 | `Specification` | `USES_PROFILE` | `Profile` | 0..* | **new** |  |
 | `Judge` | `USES_RUBRIC` | `Rubric` | 1..1 | **new** |  |
@@ -630,9 +648,9 @@ Compared: main → eval-kg/tier-3.
 | --- | --- | --- | --- | --- | --- |
 | `PermissionRule` | `APPROVER_ROLES` | `Role` | 0..* | **new** |  |
 | `Environment` | `CAN_REACH` | `Store` | 0..* | **new** |  |
-| `EvalDataset` | `DATASET_INCLUDES` | `Artifact` _(Tier 1)_ | 0..* | **new** |  |
+| `EvalDataset` | `DATASET_INCLUDES` | `Artifact` _(Tier 0)_ | 0..* | **new** |  |
 | `EvalDataset` | `DATASET_INCLUDES` | `Fixture` _(Tier 1)_ | 0..* | **new** |  |
-| `EvalRun` | `EVALUATED` | `Agent` _(Tier 1)_ | 0..* | **new** |  |
+| `EvalRun` | `EVALUATED` | `Agent` _(Tier 0)_ | 0..* | **new** |  |
 | `EvalRun` | `EVALUATED` | `Policy` _(Tier 1)_ | 0..* | **new** |  |
 | `EvalRun` | `EVALUATED` | `Sensor` _(Tier 1)_ | 0..* | **new** |  |
 | `EvalRun` | `EVALUATED` | `Suite` _(Tier 1)_ | 0..* | **new** |  |
@@ -642,10 +660,10 @@ Compared: main → eval-kg/tier-3.
 | `FeedbackChannel` | `FEEDBACK_FROM` | `Eval` | 0..* | **new** |  |
 | `FeedbackChannel` | `FEEDBACK_FROM` | `Sensor` _(Tier 1)_ | 0..* | **new** |  |
 | `FeedbackChannel` | `FEEDBACK_FROM` | `Suite` _(Tier 1)_ | 0..* | **new** |  |
-| `FeedbackChannel` | `FEEDBACK_TO` | `Agent` _(Tier 1)_ | 0..* | **new** |  |
+| `FeedbackChannel` | `FEEDBACK_TO` | `Agent` _(Tier 0)_ | 0..* | **new** |  |
 | `Actor` | `HAS_ROLE` | `Role` | 0..* | **new** |  |
 | `Store` | `HOLDS` | `ApplicabilityCondition` _(Tier 2)_ | 0..* | **new** |  |
-| `Store` | `HOLDS` | `Artifact` _(Tier 1)_ | 0..* | **new** |  |
+| `Store` | `HOLDS` | `Artifact` _(Tier 0)_ | 0..* | **new** |  |
 | `Store` | `HOLDS` | `Baseline` _(Tier 2)_ | 0..* | **new** |  |
 | `Store` | `HOLDS` | `Environment` | 0..* | **new** |  |
 | `Store` | `HOLDS` | `Eval` | 0..* | **new** |  |
@@ -665,7 +683,7 @@ Compared: main → eval-kg/tier-3.
 | `Store` | `HOLDS` | `Role` | 0..* | **new** |  |
 | `Store` | `HOLDS` | `Rubric` _(Tier 2)_ | 0..* | **new** |  |
 | `Store` | `HOLDS` | `Sensor` _(Tier 1)_ | 0..* | **new** |  |
-| `Store` | `HOLDS` | `Specification` _(Tier 1)_ | 0..* | **new** |  |
+| `Store` | `HOLDS` | `Specification` _(Tier 0)_ | 0..* | **new** |  |
 | `Store` | `HOLDS` | `Store` | 0..* | **new** |  |
 | `Store` | `HOLDS` | `Suite` _(Tier 1)_ | 0..* | **new** |  |
 | `Store` | `HOLDS` | `Suppression` _(Tier 2)_ | 0..* | **new** |  |
@@ -698,11 +716,11 @@ Compared: main → eval-kg/tier-3.
 | `Suppression` | `IN_CLASS` | `ResourceClass` | 0..* | **new** | materialised from ResourceClass.selector |
 | `Tripwire` | `IN_CLASS` | `ResourceClass` | 0..* | **new** | materialised from ResourceClass.selector |
 | `Eval` | `RELIES_ON` | `Sensor` _(Tier 1)_ | 0..* | **new** | the sensors an agent-eval uses to score; each needs a recent passing sensor-eval (INV-30) |
-| `PermissionRule` | `RULE_FOR` | `Agent` _(Tier 1)_ | 0..* | **new** |  |
+| `PermissionRule` | `RULE_FOR` | `Agent` _(Tier 0)_ | 0..* | **new** |  |
 | `PermissionRule` | `RULE_FOR` | `Role` | 0..* | **new** |  |
 | `PermissionRule` | `RULE_ON` | `ResourceClass` | 0..* | **new** |  |
 | `Agent` | `RUNS_IN` | `Environment` | 1..1 | **new** |  |
-| `Eval` | `TARGETS` | `Agent` _(Tier 1)_ | 0..* | **new** |  |
+| `Eval` | `TARGETS` | `Agent` _(Tier 0)_ | 0..* | **new** |  |
 | `Eval` | `TARGETS` | `Policy` _(Tier 1)_ | 0..* | **new** |  |
 | `Eval` | `TARGETS` | `Sensor` _(Tier 1)_ | 0..* | **new** |  |
 | `Eval` | `TARGETS` | `Suite` _(Tier 1)_ | 0..* | **new** |  |
