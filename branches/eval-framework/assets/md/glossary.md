@@ -1,6 +1,6 @@
 # Glossary
 
-Generated 2026-12-17 13:55 UTC.
+Generated 2026-12-18 07:27 UTC.
 
 ## Terms of the framework
 
