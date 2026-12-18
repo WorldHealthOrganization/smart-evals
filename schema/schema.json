@@ -1,7 +1,332 @@
 {
   "name": "SMART eval KG",
-  "version": "0.0.0",
-  "classes": {},
-  "links": {},
+  "version": "0.0.1",
+  "classes": {
+    "Actor": {
+      "tier": 0,
+      "definition": "Abstract: anyone who can act in the harness, either a Human or an Agent.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "Human": {
+      "tier": 0,
+      "definition": "A person with accountability. Owners, approvers and custodians are always humans.",
+      "attributes": {
+        "org": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "Agent": {
+      "tier": 0,
+      "definition": "An AI actor with a model lineage, a purpose and an autonomy level.",
+      "attributes": {
+        "model_lineage": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "model_version": {
+          "type": "string",
+          "definition": ""
+        },
+        "purpose": {
+          "type": "enum",
+          "values": [
+            "author",
+            "reviewer"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "autonomy": {
+          "type": "enum",
+          "values": [
+            "suggest",
+            "act-with-approval",
+            "act-in-scope"
+          ],
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "Specification": {
+      "tier": 0,
+      "definition": "A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "title": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "kind": {
+          "type": "enum",
+          "values": [
+            "fhir-ig",
+            "smart-guideline",
+            "architecture-model",
+            "other"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "repository": {
+          "type": "uri",
+          "definition": ""
+        },
+        "release_stream": {
+          "type": "string",
+          "definition": ""
+        }
+      }
+    },
+    "Artifact": {
+      "tier": 0,
+      "definition": "One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported).",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "path": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "content_hash": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "origin": {
+          "type": "enum",
+          "values": [
+            "human-authored",
+            "agent-authored",
+            "generated",
+            "imported"
+          ],
+          "required": true,
+          "definition": ""
+        }
+      }
+    },
+    "ArtifactType": {
+      "tier": 0,
+      "definition": "A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to.",
+      "attributes": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "definition": "\"<prefix>:<slug>\", e.g. sensor:definition-quality"
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "required": true,
+          "definition": ""
+        },
+        "created_at": {
+          "type": "date",
+          "required": true,
+          "definition": ""
+        },
+        "version": {
+          "type": "string",
+          "required": true,
+          "definition": ""
+        },
+        "released_at": {
+          "type": "date",
+          "definition": ""
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "definition": "StructureDefinition, ValueSet, Example, NarrativePage, ..."
+        },
+        "format": {
+          "type": "string",
+          "definition": ""
+        },
+        "schema_ref": {
+          "type": "uri",
+          "definition": ""
+        }
+      }
+    }
+  },
+  "links": {
+    "CONTAINS": {
+      "tier": 0,
+      "from": [
+        "Specification"
+      ],
+      "to": [
+        "Artifact"
+      ],
+      "min": 1,
+      "max": "*",
+      "definition": ""
+    },
+    "CREATED_BY": {
+      "tier": 0,
+      "from": [
+        "Actor",
+        "Artifact",
+        "ArtifactType",
+        "Specification"
+      ],
+      "to": [
+        "Actor"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "materialised from facets.common.created_by"
+    },
+    "DERIVED_FROM": {
+      "tier": 0,
+      "from": [
+        "Artifact"
+      ],
+      "to": [
+        "Artifact"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "provenance of generated or rewritten content"
+    },
+    "HAS_TYPE": {
+      "tier": 0,
+      "from": [
+        "Artifact"
+      ],
+      "to": [
+        "ArtifactType"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
+    "OWNED_BY": {
+      "tier": 0,
+      "from": [
+        "Artifact",
+        "Specification"
+      ],
+      "to": [
+        "Human"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": ""
+    },
+    "OWNER": {
+      "tier": 0,
+      "from": [
+        "Artifact",
+        "Specification"
+      ],
+      "to": [
+        "Human"
+      ],
+      "min": 1,
+      "max": 1,
+      "definition": "Accountable human, never an agent"
+    },
+    "SUPERSEDES": {
+      "tier": 0,
+      "from": [
+        "Actor",
+        "Artifact",
+        "ArtifactType",
+        "Specification"
+      ],
+      "to": [
+        "Actor",
+        "Artifact",
+        "ArtifactType",
+        "Specification"
+      ],
+      "min": 0,
+      "max": "*",
+      "definition": "materialised from facets.common.supersedes"
+    }
+  },
   "invariants": {}
 }

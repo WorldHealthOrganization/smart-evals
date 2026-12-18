@@ -1,0 +1,28 @@
+{
+  "id": "E-0001",
+  "title": "Tier 0: Process essentials",
+  "elements": [
+    "class:Actor",
+    "class:Agent",
+    "class:Artifact",
+    "class:ArtifactType",
+    "class:Human",
+    "class:Specification",
+    "link:CONTAINS",
+    "link:CREATED_BY",
+    "link:DERIVED_FROM",
+    "link:HAS_TYPE",
+    "link:OWNED_BY",
+    "link:OWNER",
+    "link:SUPERSEDES"
+  ],
+  "why": "Evaluation acts on the artifacts of a specification and records who acted: a specification, its artifacts and their types, and the humans and agents who author, review and own them. These are what evaluation is applied to, not evaluation itself, so they come first and on their own: what evaluation adds (tier 1, E-0002) is then seen apart from the process it is applied to. An artifact is a black box here: its type, content hash, origin and who created and owns it are known, not how it was made. Opening it into the process that makes it, as nodes with their own schema, tests and artifacts, is a later change (backlog). Taken from the process classes of tier 1 of the harness KG schema v0.8.0 (smart-kg, harness-extract/sources/harness-kg-schema.yml), with only what the process needs: the agents' budgets of gate attempts and tokens, the protection, exposure and review date of artifacts and specifications, and the agent purposes test-proposer, judge and triage come with evaluation, in tier 1. Carried over with these limits: the rules (invariants) of v0.8.0 are not carried: they are Cypher-like statements, and the format has one kind of rule so far (44 rules in all, to be brought in as rule kinds are added and tested); SUPERSEDES may join any two of its classes, not only two of the same type; datetime is a date, semver a string, json a text; 25 attributes and 3 links have no definition in v0.8.0; the checks list each one.",
+  "without": "Evaluation has nothing to point at: no specification or artifact for a sensor to run on or a finding to be on, and no human or agent to create, own or answer for anything.",
+  "alternatives": [
+    "Keep the process classes in tier 1 with the evaluation classes, as v0.8.0 does.",
+    "Define the process concepts outside the eval KG (in smart-kg's process layer, or folio-assistant's model) and only point to them from it.",
+    "Keep bare stand-ins only (an artifact and an actor with an id) and add detail when a gold record needs it."
+  ],
+  "source": "harness-kg-schema.yml v0.8.0, tier 1, split by script into the process essentials (this record) and the eval core (E-0002); drafted by Claude, not reviewed",
+  "decision": null
+}
