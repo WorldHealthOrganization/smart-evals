@@ -1,6 +1,6 @@
 # Glossary
 
-Generated 2026-12-17 13:55 UTC.
+Generated 2026-12-18 07:27 UTC.
 
 ## Terms of the framework
 
@@ -22,9 +22,9 @@ Generated 2026-12-17 13:55 UTC.
 
 | Concept | Kind | Tier | Status | Definition |
 | --- | --- | --- | --- | --- |
-| **Actor** | class | Tier 1 | **new** | Abstract: anyone who can act in the harness, either a Human or an Agent. |
+| **Actor** | class | Tier 0 | **new** | Abstract: anyone who can act in the harness, either a Human or an Agent. |
 | **AFFECTS** | link | Tier 1 | **new** | _no definition yet_ |
-| **Agent** | class | Tier 1 | **new** | An AI actor with a model lineage, a purpose, an autonomy level and a budget of gate attempts. It runs in a specific environment. |
+| **Agent** | class | Tier 0 | **new** | An AI actor with a model lineage, a purpose, an autonomy level and a budget of gate attempts. It runs in a specific environment. |
 | **ANCHORED_BY** | link | Tier 2 | **new** | _no definition yet_ |
 | **ApplicabilityCondition** | class | Tier 2 | **new** | A condition, declared before any run, under which a sensor or one of its rules does not apply. A run may be recorded as not applicable only by pointing at one. If the condition cannot be decided, a human reviews it or the check fails. |
 | **APPLIES_TO** | link | Tier 1 | **new** | _no definition yet_ |
@@ -33,8 +33,8 @@ Generated 2026-12-17 13:55 UTC.
 | **APPROVAL_OF_CONDITION** | link | Tier 4 | **new** | purpose applicability: a human accepted the condition, or ruled on a doubtful case |
 | **APPROVED_BY** | link | Tier 4 | **new** | _no definition yet_ |
 | **APPROVER_ROLES** | link | Tier 3 | **new** | _no definition yet_ |
-| **Artifact** | class | Tier 1 | **new** | One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported). |
-| **ArtifactType** | class | Tier 1 | **new** | A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to. |
+| **Artifact** | class | Tier 0 | **new** | One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported). |
+| **ArtifactType** | class | Tier 0 | **new** | A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to. |
 | **AUDIT_OF** | link | Tier 4 | **new** | _no definition yet_ |
 | **AuditEvent** | class | Tier 4 | **new** | An append-only record of an action and its result: who did it, and on what. |
 | **Baseline** | class | Tier 2 | **new** | A snapshot of accepted findings for a specification and policy. Gates use it as a ratchet: no worse than the baseline. |
@@ -51,7 +51,7 @@ Generated 2026-12-17 13:55 UTC.
 | **CLASS_IN_LAYER** | link | Tier 4 | **new** | _no definition yet_ |
 | **CLASS_REF** | link | Tier 4 | **new** | _no definition yet_ |
 | **COMPILED_INTO** | link | Tier 4 | **new** | _no definition yet_ |
-| **CONTAINS** | link | Tier 1 | **new** | _no definition yet_ |
+| **CONTAINS** | link | Tier 0 | **new** | _no definition yet_ |
 | **ContentClass** | class | Tier 4 | **new** | A node class of the content ontology, such as recommendation, remark or evidence at l1, or decision-support-logic at l2. Content nodes are instances of a class. |
 | **ContentGraph** | class | Tier 4 | **new** | A smart-kg graph document for one specification at one ontology version, with a hash of the source it was derived from. The harness references it; it does not copy it. |
 | **ContentLayer** | class | Tier 4 | **new** | One layer of the smart-kg content ontology: l1 narrative, l2 operational, l2-bpmn, l2-dmn or l3 computable. Carries the ontology version and whether its classes are enumerated here. |
@@ -60,12 +60,12 @@ Generated 2026-12-17 13:55 UTC.
 | **ContentStatement** | class | Tier 4 | **new** | A content edge: source node, predicate, target node. Records whether it was derived, inferred or decided, and requires a note and evidence unless derived. |
 | **COVERS** | link | Tier 1 | **new** | _no definition yet_ |
 | **COVERS_CONTENT** | link | Tier 4 | **new** | a scenario that checks one content node, every node of a class, or a whole layer |
-| **CREATED_BY** | link | Tier 1 | **new** | materialised from facets.common.created_by |
+| **CREATED_BY** | link | Tier 0 | **new** | materialised from facets.common.created_by |
 | **DATASET_COVERS** | link | Tier 4 | **new** | which requirements a benchmark dataset is built from |
 | **DATASET_INCLUDES** | link | Tier 3 | **new** | _no definition yet_ |
 | **DECLARES** | link | Tier 2 | **new** | _no definition yet_ |
 | **DEFINES_STEP** | link | Tier 4 | **new** | _no definition yet_ |
-| **DERIVED_FROM** | link | Tier 1 | **new** | provenance of generated or rewritten content |
+| **DERIVED_FROM** | link | Tier 0 | **new** | provenance of generated or rewritten content |
 | **DETECTS** | link | Tier 1 | **new** | _no definition yet_ |
 | **Dialect** | class | Tier 4 | **new** | A layer of Gherkin step catalog (core, sensing, domain or project). Dialects extend one another. |
 | **Environment** | class | Tier 3 | **new** | Where actors run: an agent sandbox, trusted CI or a human workstation, with its network policy and credential scope. It decides what an agent can physically reach. |
@@ -99,9 +99,9 @@ Generated 2026-12-17 13:55 UTC.
 | **HAS_FEATURE** | link | Tier 1 | **new** | _no definition yet_ |
 | **HAS_ROLE** | link | Tier 3 | **new** | _no definition yet_ |
 | **HAS_SCENARIO** | link | Tier 1 | **new** | _no definition yet_ |
-| **HAS_TYPE** | link | Tier 1 | **new** | _no definition yet_ |
+| **HAS_TYPE** | link | Tier 0 | **new** | _no definition yet_ |
 | **HOLDS** | link | Tier 3 | **new** | _no definition yet_ |
-| **Human** | class | Tier 1 | **new** | A person with accountability. Owners, approvers and custodians are always humans. |
+| **Human** | class | Tier 0 | **new** | A person with accountability. Owners, approvers and custodians are always humans. |
 | **IMPLEMENTED_AS** | link | Tier 3 | **new** | a deterministic eval run as ITB test scripts. The eval is the purpose, the suite is the mechanism; see INV-32 |
 | **IMPLEMENTED_BY** | link | Tier 4 | **new** | the plugin manifest is generated from the SensorPlugin node and may be augmented by hand; see INV-22 |
 | **IN_CLASS** | link | Tier 3 | **new** | materialised from ResourceClass.selector |
@@ -117,8 +117,8 @@ Generated 2026-12-17 13:55 UTC.
 | **NOT_APPLICABLE_BY** | link | Tier 2 | **new** | a run with status not-applicable points at the condition that allowed it (INV-35) |
 | **Outcome** | class | Tier 2 | **new** | What the harness actually cares about, for example implementers understanding an element without reading its parent. A sensor is only a proxy for it. |
 | **OutcomeAnchor** | class | Tier 2 | **new** | A lagging indicator used to check a proxy against reality, such as ballot comments escaping per release or an independent conformance test result. |
-| **OWNED_BY** | link | Tier 1 | **new** | _no definition yet_ |
-| **OWNER** | link | Tier 1 | **new** | Accountable human, never an agent |
+| **OWNED_BY** | link | Tier 0 | **new** | _no definition yet_ |
+| **OWNER** | link | Tier 0 | **new** | Accountable human, never an agent |
 | **PAIRS_WITH** | link | Tier 1 | **new** | symmetric; the two sensors pull in opposite directions |
 | **Parameter** | class | Tier 2 | **new** | A tunable value declared by a sensor, with its default, how it may be overridden (locked, tighten-only, maintainer-only or free) and which direction is stricter. |
 | **PERFORMED_BY** | link | Tier 4 | **new** | _no definition yet_ |
@@ -144,14 +144,14 @@ Generated 2026-12-17 13:55 UTC.
 | **Sensor** | class | Tier 1 | **new** | A detector for one failure mode: computational, inferential or human. It returns structured findings and never decides pass or fail on its own. |
 | **SensorPlugin** | class | Tier 4 | **new** | The deployable ITB plugin that implements a sensor. Its manifest is generated from this node and can be augmented by hand through an overrides layer. |
 | **SensorRun** | class | Tier 1 | **new** | One execution of a sensor on an artifact with its effective parameters. Append-only. |
-| **Specification** | class | Tier 1 | **new** | A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to. |
+| **Specification** | class | Tier 0 | **new** | A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to. |
 | **STATEMENT_PREDICATE** | link | Tier 4 | **new** | _no definition yet_ |
 | **STATEMENT_SOURCE** | link | Tier 4 | **new** | _no definition yet_ |
 | **STATEMENT_TARGET** | link | Tier 4 | **new** | _no definition yet_ |
 | **StepDefinition** | class | Tier 4 | **new** | A step pattern that maps human-readable Gherkin to a sensor invocation or a policy evaluation, with its verdict mapping. |
 | **Store** | class | Tier 3 | **new** | A repo, registry or artifact store that holds nodes. Hold-out content lives in a store that no agent environment can reach. |
 | **Suite** | class | Tier 1 | **new** | A group of features of one class: predefined, content, proposed or holdout. The class decides who can change it and who can see it. |
-| **SUPERSEDES** | link | Tier 1 | **new** | materialised from facets.common.supersedes |
+| **SUPERSEDES** | link | Tier 0 | **new** | materialised from facets.common.supersedes |
 | **SUPPRESSED_BY** | link | Tier 2 | **new** | _no definition yet_ |
 | **SUPPRESSES** | link | Tier 2 | **new** | _no definition yet_ |
 | **Suppression** | class | Tier 2 | **new** | A first-class, expiring waiver of one rule at one location, with a reason and a human approver. It replaces ignore files. |
