@@ -1,6 +1,6 @@
 # The eval KG: tables
 
-Generated 2026-12-17 13:55 UTC by tools/bin/build-site.mjs from schema/schema.json.
+Generated 2026-12-18 07:27 UTC by tools/bin/build-site.mjs from schema/schema.json.
 
 ## Summary
 
@@ -8,10 +8,11 @@ Compared: main → eval-kg/tier-2.
 
 | Tier | Classes | new | changed | removed | Links | new | changed | removed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tier 1 | 16 | 16 | 0 | 0 | 108 | 108 | 0 | 0 |
+| Tier 0 | 6 | 6 | 0 | 0 | 89 | 89 | 0 | 0 |
+| Tier 1 | 10 | 10 | 0 | 0 | 19 | 19 | 0 | 0 |
 | Tier 2 | 11 | 11 | 0 | 0 | 16 | 16 | 0 | 0 |
 
-## Tier 1
+## Tier 0
 
 ### Classes
 
@@ -21,18 +22,8 @@ Compared: main → eval-kg/tier-2.
 | `Agent` | **new** |  | An AI actor with a model lineage, a purpose, an autonomy level and a budget of gate attempts. It runs in a specific environment. |
 | `Artifact` | **new** |  | One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported). |
 | `ArtifactType` | **new** |  | A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to. |
-| `FailureMode` | **new** |  | A named way a specification can go wrong, with where it was discovered. Every sensor exists to detect at least one. |
-| `Feature` | **new** |  | A Gherkin feature file in a suite, with tags and a content hash. |
-| `Finding` | **new** |  | One structured result of a sensor run: rule, location, severity, evidence and a suggested action. Append-only; corrections add new findings. |
-| `Fixture` | **new** |  | A known-good, known-bad, adversarial or seeded-defect example used to calibrate a sensor, with the findings it should produce. |
 | `Human` | **new** |  | A person with accountability. Owners, approvers and custodians are always humans. |
-| `Policy` | **new** |  | A named, versioned, reusable statement of what is acceptable: which sensors apply to what, with which parameters, which findings gate, and the baseline and suppression rules. |
-| `Scenario` | **new** |  | One Gherkin scenario. It cites a policy instead of restating thresholds, and can cover model elements or artifact types. |
-| `Sensor` | **new** |  | A detector for one failure mode: computational, inferential or human. It returns structured findings and never decides pass or fail on its own. |
-| `SensorRun` | **new** |  | One execution of a sensor on an artifact with its effective parameters. Append-only. |
 | `Specification` | **new** |  | A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to. |
-| `Suite` | **new** |  | A group of features of one class: predefined, content, proposed or holdout. The class decides who can change it and who can see it. |
-| `Verdict` | **new** |  | The outcome of a scenario in a test run (SUCCESS, FAILURE or UNDEFINED), citing the policy version applied. Append-only. |
 
 ### Attributes
 
@@ -67,6 +58,135 @@ Compared: main → eval-kg/tier-2.
 | `ArtifactType` | `name` | string (required) | **new** | StructureDefinition, ValueSet, Example, NarrativePage, ... |
 | `ArtifactType` | `format` | string | **new** |  |
 | `ArtifactType` | `schema_ref` | uri | **new** |  |
+| `Human` | `org` | string | **new** |  |
+| `Specification` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
+| `Specification` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
+| `Specification` | `created_at` | date (required) | **new** |  |
+| `Specification` | `protection` | enum (required): open, guarded, protected | **new** |  |
+| `Specification` | `exposure_definition_to_agents` | enum (required): full, none | **new** |  |
+| `Specification` | `exposure_results_to_agents` | enum (required): full, coarse, none | **new** |  |
+| `Specification` | `exposure_class` | enum: visible, deterrent, blackbox, holdout | **new** | Derived from exposure |
+| `Specification` | `review_by` | date | **new** | Past date => node is stale and flagged |
+| `Specification` | `title` | string (required) | **new** |  |
+| `Specification` | `kind` | enum (required): fhir-ig, smart-guideline, architecture-model, other | **new** |  |
+| `Specification` | `repository` | uri | **new** |  |
+| `Specification` | `release_stream` | string | **new** |  |
+
+### Links
+
+| From | Link | To | Cardinality | Status | Definition |
+| --- | --- | --- | --- | --- | --- |
+| `Specification` | `CONTAINS` | `Artifact` | 1..* | **new** |  |
+| `Actor` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `ApplicabilityCondition` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Artifact` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `ArtifactType` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Baseline` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `FailureMode` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Feature` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Finding` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Fixture` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `GamingMode` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Judge` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Outcome` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `OutcomeAnchor` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Parameter` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Policy` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Profile` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Rubric` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Scenario` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Sensor` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `SensorRun` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Specification` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Suite` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Suppression` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Tripwire` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Verdict` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
+| `Artifact` | `DERIVED_FROM` | `Artifact` | 0..* | **new** | provenance of generated or rewritten content |
+| `Artifact` | `HAS_TYPE` | `ArtifactType` | 1..1 | **new** |  |
+| `ApplicabilityCondition` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Artifact` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Baseline` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `FailureMode` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Fixture` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `GamingMode` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Judge` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Outcome` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `OutcomeAnchor` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Parameter` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Policy` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Profile` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Rubric` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Sensor` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Specification` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Suite` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Suppression` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `Tripwire` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
+| `ApplicabilityCondition` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Artifact` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Baseline` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `FailureMode` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Fixture` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `GamingMode` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Judge` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Outcome` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `OutcomeAnchor` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Parameter` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Policy` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Profile` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Rubric` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Sensor` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Specification` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Suite` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Suppression` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Tripwire` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
+| `Actor` | `SUPERSEDES` | `Actor` | 0..* | **new** | materialised from facets.common.supersedes |
+| `ApplicabilityCondition` | `SUPERSEDES` | `ApplicabilityCondition` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Artifact` | `SUPERSEDES` | `Artifact` | 0..* | **new** | materialised from facets.common.supersedes |
+| `ArtifactType` | `SUPERSEDES` | `ArtifactType` | 0..* | **new** | materialised from facets.common.supersedes |
+| `Baseline` | `SUPERSEDES` | `Baseline` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `FailureMode` | `SUPERSEDES` | `FailureMode` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Feature` | `SUPERSEDES` | `Feature` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Finding` | `SUPERSEDES` | `Finding` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Fixture` | `SUPERSEDES` | `Fixture` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `GamingMode` | `SUPERSEDES` | `GamingMode` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Judge` | `SUPERSEDES` | `Judge` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Outcome` | `SUPERSEDES` | `Outcome` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `OutcomeAnchor` | `SUPERSEDES` | `OutcomeAnchor` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Parameter` | `SUPERSEDES` | `Parameter` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Policy` | `SUPERSEDES` | `Policy` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Profile` | `SUPERSEDES` | `Profile` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Rubric` | `SUPERSEDES` | `Rubric` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Scenario` | `SUPERSEDES` | `Scenario` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Sensor` | `SUPERSEDES` | `Sensor` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `SensorRun` | `SUPERSEDES` | `SensorRun` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Specification` | `SUPERSEDES` | `Specification` | 0..* | **new** | materialised from facets.common.supersedes |
+| `Suite` | `SUPERSEDES` | `Suite` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Suppression` | `SUPERSEDES` | `Suppression` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Tripwire` | `SUPERSEDES` | `Tripwire` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
+| `Verdict` | `SUPERSEDES` | `Verdict` _(Tier 1)_ | 0..* | **new** | materialised from facets.common.supersedes |
+
+## Tier 1
+
+### Classes
+
+| Class | Status | Kind | Definition |
+| --- | --- | --- | --- |
+| `FailureMode` | **new** |  | A named way a specification can go wrong, with where it was discovered. Every sensor exists to detect at least one. |
+| `Feature` | **new** |  | A Gherkin feature file in a suite, with tags and a content hash. |
+| `Finding` | **new** |  | One structured result of a sensor run: rule, location, severity, evidence and a suggested action. Append-only; corrections add new findings. |
+| `Fixture` | **new** |  | A known-good, known-bad, adversarial or seeded-defect example used to calibrate a sensor, with the findings it should produce. |
+| `Policy` | **new** |  | A named, versioned, reusable statement of what is acceptable: which sensors apply to what, with which parameters, which findings gate, and the baseline and suppression rules. |
+| `Scenario` | **new** |  | One Gherkin scenario. It cites a policy instead of restating thresholds, and can cover model elements or artifact types. |
+| `Sensor` | **new** |  | A detector for one failure mode: computational, inferential or human. It returns structured findings and never decides pass or fail on its own. |
+| `SensorRun` | **new** |  | One execution of a sensor on an artifact with its effective parameters. Append-only. |
+| `Suite` | **new** |  | A group of features of one class: predefined, content, proposed or holdout. The class decides who can change it and who can see it. |
+| `Verdict` | **new** |  | The outcome of a scenario in a test run (SUCCESS, FAILURE or UNDEFINED), citing the policy version applied. Append-only. |
+
+### Attributes
+
+| Class | Attribute | Type | Status | Definition |
+| --- | --- | --- | --- | --- |
 | `FailureMode` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
 | `FailureMode` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
 | `FailureMode` | `created_at` | date (required) | **new** |  |
@@ -107,7 +227,6 @@ Compared: main → eval-kg/tier-2.
 | `Fixture` | `expected_findings` | text (required) | **new** |  |
 | `Fixture` | `target_rule` | string | **new** | The rule this fixture breaks, or must not trigger |
 | `Fixture` | `must_not_fire` | boolean | **new** | A valid input that must produce no finding for target_rule |
-| `Human` | `org` | string | **new** |  |
 | `Policy` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
 | `Policy` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
 | `Policy` | `created_at` | date (required) | **new** |  |
@@ -156,18 +275,6 @@ Compared: main → eval-kg/tier-2.
 | `SensorRun` | `input_hash` | string (required) | **new** |  |
 | `SensorRun` | `reason` | string | **new** | Required unless completed |
 | `SensorRun` | `sensor_fingerprint` | string (required) | **new** | Hash of sensor version, plugin version, effective parameters and the fixtures that validate it (INV-34) |
-| `Specification` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
-| `Specification` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
-| `Specification` | `created_at` | date (required) | **new** |  |
-| `Specification` | `protection` | enum (required): open, guarded, protected | **new** |  |
-| `Specification` | `exposure_definition_to_agents` | enum (required): full, none | **new** |  |
-| `Specification` | `exposure_results_to_agents` | enum (required): full, coarse, none | **new** |  |
-| `Specification` | `exposure_class` | enum: visible, deterrent, blackbox, holdout | **new** | Derived from exposure |
-| `Specification` | `review_by` | date | **new** | Past date => node is stale and flagged |
-| `Specification` | `title` | string (required) | **new** |  |
-| `Specification` | `kind` | enum (required): fhir-ig, smart-guideline, architecture-model, other | **new** |  |
-| `Specification` | `repository` | uri | **new** |  |
-| `Specification` | `release_stream` | string | **new** |  |
 | `Suite` | `id` | string (required) | **new** | "<prefix>:<slug>", e.g. sensor:definition-quality |
 | `Suite` | `status` | enum (required): draft, proposed, accepted, deprecated, retired | **new** |  |
 | `Suite` | `created_at` | date (required) | **new** |  |
@@ -192,111 +299,22 @@ Compared: main → eval-kg/tier-2.
 
 | From | Link | To | Cardinality | Status | Definition |
 | --- | --- | --- | --- | --- | --- |
-| `FailureMode` | `AFFECTS` | `ArtifactType` | 0..* | **new** |  |
-| `Sensor` | `APPLIES_TO` | `ArtifactType` | 1..* | **new** |  |
+| `FailureMode` | `AFFECTS` | `ArtifactType` _(Tier 0)_ | 0..* | **new** |  |
+| `Sensor` | `APPLIES_TO` | `ArtifactType` _(Tier 0)_ | 1..* | **new** |  |
 | `Scenario` | `CITES` | `Policy` | 0..* | **new** |  |
-| `Specification` | `CONTAINS` | `Artifact` | 1..* | **new** |  |
-| `Scenario` | `COVERS` | `ArtifactType` | 0..* | **new** |  |
-| `Actor` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `ApplicabilityCondition` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Artifact` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `ArtifactType` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Baseline` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `FailureMode` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Feature` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Finding` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Fixture` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `GamingMode` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Judge` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Outcome` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `OutcomeAnchor` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Parameter` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Policy` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Profile` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Rubric` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Scenario` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Sensor` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `SensorRun` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Specification` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Suite` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Suppression` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Tripwire` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Verdict` | `CREATED_BY` | `Actor` | 0..* | **new** | materialised from facets.common.created_by |
-| `Artifact` | `DERIVED_FROM` | `Artifact` | 0..* | **new** | provenance of generated or rewritten content |
+| `Scenario` | `COVERS` | `ArtifactType` _(Tier 0)_ | 0..* | **new** |  |
 | `Sensor` | `DETECTS` | `FailureMode` | 1..* | **new** |  |
 | `Policy` | `EXTENDS` | `Policy` | 0..* | **new** | acyclic |
 | `Profile` | `EXTENDS` | `Profile` _(Tier 2)_ | 0..* | **new** | acyclic |
-| `Finding` | `FINDING_ON` | `Artifact` | 0..* | **new** |  |
+| `Finding` | `FINDING_ON` | `Artifact` _(Tier 0)_ | 0..* | **new** |  |
 | `Specification` | `GOVERNED_BY` | `Policy` | 0..* | **new** |  |
 | `Suite` | `HAS_FEATURE` | `Feature` | 0..* | **new** |  |
 | `Feature` | `HAS_SCENARIO` | `Scenario` | 0..* | **new** |  |
-| `Artifact` | `HAS_TYPE` | `ArtifactType` | 1..1 | **new** |  |
 | `Policy` | `INCLUDES` | `Sensor` | 1..* | **new** |  |
-| `ApplicabilityCondition` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Artifact` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Baseline` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `FailureMode` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Fixture` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `GamingMode` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Judge` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Outcome` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `OutcomeAnchor` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Parameter` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Policy` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Profile` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Rubric` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Sensor` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Specification` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Suite` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Suppression` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `Tripwire` | `OWNED_BY` | `Human` | 1..1 | **new** |  |
-| `ApplicabilityCondition` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Artifact` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Baseline` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `FailureMode` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Fixture` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `GamingMode` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Judge` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Outcome` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `OutcomeAnchor` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Parameter` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Policy` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Profile` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Rubric` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Sensor` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Specification` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Suite` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Suppression` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
-| `Tripwire` | `OWNER` | `Human` | 1..1 | **new** | Accountable human, never an agent |
 | `Sensor` | `PAIRS_WITH` | `Sensor` | 0..* | **new** | symmetric; the two sensors pull in opposite directions |
 | `SensorRun` | `PRODUCED` | `Finding` | 0..* | **new** |  |
-| `SensorRun` | `RAN_ON` | `Artifact` | 0..* | **new** |  |
+| `SensorRun` | `RAN_ON` | `Artifact` _(Tier 0)_ | 0..* | **new** |  |
 | `SensorRun` | `RUN_OF` | `Sensor` | 0..* | **new** |  |
-| `Actor` | `SUPERSEDES` | `Actor` | 0..* | **new** | materialised from facets.common.supersedes |
-| `ApplicabilityCondition` | `SUPERSEDES` | `ApplicabilityCondition` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Artifact` | `SUPERSEDES` | `Artifact` | 0..* | **new** | materialised from facets.common.supersedes |
-| `ArtifactType` | `SUPERSEDES` | `ArtifactType` | 0..* | **new** | materialised from facets.common.supersedes |
-| `Baseline` | `SUPERSEDES` | `Baseline` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `FailureMode` | `SUPERSEDES` | `FailureMode` | 0..* | **new** | materialised from facets.common.supersedes |
-| `Feature` | `SUPERSEDES` | `Feature` | 0..* | **new** | materialised from facets.common.supersedes |
-| `Finding` | `SUPERSEDES` | `Finding` | 0..* | **new** | materialised from facets.common.supersedes |
-| `Fixture` | `SUPERSEDES` | `Fixture` | 0..* | **new** | materialised from facets.common.supersedes |
-| `GamingMode` | `SUPERSEDES` | `GamingMode` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Judge` | `SUPERSEDES` | `Judge` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Outcome` | `SUPERSEDES` | `Outcome` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `OutcomeAnchor` | `SUPERSEDES` | `OutcomeAnchor` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Parameter` | `SUPERSEDES` | `Parameter` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Policy` | `SUPERSEDES` | `Policy` | 0..* | **new** | materialised from facets.common.supersedes |
-| `Profile` | `SUPERSEDES` | `Profile` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Rubric` | `SUPERSEDES` | `Rubric` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Scenario` | `SUPERSEDES` | `Scenario` | 0..* | **new** | materialised from facets.common.supersedes |
-| `Sensor` | `SUPERSEDES` | `Sensor` | 0..* | **new** | materialised from facets.common.supersedes |
-| `SensorRun` | `SUPERSEDES` | `SensorRun` | 0..* | **new** | materialised from facets.common.supersedes |
-| `Specification` | `SUPERSEDES` | `Specification` | 0..* | **new** | materialised from facets.common.supersedes |
-| `Suite` | `SUPERSEDES` | `Suite` | 0..* | **new** | materialised from facets.common.supersedes |
-| `Suppression` | `SUPERSEDES` | `Suppression` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Tripwire` | `SUPERSEDES` | `Tripwire` _(Tier 2)_ | 0..* | **new** | materialised from facets.common.supersedes |
-| `Verdict` | `SUPERSEDES` | `Verdict` | 0..* | **new** | materialised from facets.common.supersedes |
 | `Sensor` | `VALIDATED_BY` | `Fixture` | 0..* | **new** |  |
 | `Verdict` | `VERDICT_CITES` | `Policy` | 0..* | **new** |  |
 | `Verdict` | `VERDICT_FOR` | `Scenario` | 0..* | **new** |  |
@@ -456,7 +474,7 @@ Compared: main → eval-kg/tier-2.
 | From | Link | To | Cardinality | Status | Definition |
 | --- | --- | --- | --- | --- | --- |
 | `Outcome` | `ANCHORED_BY` | `OutcomeAnchor` | 0..* | **new** |  |
-| `Baseline` | `BASELINE_FOR` | `Specification` _(Tier 1)_ | 0..* | **new** |  |
+| `Baseline` | `BASELINE_FOR` | `Specification` _(Tier 0)_ | 0..* | **new** |  |
 | `Baseline` | `BASELINE_OF_POLICY` | `Policy` _(Tier 1)_ | 0..* | **new** |  |
 | `Profile` | `BINDS` | `Parameter` | 0..* | **new** |  |
 | `GamingMode` | `CAUGHT_BY` | `Tripwire` | 0..* | **new** |  |
@@ -467,7 +485,7 @@ Compared: main → eval-kg/tier-2.
 | `Sensor` | `PROXY_FOR` | `Outcome` | 1..* | **new** |  |
 | `Finding` | `SUPPRESSED_BY` | `Suppression` | 0..1 | **new** |  |
 | `Suppression` | `SUPPRESSES` | `Sensor` _(Tier 1)_ | 0..* | **new** |  |
-| `Suppression` | `SUPPRESSION_ON` | `Artifact` _(Tier 1)_ | 0..* | **new** |  |
+| `Suppression` | `SUPPRESSION_ON` | `Artifact` _(Tier 0)_ | 0..* | **new** |  |
 | `Sensor` | `USES_JUDGE` | `Judge` | 0..1 | **new** |  |
 | `Specification` | `USES_PROFILE` | `Profile` | 0..* | **new** |  |
 | `Judge` | `USES_RUBRIC` | `Rubric` | 1..1 | **new** |  |

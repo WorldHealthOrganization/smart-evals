@@ -219,7 +219,7 @@
 </h1>
     
 
-<p>Generated 2026-12-17 13:55 UTC by tools/bin/build-site.mjs from schema/schema.json.</p>
+<p>Generated 2026-12-18 07:27 UTC by tools/bin/build-site.mjs from schema/schema.json.</p>
 <h2 id="summary">
   
   
@@ -247,13 +247,24 @@
   </thead>
   <tbody>
     <tr>
+      <td>Tier 0</td>
+      <td>6</td>
+      <td>6</td>
+      <td>0</td>
+      <td>0</td>
+      <td>89</td>
+      <td>89</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
       <td>Tier 1</td>
-      <td>16</td>
-      <td>16</td>
+      <td>10</td>
+      <td>10</td>
       <td>0</td>
       <td>0</td>
-      <td>108</td>
-      <td>108</td>
+      <td>19</td>
+      <td>19</td>
       <td>0</td>
       <td>0</td>
     </tr>
@@ -270,10 +281,10 @@
     </tr>
   </tbody>
 </table></div>
-<h2 id="tier-1">
+<h2 id="tier-0">
   
   
-    <a href="#tier-1" class="anchor-heading" aria-labelledby="tier-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Tier 1
+    <a href="#tier-0" class="anchor-heading" aria-labelledby="tier-0"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Tier 0
   
   
 </h2>
@@ -322,76 +333,16 @@
       <td>A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
-      <td><strong>new</strong></td>
-      <td> </td>
-      <td>A named way a specification can go wrong, with where it was discovered. Every sensor exists to detect at least one.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Feature</code></td>
-      <td><strong>new</strong></td>
-      <td> </td>
-      <td>A Gherkin feature file in a suite, with tags and a content hash.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Finding</code></td>
-      <td><strong>new</strong></td>
-      <td> </td>
-      <td>One structured result of a sensor run: rule, location, severity, evidence and a suggested action. Append-only; corrections add new findings.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Fixture</code></td>
-      <td><strong>new</strong></td>
-      <td> </td>
-      <td>A known-good, known-bad, adversarial or seeded-defect example used to calibrate a sensor, with the findings it should produce.</td>
-    </tr>
-    <tr>
       <td><code class="language-plaintext highlighter-rouge">Human</code></td>
       <td><strong>new</strong></td>
       <td> </td>
       <td>A person with accountability. Owners, approvers and custodians are always humans.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
-      <td><strong>new</strong></td>
-      <td> </td>
-      <td>A named, versioned, reusable statement of what is acceptable: which sensors apply to what, with which parameters, which findings gate, and the baseline and suppression rules.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Scenario</code></td>
-      <td><strong>new</strong></td>
-      <td> </td>
-      <td>One Gherkin scenario. It cites a policy instead of restating thresholds, and can cover model elements or artifact types.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
-      <td><strong>new</strong></td>
-      <td> </td>
-      <td>A detector for one failure mode: computational, inferential or human. It returns structured findings and never decides pass or fail on its own.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">SensorRun</code></td>
-      <td><strong>new</strong></td>
-      <td> </td>
-      <td>One execution of a sensor on an artifact with its effective parameters. Append-only.</td>
-    </tr>
-    <tr>
       <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
       <td><strong>new</strong></td>
       <td> </td>
       <td>A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Suite</code></td>
-      <td><strong>new</strong></td>
-      <td> </td>
-      <td>A group of features of one class: predefined, content, proposed or holdout. The class decides who can change it and who can see it.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Verdict</code></td>
-      <td><strong>new</strong></td>
-      <td> </td>
-      <td>The outcome of a scenario in a test run (SUCCESS, FAILURE or UNDEFINED), citing the policy version applied. Append-only.</td>
     </tr>
   </tbody>
 </table></div>
@@ -618,6 +569,943 @@
       <td><strong>new</strong></td>
       <td> </td>
     </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td><code class="language-plaintext highlighter-rouge">org</code></td>
+      <td>string</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>string (required)</td>
+      <td><strong>new</strong></td>
+      <td>“<prefix>:<slug>", e.g. sensor:definition-quality</slug></prefix></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">status</code></td>
+      <td>enum (required): draft, proposed, accepted, deprecated, retired</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">created_at</code></td>
+      <td>date (required)</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">protection</code></td>
+      <td>enum (required): open, guarded, protected</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">exposure_definition_to_agents</code></td>
+      <td>enum (required): full, none</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">exposure_results_to_agents</code></td>
+      <td>enum (required): full, coarse, none</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">exposure_class</code></td>
+      <td>enum: visible, deterrent, blackbox, holdout</td>
+      <td><strong>new</strong></td>
+      <td>Derived from exposure</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">review_by</code></td>
+      <td>date</td>
+      <td><strong>new</strong></td>
+      <td>Past date =&gt; node is stale and flagged</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">title</code></td>
+      <td>string (required)</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">kind</code></td>
+      <td>enum (required): fhir-ig, smart-guideline, architecture-model, other</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">repository</code></td>
+      <td>uri</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">release_stream</code></td>
+      <td>string</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table></div>
+<h3 id="links">
+  
+  
+    <a href="#links" class="anchor-heading" aria-labelledby="links"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Links
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>From</th>
+      <th>Link</th>
+      <th>To</th>
+      <th>Cardinality</th>
+      <th>Status</th>
+      <th>Definition</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CONTAINS</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
+      <td>1..*</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ApplicabilityCondition</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Baseline</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Feature</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Finding</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Fixture</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GamingMode</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Judge</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Outcome</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">OutcomeAnchor</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Parameter</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Profile</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Rubric</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Scenario</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">SensorRun</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Suite</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Suppression</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Tripwire</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Verdict</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.created_by</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
+      <td><code class="language-plaintext highlighter-rouge">DERIVED_FROM</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>provenance of generated or rewritten content</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
+      <td><code class="language-plaintext highlighter-rouge">HAS_TYPE</code></td>
+      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ApplicabilityCondition</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Baseline</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Fixture</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GamingMode</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Judge</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Outcome</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">OutcomeAnchor</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Parameter</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Profile</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Rubric</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Suite</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Suppression</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Tripwire</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ApplicabilityCondition</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Baseline</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Fixture</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GamingMode</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Judge</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Outcome</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">OutcomeAnchor</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Parameter</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Profile</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Rubric</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Suite</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Suppression</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Tripwire</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
+      <td>1..1</td>
+      <td><strong>new</strong></td>
+      <td>Accountable human, never an agent</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ApplicabilityCondition</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">ApplicabilityCondition</code> <em>(Tier 2)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Baseline</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Baseline</code> <em>(Tier 2)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">FailureMode</code> <em>(Tier 1)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Feature</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Feature</code> <em>(Tier 1)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Finding</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Finding</code> <em>(Tier 1)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Fixture</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Fixture</code> <em>(Tier 1)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GamingMode</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">GamingMode</code> <em>(Tier 2)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Judge</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Judge</code> <em>(Tier 2)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Outcome</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Outcome</code> <em>(Tier 2)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">OutcomeAnchor</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OutcomeAnchor</code> <em>(Tier 2)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Parameter</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Parameter</code> <em>(Tier 2)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Policy</code> <em>(Tier 1)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Profile</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Profile</code> <em>(Tier 2)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Rubric</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Rubric</code> <em>(Tier 2)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Scenario</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Scenario</code> <em>(Tier 1)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Sensor</code> <em>(Tier 1)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">SensorRun</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SensorRun</code> <em>(Tier 1)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Suite</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Suite</code> <em>(Tier 1)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Suppression</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Suppression</code> <em>(Tier 2)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Tripwire</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Tripwire</code> <em>(Tier 2)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Verdict</code></td>
+      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Verdict</code> <em>(Tier 1)</em></td>
+      <td>0..*</td>
+      <td><strong>new</strong></td>
+      <td>materialised from facets.common.supersedes</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="tier-1">
+  
+  
+    <a href="#tier-1" class="anchor-heading" aria-labelledby="tier-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Tier 1
+  
+  
+</h2>
+    
+<h3 id="classes-1">
+  
+  
+    <a href="#classes-1" class="anchor-heading" aria-labelledby="classes-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Classes
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>Class</th>
+      <th>Status</th>
+      <th>Kind</th>
+      <th>Definition</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
+      <td><strong>new</strong></td>
+      <td> </td>
+      <td>A named way a specification can go wrong, with where it was discovered. Every sensor exists to detect at least one.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Feature</code></td>
+      <td><strong>new</strong></td>
+      <td> </td>
+      <td>A Gherkin feature file in a suite, with tags and a content hash.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Finding</code></td>
+      <td><strong>new</strong></td>
+      <td> </td>
+      <td>One structured result of a sensor run: rule, location, severity, evidence and a suggested action. Append-only; corrections add new findings.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Fixture</code></td>
+      <td><strong>new</strong></td>
+      <td> </td>
+      <td>A known-good, known-bad, adversarial or seeded-defect example used to calibrate a sensor, with the findings it should produce.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
+      <td><strong>new</strong></td>
+      <td> </td>
+      <td>A named, versioned, reusable statement of what is acceptable: which sensors apply to what, with which parameters, which findings gate, and the baseline and suppression rules.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Scenario</code></td>
+      <td><strong>new</strong></td>
+      <td> </td>
+      <td>One Gherkin scenario. It cites a policy instead of restating thresholds, and can cover model elements or artifact types.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
+      <td><strong>new</strong></td>
+      <td> </td>
+      <td>A detector for one failure mode: computational, inferential or human. It returns structured findings and never decides pass or fail on its own.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">SensorRun</code></td>
+      <td><strong>new</strong></td>
+      <td> </td>
+      <td>One execution of a sensor on an artifact with its effective parameters. Append-only.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Suite</code></td>
+      <td><strong>new</strong></td>
+      <td> </td>
+      <td>A group of features of one class: predefined, content, proposed or holdout. The class decides who can change it and who can see it.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Verdict</code></td>
+      <td><strong>new</strong></td>
+      <td> </td>
+      <td>The outcome of a scenario in a test run (SUCCESS, FAILURE or UNDEFINED), citing the policy version applied. Append-only.</td>
+    </tr>
+  </tbody>
+</table></div>
+<h3 id="attributes-1">
+  
+  
+    <a href="#attributes-1" class="anchor-heading" aria-labelledby="attributes-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Attributes
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>Class</th>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Status</th>
+      <th>Definition</th>
+    </tr>
+  </thead>
+  <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
       <td><code class="language-plaintext highlighter-rouge">id</code></td>
@@ -897,13 +1785,6 @@
       <td>boolean</td>
       <td><strong>new</strong></td>
       <td>A valid input that must produce no finding for target_rule</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td><code class="language-plaintext highlighter-rouge">org</code></td>
-      <td>string</td>
-      <td><strong>new</strong></td>
-      <td> </td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
@@ -1242,90 +2123,6 @@
       <td>Hash of sensor version, plugin version, effective parameters and the fixtures that validate it (INV-34)</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">id</code></td>
-      <td>string (required)</td>
-      <td><strong>new</strong></td>
-      <td>“<prefix>:<slug>", e.g. sensor:definition-quality</slug></prefix></td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">status</code></td>
-      <td>enum (required): draft, proposed, accepted, deprecated, retired</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">created_at</code></td>
-      <td>date (required)</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">protection</code></td>
-      <td>enum (required): open, guarded, protected</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">exposure_definition_to_agents</code></td>
-      <td>enum (required): full, none</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">exposure_results_to_agents</code></td>
-      <td>enum (required): full, coarse, none</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">exposure_class</code></td>
-      <td>enum: visible, deterrent, blackbox, holdout</td>
-      <td><strong>new</strong></td>
-      <td>Derived from exposure</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">review_by</code></td>
-      <td>date</td>
-      <td><strong>new</strong></td>
-      <td>Past date =&gt; node is stale and flagged</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">title</code></td>
-      <td>string (required)</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">kind</code></td>
-      <td>enum (required): fhir-ig, smart-guideline, architecture-model, other</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">repository</code></td>
-      <td>uri</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">release_stream</code></td>
-      <td>string</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
       <td><code class="language-plaintext highlighter-rouge">Suite</code></td>
       <td><code class="language-plaintext highlighter-rouge">id</code></td>
       <td>string (required)</td>
@@ -1460,10 +2257,10 @@
     </tr>
   </tbody>
 </table></div>
-<h3 id="links">
+<h3 id="links-1">
   
   
-    <a href="#links" class="anchor-heading" aria-labelledby="links"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Links
+    <a href="#links-1" class="anchor-heading" aria-labelledby="links-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Links
   
   
 </h3>
@@ -1484,7 +2281,7 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
       <td><code class="language-plaintext highlighter-rouge">AFFECTS</code></td>
-      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code></td>
+      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code> <em>(Tier 0)</em></td>
       <td>0..*</td>
       <td><strong>new</strong></td>
       <td> </td>
@@ -1492,7 +2289,7 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
       <td><code class="language-plaintext highlighter-rouge">APPLIES_TO</code></td>
-      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code></td>
+      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code> <em>(Tier 0)</em></td>
       <td>1..*</td>
       <td><strong>new</strong></td>
       <td> </td>
@@ -1506,228 +2303,12 @@
       <td> </td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CONTAINS</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
-      <td>1..*</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
       <td><code class="language-plaintext highlighter-rouge">Scenario</code></td>
       <td><code class="language-plaintext highlighter-rouge">COVERS</code></td>
-      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code></td>
+      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code> <em>(Tier 0)</em></td>
       <td>0..*</td>
       <td><strong>new</strong></td>
       <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">ApplicabilityCondition</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Baseline</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Feature</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Finding</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Fixture</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">GamingMode</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Judge</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Outcome</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">OutcomeAnchor</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Parameter</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Profile</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Rubric</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Scenario</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">SensorRun</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Suite</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Suppression</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Tripwire</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Verdict</code></td>
-      <td><code class="language-plaintext highlighter-rouge">CREATED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.created_by</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
-      <td><code class="language-plaintext highlighter-rouge">DERIVED_FROM</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>provenance of generated or rewritten content</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
@@ -1756,7 +2337,7 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Finding</code></td>
       <td><code class="language-plaintext highlighter-rouge">FINDING_ON</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Artifact</code> <em>(Tier 0)</em></td>
       <td>0..*</td>
       <td><strong>new</strong></td>
       <td> </td>
@@ -1786,308 +2367,12 @@
       <td> </td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
-      <td><code class="language-plaintext highlighter-rouge">HAS_TYPE</code></td>
-      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
       <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
       <td><code class="language-plaintext highlighter-rouge">INCLUDES</code></td>
       <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
       <td>1..*</td>
       <td><strong>new</strong></td>
       <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">ApplicabilityCondition</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Baseline</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Fixture</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">GamingMode</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Judge</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Outcome</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">OutcomeAnchor</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Parameter</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Profile</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Rubric</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Suite</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Suppression</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Tripwire</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNED_BY</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">ApplicabilityCondition</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Baseline</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Fixture</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">GamingMode</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Judge</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Outcome</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">OutcomeAnchor</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Parameter</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Profile</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Rubric</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Suite</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Suppression</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Tripwire</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OWNER</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Human</code></td>
-      <td>1..1</td>
-      <td><strong>new</strong></td>
-      <td>Accountable human, never an agent</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
@@ -2108,7 +2393,7 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">SensorRun</code></td>
       <td><code class="language-plaintext highlighter-rouge">RAN_ON</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Artifact</code> <em>(Tier 0)</em></td>
       <td>0..*</td>
       <td><strong>new</strong></td>
       <td> </td>
@@ -2120,206 +2405,6 @@
       <td>0..*</td>
       <td><strong>new</strong></td>
       <td> </td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Actor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">ApplicabilityCondition</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">ApplicabilityCondition</code> <em>(Tier 2)</em></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Artifact</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">ArtifactType</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Baseline</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Baseline</code> <em>(Tier 2)</em></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">FailureMode</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Feature</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Feature</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Finding</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Finding</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Fixture</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Fixture</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">GamingMode</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">GamingMode</code> <em>(Tier 2)</em></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Judge</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Judge</code> <em>(Tier 2)</em></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Outcome</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Outcome</code> <em>(Tier 2)</em></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">OutcomeAnchor</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">OutcomeAnchor</code> <em>(Tier 2)</em></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Parameter</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Parameter</code> <em>(Tier 2)</em></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Policy</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Profile</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Profile</code> <em>(Tier 2)</em></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Rubric</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Rubric</code> <em>(Tier 2)</em></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Scenario</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Scenario</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">SensorRun</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SensorRun</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Suite</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Suite</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Suppression</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Suppression</code> <em>(Tier 2)</em></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Tripwire</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Tripwire</code> <em>(Tier 2)</em></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">Verdict</code></td>
-      <td><code class="language-plaintext highlighter-rouge">SUPERSEDES</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Verdict</code></td>
-      <td>0..*</td>
-      <td><strong>new</strong></td>
-      <td>materialised from facets.common.supersedes</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Sensor</code></td>
@@ -2355,10 +2440,10 @@
   
 </h2>
     
-<h3 id="classes-1">
+<h3 id="classes-2">
   
   
-    <a href="#classes-1" class="anchor-heading" aria-labelledby="classes-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Classes
+    <a href="#classes-2" class="anchor-heading" aria-labelledby="classes-2"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Classes
   
   
 </h3>
@@ -2442,10 +2527,10 @@
     </tr>
   </tbody>
 </table></div>
-<h3 id="attributes-1">
+<h3 id="attributes-2">
   
   
-    <a href="#attributes-1" class="anchor-heading" aria-labelledby="attributes-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Attributes
+    <a href="#attributes-2" class="anchor-heading" aria-labelledby="attributes-2"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Attributes
   
   
 </h3>
@@ -3353,10 +3438,10 @@
     </tr>
   </tbody>
 </table></div>
-<h3 id="links-1">
+<h3 id="links-2">
   
   
-    <a href="#links-1" class="anchor-heading" aria-labelledby="links-1"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Links
+    <a href="#links-2" class="anchor-heading" aria-labelledby="links-2"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Links
   
   
 </h3>
@@ -3385,7 +3470,7 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Baseline</code></td>
       <td><code class="language-plaintext highlighter-rouge">BASELINE_FOR</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Specification</code> <em>(Tier 1)</em></td>
+      <td><code class="language-plaintext highlighter-rouge">Specification</code> <em>(Tier 0)</em></td>
       <td>0..*</td>
       <td><strong>new</strong></td>
       <td> </td>
@@ -3473,7 +3558,7 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Suppression</code></td>
       <td><code class="language-plaintext highlighter-rouge">SUPPRESSION_ON</code></td>
-      <td><code class="language-plaintext highlighter-rouge">Artifact</code> <em>(Tier 1)</em></td>
+      <td><code class="language-plaintext highlighter-rouge">Artifact</code> <em>(Tier 0)</em></td>
       <td>0..*</td>
       <td><strong>new</strong></td>
       <td> </td>
