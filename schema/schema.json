@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "classes": {
     "Actor": {
-      "tier": 1,
+      "tier": 0,
       "definition": "Abstract: anyone who can act in the harness, either a Human or an Agent.",
       "attributes": {
         "id": {
@@ -36,7 +36,7 @@
       }
     },
     "Agent": {
-      "tier": 1,
+      "tier": 0,
       "definition": "An AI actor with a model lineage, a purpose, an autonomy level and a budget of gate attempts. It runs in a specific environment.",
       "attributes": {
         "model_lineage": {
@@ -81,7 +81,7 @@
       }
     },
     "Artifact": {
-      "tier": 1,
+      "tier": 0,
       "definition": "One authored or generated file or element of a specification, with a content hash and an origin (human-authored, agent-authored, generated or imported).",
       "attributes": {
         "id": {
@@ -173,7 +173,7 @@
       }
     },
     "ArtifactType": {
-      "tier": 1,
+      "tier": 0,
       "definition": "A kind of artifact with a known format and schema, such as a StructureDefinition, a ValueSet, an example or a narrative page. Sensors and policies declare which types they apply to.",
       "attributes": {
         "id": {
@@ -530,7 +530,7 @@
       }
     },
     "Human": {
-      "tier": 1,
+      "tier": 0,
       "definition": "A person with accountability. Owners, approvers and custodians are always humans.",
       "attributes": {
         "org": {
@@ -904,7 +904,7 @@
       }
     },
     "Specification": {
-      "tier": 1,
+      "tier": 0,
       "definition": "A specification under authoring, such as an IG, a SMART guideline or an architecture model. The root that artifacts, policies and baselines attach to.",
       "attributes": {
         "id": {
@@ -1185,7 +1185,7 @@
       "definition": ""
     },
     "CONTAINS": {
-      "tier": 1,
+      "tier": 0,
       "from": [
         "Specification"
       ],
@@ -1209,7 +1209,7 @@
       "definition": ""
     },
     "CREATED_BY": {
-      "tier": 1,
+      "tier": 0,
       "from": [
         "Actor",
         "Artifact",
@@ -1234,7 +1234,7 @@
       "definition": "materialised from facets.common.created_by"
     },
     "DERIVED_FROM": {
-      "tier": 1,
+      "tier": 0,
       "from": [
         "Artifact"
       ],
@@ -1318,7 +1318,7 @@
       "definition": ""
     },
     "HAS_TYPE": {
-      "tier": 1,
+      "tier": 0,
       "from": [
         "Artifact"
       ],
@@ -1342,7 +1342,7 @@
       "definition": ""
     },
     "OWNED_BY": {
-      "tier": 1,
+      "tier": 0,
       "from": [
         "Artifact",
         "FailureMode",
@@ -1360,7 +1360,7 @@
       "definition": ""
     },
     "OWNER": {
-      "tier": 1,
+      "tier": 0,
       "from": [
         "Artifact",
         "FailureMode",
@@ -1426,7 +1426,7 @@
       "definition": ""
     },
     "SUPERSEDES": {
-      "tier": 1,
+      "tier": 0,
       "from": [
         "Actor",
         "Artifact",
